@@ -145,7 +145,7 @@ export default {
       if (url.pathname === "/api/rooms" && request.method === "GET") {
         const code = cleanCode(url.searchParams.get("code"));
         const { data } = await readDatabase(env);
-        if (!code) return json({ ok: true, rooms: (data.rooms || []).slice(-50).map(roomSnapshot) });
+        if (!code) return json({ ok: true, rooms: (data.rooms || []).filter(room => Date.now() - new Date(room.createdAt || 0).getTime() < 86400000).slice(-50).map(roomSnapshot) });
         const room = findRoom(data, code);
         if (!room) return json({ error: "Room tidak ditemukan." }, 404);
         return json({ ok: true, room: roomSnapshot(room) });
