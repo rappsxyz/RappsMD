@@ -1,7 +1,0 @@
-node_modules/
-.env
-session/
-auth_info/
-data/*.tmp
-*.log
-.DS_Store
