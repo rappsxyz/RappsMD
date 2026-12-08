@@ -1459,5 +1459,182 @@ window.addEventListener("resize",()=>{
  player.style.top=Math.min(Math.max(8,rect.top),Math.max(8,window.innerHeight-rect.height-8))+"px";
 });
 </script>
+
+<style id="nobar-related-cinema-update">
+/* Related search results: keep them in a slide-out drawer */
+#relatedEdgeTab{position:fixed;z-index:100001;right:0;top:45%;padding:14px 8px;border:1px solid #ffffff35;border-right:0;border-radius:12px 0 0 12px;background:#171d2d;color:#fff;font-size:10px;font-weight:800;writing-mode:vertical-rl;cursor:pointer;box-shadow:0 5px 20px #0008}
+#relatedDrawer{position:fixed;z-index:100000;top:0;right:0;width:min(360px,88vw);height:100dvh;padding:16px;background:#101522;border-left:1px solid #5c55a0;box-shadow:-15px 0 45px #0008;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto;overscroll-behavior:contain}
+#relatedDrawer.open{transform:translateX(0)}
+.related-drawer-head{position:sticky;top:-16px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;background:#101522;border-bottom:1px solid #343b58;margin-bottom:14px}
+.related-drawer-head strong{font-size:12px;color:#fff;letter-spacing:.7px}
+#relatedDrawerClose{padding:8px 11px;background:#292f43;color:#fff;border:1px solid #ffffff25;border-radius:8px}
+#relatedDrawer #youtubeResults{display:grid;grid-template-columns:1fr;gap:12px;margin-top:0}
+#relatedDrawer .youtube-card{width:100%;min-width:0}
+#relatedDrawer .youtube-thumb{width:100%;aspect-ratio:16/9;object-fit:cover}
+#relatedBackdrop{position:fixed;inset:0;z-index:99999;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s}
+#relatedBackdrop.visible{opacity:1;pointer-events:auto}
+#cinemaMode{display:none}
+#cinemaMode.active{display:flex;position:fixed;inset:0;z-index:100002;width:100vw;height:100vh;height:100dvh;background:#050505;overflow:hidden}
+#cinemaMode #youtubePlayer{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:75%!important;height:100%!important;max-height:none!important;flex:3 1 0!important;display:flex!important;flex-direction:column;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#cinemaMode #youtubePlayer .floating-player-head{height:42px;flex:0 0 42px;padding:0 12px;gap:8px}
+#cinemaMode #youtubePlayer .youtube-frame-wrap{flex:1 1 auto;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto}
+#cinemaMode #youtubePlayer #youtubeFrame,#cinemaMode #youtubePlayer #youtubeFrame iframe{width:100%;height:100%;min-height:0}
+#cinemaMode #youtubePlayer .youtube-now{flex:0 0 auto;padding:10px 12px}
+#cinemaMode #cinemaChatPanel{position:relative;display:flex;flex-direction:column;flex:1 1 0;width:25%;min-width:230px;height:100%;padding:10px;background:#101522;border-left:1px solid #343b58;overflow:hidden}
+#cinemaMode #cinemaChatPanel .chat-main{display:flex!important;flex:1;flex-direction:column;width:100%;height:100%;min-height:0!important;border:0;border-radius:0;background:transparent}
+#cinemaMode #cinemaChatPanel .chat-header{flex:0 0 auto;padding:10px}
+#cinemaMode #cinemaChatPanel .chat-header h3{font-size:12px}
+#cinemaMode #cinemaChatPanel .chat-messages{flex:1;min-height:0;overflow-y:auto;padding:10px}
+#cinemaMode #cinemaChatPanel .chat-input{flex:0 0 auto;padding:9px}
+#cinemaMode #cinemaChatPanel .members{display:none!important}
+#cinemaExit{position:absolute;z-index:20;right:10px;top:52px;padding:8px 11px;background:#252b40;color:#fff;border:1px solid #ffffff40;border-radius:8px;font-size:10px}
+#cinemaButton{white-space:nowrap}
+@media(max-width:700px) and (orientation:landscape){
+ #cinemaMode #youtubePlayer{width:75%!important}
+ #cinemaMode #cinemaChatPanel{min-width:0;width:25%;padding:5px}
+ #cinemaMode #cinemaChatPanel .chat-header{gap:6px;padding:6px}
+ #cinemaMode #cinemaChatPanel .community-avatar{width:27px;height:27px}
+ #cinemaMode #cinemaChatPanel .chat-header h3{font-size:9px}
+ #cinemaMode #cinemaChatPanel .chat-header p{font-size:7px}
+ #cinemaMode #cinemaChatPanel .chat-messages{padding:6px}
+ #cinemaMode #cinemaChatPanel .message{max-width:95%;margin-bottom:8px}
+ #cinemaMode #cinemaChatPanel .message-avatar{width:23px;height:23px;flex-basis:23px}
+ #cinemaMode #cinemaChatPanel .message-bubble{padding:6px 8px;font-size:9px}
+ #cinemaMode #cinemaChatPanel .message-name-line{font-size:8px}
+ #cinemaMode #cinemaChatPanel .chat-input{gap:4px;padding:5px}
+ #cinemaMode #cinemaChatPanel .chat-input input{min-width:0;padding:8px;font-size:10px}
+ #cinemaMode #cinemaChatPanel .chat-send{width:34px}
+}
+@media(orientation:portrait){
+ #cinemaMode.active{flex-direction:column}
+ #cinemaMode #youtubePlayer{width:100%!important;height:65%!important;flex:0 0 65%!important}
+ #cinemaMode #cinemaChatPanel{width:100%;height:35%;min-width:0;flex:1 1 35%;border-left:0;border-top:1px solid #343b58}
+}
+</style>
+<script id="nobar-related-cinema-script">
+(function(){
+ const player=document.getElementById("youtubePlayer");
+ const results=document.getElementById("youtubeResults");
+ const chatMain=document.querySelector("#chat .chat-main");
+ if(!player||!results||!chatMain)return;
+
+ // Related search content lives in a drawer instead of the Nobar page.
+ const drawer=document.createElement("aside");
+ drawer.id="relatedDrawer";
+ drawer.setAttribute("aria-label","Video terkait");
+ drawer.innerHTML='<div class="related-drawer-head"><strong>VIDEO TERKAIT</strong><button id="relatedDrawerClose" type="button">TUTUP ✕</button></div>';
+ const backdrop=document.createElement("div");
+ backdrop.id="relatedBackdrop";
+ const edge=document.createElement("button");
+ edge.id="relatedEdgeTab";
+ edge.type="button";
+ edge.textContent="VIDEO TERKAIT";
+ document.body.append(backdrop,drawer,edge);
+ drawer.appendChild(results);
+
+ function setDrawer(open){
+   drawer.classList.toggle("open",open);
+   backdrop.classList.toggle("visible",open);
+   edge.setAttribute("aria-expanded",String(open));
+ }
+ edge.addEventListener("click",()=>setDrawer(!drawer.classList.contains("open")));
+ drawer.querySelector("#relatedDrawerClose").addEventListener("click",()=>setDrawer(false));
+ backdrop.addEventListener("click",()=>setDrawer(false));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false);});
+
+ // Swipe in from the right edge to open; swipe right to close.
+ let startX=0,startY=0;
+ document.addEventListener("touchstart",e=>{
+   const t=e.touches[0];startX=t.clientX;startY=t.clientY;
+ },{passive:true});
+ document.addEventListener("touchend",e=>{
+   const t=e.changedTouches[0],dx=t.clientX-startX,dy=t.clientY-startY;
+   if(Math.abs(dx)<65||Math.abs(dy)>Math.abs(dx))return;
+   if(startX>window.innerWidth-32&&dx<0)setDrawer(true);
+   else if(drawer.classList.contains("open")&&dx>0)setDrawer(false);
+ },{passive:true});
+
+ // Open the drawer after a successful search (preserve original search logic).
+ if(typeof window.searchYouTube==="function"){
+   const originalSearch=window.searchYouTube;
+   window.searchYouTube=async function(){
+     await originalSearch.apply(this,arguments);
+     if(results.children.length)setDrawer(true);
+   };
+ }
+
+ // Cinema view: 3/4 video, 1/4 existing Global Chat.
+ const cinema=document.createElement("div");
+ cinema.id="cinemaMode";
+ const chatPanel=document.createElement("aside");
+ chatPanel.id="cinemaChatPanel";
+ const exit=document.createElement("button");
+ exit.id="cinemaExit";
+ exit.type="button";
+ exit.textContent="KELUAR ✕";
+ cinema.append(exit,player,chatPanel);
+ document.body.appendChild(cinema);
+
+ const playerParent=player.parentNode;
+ const playerNext=player.nextSibling;
+ const chatParent=chatMain.parentNode;
+ const chatNext=chatMain.nextSibling;
+ let active=false,orientationBefore=null;
+
+ async function enterCinema(){
+   if(active)return;
+   active=true;
+   setDrawer(false);
+   chatPanel.appendChild(chatMain);
+   cinema.classList.add("active");
+   document.body.style.overflow="hidden";
+   try{
+     if(!document.fullscreenElement&&cinema.requestFullscreen)await cinema.requestFullscreen();
+   }catch(error){console.info("Fullscreen tidak tersedia:",error);}
+   try{
+     if(screen.orientation&&screen.orientation.lock){
+       orientationBefore=screen.orientation.type;
+       await screen.orientation.lock("landscape");
+     }
+   }catch(error){console.info("Kunci landscape tidak didukung browser:",error);}
+ }
+
+ async function exitCinema(){
+   if(!active)return;
+   active=false;
+   cinema.classList.remove("active");
+   document.body.style.overflow="";
+   if(chatParent)chatParent.insertBefore(chatMain,chatNext);
+   try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(error){}
+   try{if(document.fullscreenElement)await document.exitFullscreen();}catch(error){}
+ }
+
+ exit.addEventListener("click",exitCinema);
+ document.addEventListener("fullscreenchange",()=>{
+   if(active&&!document.fullscreenElement)exitCinema();
+ });
+
+ const head=player.querySelector(".floating-player-head");
+ if(head&&!head.querySelector("#cinemaButton")){
+   const button=document.createElement("button");
+   button.id="cinemaButton";
+   button.type="button";
+   button.textContent="LAYAR LEBAR";
+   button.addEventListener("click",enterCinema);
+   head.appendChild(button);
+ }
+
+ // Restore the player to its original location after cinema mode.
+ const originalLeave=window.leaveWatchRoom;
+ if(typeof originalLeave==="function"){
+   window.leaveWatchRoom=function(){
+     if(active)exitCinema();
+     if(playerParent&&player.parentNode!==playerParent)playerParent.insertBefore(player,playerNext);
+     return originalLeave.apply(this,arguments);
+   };
+ }
+})();
+</script>
+
 </body>
 </html>
