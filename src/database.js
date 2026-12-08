@@ -37,7 +37,7 @@ export class Database {
     return this.data.groups[jid];
   }
 
-  get setting(key) { return this.data.settings[key]; }
+  setting(key) { return this.data.settings[key]; }
   setSetting(key, value) { this.data.settings[key] = value; this.save(); }
 
   save() {
