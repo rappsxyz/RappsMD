@@ -75,10 +75,48 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .music-info h3{font-size:15px}.music-info p{margin-top:5px;color:#7e6d85;font-size:10px}
 .music-buttons{display:flex;gap:9px;margin-top:20px}.music-buttons button{padding:11px 17px;border:1px solid #a900ff44;border-radius:9px;background:#18091f;color:#d398e7;cursor:pointer;transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s ease}
 .music-buttons button:active{transform:scale(.94)}
-.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:15px}.profile-card{padding:25px;text-align:center;background:#0d0614dd;border:1px solid #a900ff35;border-radius:20px}
-.profile-card img{width:140px;height:140px;object-fit:cover;border-radius:50%;border:2px solid var(--purple);box-shadow:0 0 30px #a900ff55}
-.profile-card h2{margin-top:14px}.profile-card p{margin-top:5px;color:#796981;font-size:10px}
-.info-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #ffffff0b;color:#81728a;font-size:11px}.info-row b{color:#d9c2df}
+.profile-grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;align-items:start}
+.profile-card,.profile-settings{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(28,12,40,.96),rgba(8,4,14,.96));border:1px solid #a900ff45;border-radius:22px;box-shadow:0 18px 50px #0005}
+.profile-card{padding:0 22px 22px;text-align:center}
+.profile-cover{height:112px;margin:0 -22px 0;background:radial-gradient(ellipse at 50% 0%,#c34dff77,transparent 65%),linear-gradient(115deg,#310b4a,#10071b 58%,#3a1050);border-bottom:1px solid #c45cff44}
+.profile-avatar-frame{position:relative;width:132px;height:132px;margin:-66px auto 0;padding:5px;border-radius:50%;isolation:isolate}
+.profile-avatar-frame:before{content:"";position:absolute;inset:0;border-radius:50%;padding:4px;background:var(--ring-gradient,linear-gradient(135deg,#379bff,#1d5bb9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 14px #a900ff55)}
+.profile-avatar-frame img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid #100719;box-shadow:0 0 26px #0009}
+.profile-avatar-frame[data-border="red"]{--ring-gradient:linear-gradient(135deg,#ff5364,#a90d2a)}
+.profile-avatar-frame[data-border="blue"]{--ring-gradient:linear-gradient(135deg,#55b8ff,#1855dc)}
+.profile-avatar-frame[data-border="purple"]{--ring-gradient:linear-gradient(135deg,#ed80ff,#7917d9)}
+.profile-avatar-frame[data-border="gold"]{--ring-gradient:linear-gradient(135deg,#fff0a6,#bd8520)}
+.profile-avatar-frame[data-border="rainbow"]{--ring-gradient:conic-gradient(#ff4545,#ffb52e,#fff04a,#49df79,#38aaff,#a45cff,#ff55b5,#ff4545)}
+.profile-identity h2{margin-top:12px;font-size:23px;letter-spacing:.2px;color:#fff}
+.profile-handle{margin-top:5px;color:#a98cb8;font-size:12px}
+.profile-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:13px}
+.profile-chip{padding:6px 10px;border-radius:20px;background:#a900ff20;border:1px solid #bd69ff55;color:#e1b4ff;font-size:9px;font-weight:800;letter-spacing:.7px}
+.profile-chip.verified{display:inline-flex;align-items:center;gap:4px;color:var(--check-color,#379bff);border-color:color-mix(in srgb,var(--check-color,#379bff) 45%,transparent);background:color-mix(in srgb,var(--check-color,#379bff) 13%,transparent)}
+.profile-role-line{margin:11px 0 15px;color:#9c88a7;font-size:10px}
+.profile-handle-pill{display:inline-flex;align-items:center;gap:6px;margin:5px auto 15px;padding:8px 12px;border:1px solid #ffffff18;border-radius:999px;background:#ffffff08;color:#d9c4e3;font-size:10px}
+.avatar-upload{display:block;margin:0 auto;width:max-content;padding:10px 14px;border:1px solid #a900ff66;border-radius:10px;background:#8500bd22;color:#e4b8ff;font-size:9px;font-weight:800;cursor:pointer}
+.avatar-hint{margin-top:8px;color:#806d87;font-size:9px}
+.profile-settings{padding:20px}
+.profile-settings h3{font-size:14px;color:#f3e5fa}
+.profile-settings-sub{margin-top:5px;color:#8f7b98;font-size:10px;line-height:1.5}
+.profile-form-row{display:grid;grid-template-columns:1fr;gap:7px;margin-top:17px}
+.profile-form-row label{color:#bda7c7;font-size:10px;font-weight:700}
+.profile-form-row input,.profile-form-row select{width:100%;padding:12px 13px;background:#08030d;color:#fff;border:1px solid #563268;border-radius:10px;outline:none}
+.profile-form-row input:focus,.profile-form-row select:focus{border-color:#bd65ff;box-shadow:0 0 14px #a900ff22}
+.profile-save{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:linear-gradient(100deg,#7100d9,#b52cff);color:white;font-size:10px;font-weight:800;cursor:pointer}
+.profile-settings-divider{height:1px;margin:20px 0;background:linear-gradient(90deg,transparent,#a900ff55,transparent)}
+.developer-settings{padding:15px;border:1px solid #a900ff42;border-radius:15px;background:linear-gradient(140deg,#240c35aa,#100719aa)}
+.developer-settings h4{font-size:11px;color:#e8c9ff}
+.developer-settings p{margin-top:5px;color:#9b82a8;font-size:9px;line-height:1.5}
+.profile-options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-tag-action{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px;padding:11px 12px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff07}
+.profile-tag-action span{color:#c9b2d4;font-size:10px}
+.profile-tag-action button{padding:7px 10px;border:1px solid #a900ff55;border-radius:8px;background:#a900ff20;color:#e5c2ff;font-size:9px;font-weight:800}
+.info-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff0b;color:#a18da9;font-size:11px}.info-row b{color:#eadcf0;text-align:right}
+.mention-tag{display:inline;border:0;padding:0;background:transparent;color:#c98aff;font:inherit;font-weight:800;cursor:pointer}
+.mention-tag.mention-self{color:#fff;background:#a900ff40;border-radius:4px;padding:0 3px;text-shadow:0 0 9px #c46aff}
+.message-handle{margin-left:6px;color:#806d87;font-size:8px;font-weight:400}
+.member-handle{margin-top:3px;color:#806d87;font-size:8px}
 .chat-layout{display:grid;grid-template-columns:1fr 280px;gap:15px;min-height:550px;margin-top:15px}
 .chat-main{display:flex;flex-direction:column;min-height:550px;background:#0b0611dd;border:1px solid #a900ff35;border-radius:18px;overflow:hidden}
 .chat-header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #a900ff30;cursor:pointer}
@@ -696,9 +734,38 @@ body{background-attachment:scroll!important}
 <div id="musicStatus" class="music-status">● MUSIC OFF <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6m0-6-5 6"/></svg></div>
 </div></section>
 
-<section id="profile" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg> Profile</h2><p>Your dashboard identity.</p></div>
-<div class="profile-grid"><div class="profile-card"><img id="profileAvatar" class="profile-avatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Profile avatar"><h2 id="profileName">User</h2><p id="profileRoleLabel">Community Member • Online</p><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><label class="avatar-upload" for="avatarFile">GANTI FOTO PROFIL</label><div class="avatar-hint" id="avatarStatus">JPG, PNG, atau WebP.</div></div>
-<div class="info-box"><div class="info-row"><span>Nickname</span><b id="profileName2">User</b></div><div class="info-row"><span>Community</span><b>VoidXID Comunity</b></div><div class="info-row"><span>Role</span><b id="profileRoleValue">Member</b></div><div class="info-row"><span>Status</span><b class="online">Online</b></div><div class="info-row"><span>System</span><b>NOBAR INDO</b></div></div>
+<section id="profile" class="page"><div class="section"><h2><i data-lucide="user-round" class="inline-icon"></i> Profile</h2><p>Identitas akun, tag, dan tampilan profil.</p></div>
+<div class="profile-grid">
+ <div class="profile-card">
+  <div class="profile-cover"></div>
+  <div class="profile-avatar-frame" id="profileAvatarFrame" data-border="blue"><img id="profileAvatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Profile avatar"></div>
+  <div class="profile-identity"><h2 id="profileName">User</h2><div class="profile-handle" id="profileUsername">@username</div>
+   <div class="profile-badges"><span class="profile-chip" id="profileRoleChip">MEMBER</span><span class="profile-chip verified" id="profileVerifiedBadge" style="display:none"><i data-lucide="badge-check"></i> VERIFIED</span></div>
+   <p class="profile-role-line" id="profileRoleLabel">Community Member • Online</p>
+  </div>
+  <div class="profile-tag-action"><span>Tag profil <b id="profileTag">@username</b></span><button type="button" onclick="copyProfileTag()">SALIN TAG</button></div>
+  <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+  <label class="avatar-upload" for="avatarFile">GANTI FOTO PROFIL</label><div class="avatar-hint" id="avatarStatus">JPG, PNG, atau WebP.</div>
+ </div>
+ <div class="profile-settings">
+  <h3>PERSONAL PROFILE</h3><p class="profile-settings-sub">Atur nama tampilan. Username tetap menjadi identitas unik dan tag akun lu.</p>
+  <div class="profile-form-row"><label for="displayNameInput">DISPLAY NAME</label><input id="displayNameInput" maxlength="32" placeholder="Nama yang tampil di profil"></div>
+  <div class="info-row"><span>Username</span><b id="profileName2">@username</b></div>
+  <div class="info-row"><span>Community</span><b>NOBAR INDO</b></div>
+  <div class="info-row"><span>Role</span><b id="profileRoleValue">Member</b></div>
+  <div class="info-row"><span>Status</span><b class="online">Online</b></div>
+  <button class="profile-save" type="button" onclick="saveProfileSettings()">SIMPAN DISPLAY NAME</button>
+  <div class="profile-settings-divider"></div>
+  <div class="developer-settings" id="developerProfileSettings" style="display:none">
+   <h4><i data-lucide="crown" class="inline-icon"></i> DEVELOPER CUSTOMIZATION</h4>
+   <p>Khusus developer. Pilih warna ring avatar dan centang verified.</p>
+   <div class="profile-options-grid">
+    <div class="profile-form-row"><label for="borderColorSelect">WARNA BORDER</label><select id="borderColorSelect"><option value="red">Merah</option><option value="blue">Biru</option><option value="purple">Ungu</option><option value="gold">Emas</option><option value="rainbow">Pelangi</option></select></div>
+    <div class="profile-form-row"><label for="checkColorSelect">WARNA CENTANG</label><select id="checkColorSelect"><option value="blue">Biru (Default)</option><option value="red">Merah</option><option value="black">Hitam</option><option value="gray">Abu-abu</option><option value="rainbow">Pelangi</option></select></div>
+   </div>
+   <button class="profile-save" type="button" onclick="saveDeveloperStyle()">SIMPAN TAMPILAN DEVELOPER</button>
+  </div>
+ </div>
 </div></section>
 <div class="footer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg> NOBAR INDO<br><br>By : Rappsxyz Track</div>
 </main></div>
