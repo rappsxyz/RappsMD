@@ -151,6 +151,15 @@ export default {
         return json({ ok: true, room: roomSnapshot(room) });
       }
 
+      if (url.pathname === "/api/rooms/chat" && request.method === "GET") {
+        const code = cleanCode(url.searchParams.get("code"));
+        if (!code) return json({ error: "Kode room tidak valid." }, 400);
+        const { data } = await readDatabase(env);
+        const room = findRoom(data, code);
+        if (!room) return json({ error: "Room tidak ditemukan." }, 404);
+        return json({ ok: true, messages: (room.chat || []).slice(-100) });
+      }
+
       if (url.pathname === "/api/rooms" && request.method === "POST") {
         const body = await request.json();
         const username = cleanUsername(body.username);
@@ -210,6 +219,15 @@ export default {
             return room;
           }
 
+          if (action === "chat") {
+            const message = typeof body.text === "string" ? body.text.trim() : "";
+            if (!message || message.length > 500) throw new Error("MESSAGE_INVALID");
+            room.chat = room.chat || [];
+            room.chat.push({ username, text: message, createdAt: new Date().toISOString() });
+            room.chat = room.chat.slice(-100);
+            return room;
+          }
+
           if (action === "vote") {
             if (!room.videoId) throw new Error("NO_VIDEO");
             if (!room.votes.some(name => name.toLowerCase() === username.toLowerCase())) room.votes.push(username);
@@ -239,12 +257,13 @@ export default {
       const message = String(error.message || error);
       const status = message === "ROOM_NOT_FOUND" ? 404 :
         message === "NOT_ROOM_MEMBER" || message === "HOST_ONLY" ? 403 :
-        message === "VIDEO_INVALID" || message === "NO_VIDEO" || message === "ACTION_INVALID" ? 400 : 500;
+        message === "VIDEO_INVALID" || message === "NO_VIDEO" || message === "MESSAGE_INVALID" || message === "ACTION_INVALID" ? 400 : 500;
       return json({ error: message === "ROOM_NOT_FOUND" ? "Room tidak ditemukan." :
         message === "NOT_ROOM_MEMBER" ? "Gabung room dulu." :
         message === "HOST_ONLY" ? "Hanya host yang bisa mengatur video." :
         message === "VIDEO_INVALID" ? "Video tidak valid." :
         message === "NO_VIDEO" ? "Belum ada video di room." :
+        message === "MESSAGE_INVALID" ? "Pesan kosong atau terlalu panjang." :
         message === "ACTION_INVALID" ? "Aksi tidak valid." : "Server error",
         detail: env.DEBUG === "true" ? message : undefined }, status);
     }
