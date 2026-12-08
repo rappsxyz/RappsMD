@@ -34,7 +34,7 @@ export const sticker = {
   category: "media",
   async execute(ctx) {
     const quoted = ctx.msg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
-    const source = quoted ? { message: quoted } : ctx.msg;
+    const source = quoted ? { key: ctx.msg.key, message: quoted } : ctx.msg;
     const image = source.message?.imageMessage;
     if (!image) return ctx.reply("Kirim atau reply sebuah gambar dengan perintah .sticker");
     const input = await downloadMediaMessage(source, "buffer", {});
