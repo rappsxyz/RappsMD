@@ -14,9 +14,11 @@ async function walk(dir) {
     if (entry.isDirectory()) await walk(full);
     else if (entry.isFile() && entry.name.endsWith(".js")) {
       const mod = await import(pathToFileURL(full).href);
-      if (mod.default?.name && typeof mod.default.execute === "function") {
-        plugins.set(mod.default.name, mod.default);
-        for (const alias of mod.default.aliases || []) plugins.set(alias, mod.default);
+      const candidates = Object.values(mod).flatMap((value) => Array.isArray(value) ? value : [value]);
+      for (const candidate of candidates) {
+        if (!candidate?.name || typeof candidate.execute !== "function") continue;
+        plugins.set(candidate.name, candidate);
+        for (const alias of candidate.aliases || []) plugins.set(alias, candidate);
       }
     }
   }
