@@ -559,6 +559,7 @@ function startChatPolling(){if(chatPollTimer)clearInterval(chatPollTimer);regist
 
 /* WATCH PARTY ROOM */
 let activeRoom=null,roomPollTimer=null,roomSyncTimer=null,lastRoomVideo="",ytPlayer=null;
+let roomStartSeen={},roomListInitialized=false;
 async function roomRequest(action,extra={}){
  const response=await fetch(CHAT_API_URL+"/api/rooms"+(action==="state"?"?code="+encodeURIComponent(activeRoom.code):""),action==="state"?{cache:"no-store"}:{
   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,username:currentUsername,...extra})
@@ -596,6 +597,15 @@ async function loadAvailableRooms(){
   const response=await fetch(CHAT_API_URL+"/api/rooms",{cache:"no-store"}),data=await response.json();
   if(!response.ok)throw new Error(data.error||"Gagal memuat room.");
   const rooms=data.rooms||[];box.innerHTML="";
+  if(roomListInitialized){
+   rooms.forEach(room=>{
+    if(room.startedAt&&roomStartSeen[room.code]&&Number(room.startedAt)>roomStartSeen[room.code]){
+     showRoomToast((room.host||"User")+" Sedang memulai stream Nobar");
+    }
+   });
+  }
+  rooms.forEach(room=>{if(room.startedAt)roomStartSeen[room.code]=Number(room.startedAt);});
+  roomListInitialized=true;
   if(!rooms.length){box.innerHTML='<div class="room-list-empty">Belum ada room aktif. Buat room baru untuk mulai nobar.</div>';return;}
   rooms.slice().reverse().forEach(room=>{
    const card=document.createElement("div");card.className="available-room";
@@ -663,6 +673,7 @@ async function refreshRoom(){
   const data=await roomRequest("state");const room=data.room;showRoom(room);refreshRoomChat();
   if(room.videoId&&room.videoId!==lastRoomVideo){
    const firstStart=!lastRoomVideo;lastRoomVideo=room.videoId;
+   document.getElementById("youtubePlayer").style.display="block";
    document.getElementById("youtubeNow").textContent="▶ NOW PLAYING • "+(room.title||"YouTube video");
    if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById({videoId:room.videoId,startSeconds:Math.floor(room.position||0)});
    if(firstStart)showRoomToast(room.host+" Sedang memulai stream Nobar");
@@ -742,6 +753,7 @@ window.onYouTubeIframeAPIReady=function(){
 };
 document.getElementById("youtubeSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchYouTube();});
 loadAvailableRooms();
+setInterval(()=>{if(!activeRoom)loadAvailableRooms();},12000);
 
 /* SAFE TEXT OUTPUT */
 function escapeHTML(value){const div=document.createElement("div");div.textContent=String(value);return div.innerHTML;}
