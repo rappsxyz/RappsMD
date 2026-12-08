@@ -4,7 +4,7 @@ compatibility_date = "2026-12-08"
 
 [vars]
 DB_OWNER = "rappsxyz"
-DB_REPO = "RappsMD-Database"
+DB_REPO = "RappsMD"
 DB_BRANCH = "main"
 # Configure ADMIN_EMAIL as a Worker secret, not a public variable.
 ALLOWED_ORIGINS = "https://rappsxyz.github.io"
