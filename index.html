@@ -1641,9 +1641,8 @@ window.addEventListener("resize",()=>{
  // Tombol video terkait hanya tersedia ketika stream room benar-benar aktif.
  edge.style.display="none";
  function syncRelatedButton(){
-   const live=Boolean(window.activeRoom&&window.activeRoom.videoId&&player.style.display!=="none");
+   const live=Boolean(typeof activeRoom!=="undefined"&&activeRoom&&activeRoom.videoId&&player.style.display!=="none");
    edge.style.display=live?"block":"none";
-   if(!live)setDrawer(false);
  }
  setInterval(syncRelatedButton,700);
  syncRelatedButton();
