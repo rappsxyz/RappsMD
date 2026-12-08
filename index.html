@@ -1572,11 +1572,12 @@ window.addEventListener("resize",()=>{
  exit.id="cinemaExit";
  exit.type="button";
  exit.textContent="KELUAR ✕";
- cinema.append(exit,player,chatPanel);
- document.body.appendChild(cinema);
-
+ // Keep the player visible in its normal room position until Cinema is opened.
  const playerParent=player.parentNode;
  const playerNext=player.nextSibling;
+ cinema.append(exit,chatPanel);
+ document.body.appendChild(cinema);
+
  const chatParent=chatMain.parentNode;
  const chatNext=chatMain.nextSibling;
  let active=false,orientationBefore=null;
@@ -1585,6 +1586,7 @@ window.addEventListener("resize",()=>{
    if(active)return;
    active=true;
    setDrawer(false);
+   cinema.insertBefore(player,chatPanel);
    chatPanel.appendChild(chatMain);
    cinema.classList.add("active");
    document.body.style.overflow="hidden";
