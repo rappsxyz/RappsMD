@@ -1,42 +1,36 @@
-# RappsMD — WhatsApp Automation Engine
+# Aleya Multidevice
 
-Bot WhatsApp modular berbasis Node.js dan Baileys. Source code, arsitektur, dan desain command deck dibuat khusus untuk repository ini; ZIP referensi hanya dipakai untuk melihat ide fitur.
+**WhatsApp Multi-Device Bot**  
+Developer: **Rappsxyz**  
+Version: **1.0.0**
 
-## Menjalankan
+Aleya is being rebuilt from the supplied modular bot source. Its user-facing identity, menu system, configuration experience, and documentation are being redesigned as a separate product.
 
-1. Gunakan Node.js 20 atau lebih baru.
-2. Clone repository ini.
-3. Jalankan `npm install`.
-4. Salin `.env.example` menjadi `.env`.
-5. Isi `PAIRING_NUMBER` dan `OWNER_NUMBER` dengan nomor format internasional tanpa tanda plus.
-6. Jalankan `npm start`, lalu masukkan pairing code melalui WhatsApp > Perangkat tertaut > Tautkan dengan nomor telepon.
+## Requirements
 
-Jangan unggah folder `session/`, `.env`, atau kredensial WhatsApp ke GitHub. Untuk hosting 24 jam, gunakan server Node.js/VPS yang selalu aktif dan penyimpanan persisten.
+- Node.js 22 or newer
+- npm
+- A WhatsApp account for pairing
+- Optional API credentials for features that use external providers
 
-## Command
+## Setup
 
-- Umum: `.menu`, `.ping`, `.botinfo`
-- Akun: `.profile`, `.daily`, `.rank`
-- Tools: `.calc`, `.qr`, `.sticker`
-- AI opsional: `.ai` (memerlukan `OPENAI_API_KEY`)
-- Grup: `.groupinfo`, `.welcome`, `.antilink`, `.tagall`, `.kick`, `.promote`, `.demote`, `.open`, `.close`, `.linkgc`
-- Owner: `.mode`, `.setprefix`, `.notify`, `.announce`, `.restart`
+1. Install dependencies with `npm install`.
+2. Edit `config.js` and set the owner number.
+3. Set `session.pairingNumber` to the WhatsApp number to pair, or leave it empty if the startup flow asks for it.
+4. Start with `npm start`.
 
-Perintah moderasi grup membutuhkan izin admin yang sesuai. Fitur anti-link membutuhkan bot menjadi admin agar dapat menghapus pesan.
+## Configuration
 
-## Notifikasi lintas platform
+The main configuration is in `config.js`. Keep API keys and session credentials private; never commit real secrets.
 
-Atur satu atau beberapa tujuan berikut di environment:
-- `WA_NOTIFICATION_JID`: JID grup WhatsApp.
-- `WA_CHANNEL_JID`: JID channel/newsletter WhatsApp yang dapat diakses akun bot.
-- `TELEGRAM_BOT_TOKEN` dan `TELEGRAM_CHAT_ID`: bot Telegram dan tujuan notifikasi.
+## Migration status
 
-Perintah `.announce` mengirim pengumuman hanya ke tujuan notifikasi yang dikonfigurasi. Ini tidak otomatis menautkan bot Telegram lama; integrasi Telegram membutuhkan token bot dan ID tujuan yang valid.
+The source is being migrated in batches. A file appearing in this repository does not automatically mean its command has passed runtime tests. Features that depend on external APIs may require provider credentials and can break if upstream services change.
 
-## Keamanan dan catatan
+## Dependency notices
 
-- Session dan environment rahasia dikecualikan dari Git.
-- Database JSON lokal dibuat otomatis di `data/database.json`.
-- Daily reward: 100 points dan 25 EXP per hari.
-- Jalankan dengan process manager (misalnya PM2) untuk auto-restart setelah proses berhenti.
-- Baileys adalah library tidak resmi yang berinteraksi dengan WhatsApp Web; gunakan secara wajar dan patuhi ketentuan WhatsApp.
+The WhatsApp transport package retained for this build is the Elaina Baileys fork:
+`@rexxhayanasi/elaina-baileys`.
+
+Third-party packages retain their own license and copyright notices. Preserve required upstream notices when redistributing their code.
