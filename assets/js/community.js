@@ -168,6 +168,13 @@
     const p=document.createElement("p");p.textContent=row.content;meta.append(b,t);body.append(meta,p);el.append(img,body);box.append(el);
     if(nearBottom)box.scrollTop=box.scrollHeight;
   }
+  $("#joinRoomToggle").addEventListener("click", async () => {
+    const code = prompt("Masukkan kode undangan private room:");
+    if (!code) return;
+    const {data,error}=await client.rpc("join_room_by_code",{code:code.trim().toUpperCase()});
+    if(error){notify(error.message);return;}
+    await loadRooms(); await selectRoom(data);
+  });
   $("#createRoomToggle").addEventListener("click", async () => {
     const name = prompt("Nama room (2–40 karakter):"); if (!name) return;
     const visibility = confirm("Jadikan private room? OK = private, Cancel = public") ? "private" : "public";
@@ -225,6 +232,7 @@
     e.preventDefault();if(!activeRoom)return;
     const id=extractVideoId($("#youtubeUrl").value.trim());
     if(!id){notify("Link YouTube tidak valid. Masukkan URL video YouTube.");return;}
+    if(activeRoom.owner_id!==user.id){notify("Hanya host room yang dapat mengganti video.");return;}
     if(!playerReady&&!window.YT?.Player){notify("YouTube Player sedang dimuat. Coba lagi sebentar.");return;}
     createPlayer(id,0,true);
     const {error}=await client.from("watch_states").upsert({room_id:activeRoom.id,video_id:id,current_time:0,is_playing:true,updated_by:user.id,updated_at:new Date().toISOString()});
@@ -249,13 +257,13 @@
     setTimeout(()=>applyingRemote=false,700);
   }
   async function pushWatchState(){
-    if(!activeRoom||!player?.getCurrentTime||applyingRemote)return;
+    if(!activeRoom||activeRoom.owner_id!==user.id||!player?.getCurrentTime||applyingRemote)return;
     const state={room_id:activeRoom.id,video_id:currentVideoId,current_time:player.getCurrentTime(),is_playing:player.getPlayerState()===1,updated_by:user.id,updated_at:new Date().toISOString()};
     const {error}=await client.from("watch_states").upsert(state);
     if(error)notify(error.message);
   }
   setInterval(()=>{
-    if(!activeRoom||!player?.getCurrentTime||!currentVideoId||applyingRemote)return;
+    if(!activeRoom||activeRoom.owner_id!==user.id||!player?.getCurrentTime||!currentVideoId||applyingRemote)return;
     const state={room_id:activeRoom.id,video_id:currentVideoId,current_time:player.getCurrentTime(),is_playing:player.getPlayerState()===1,updated_by:user.id,updated_at:new Date().toISOString()};
     client.from("watch_states").upsert(state).then(({error})=>{if(error)console.warn(error.message);});
   },8000);
