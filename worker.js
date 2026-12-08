@@ -88,6 +88,47 @@ function cleanUsername(value) {
 function cleanCode(value) {
   return typeof value === "string" && /^[A-Z0-9]{6}$/.test(value.toUpperCase()) ? value.toUpperCase() : "";
 }
+function cleanDisplayName(value, fallback) {
+  if (typeof value !== "string") return fallback;
+  const name = value.trim().replace(/\\s+/g, " ").slice(0, 32);
+  return name || fallback;
+}
+const BORDER_COLORS = ["red", "blue", "purple", "gold", "rainbow"];
+const CHECK_COLORS = ["blue", "red", "black", "gray", "rainbow"];
+function pruneRoom(room, now = Date.now()) {
+  room.members = Array.isArray(room.members) ? room.members : [];
+  room.memberSeen = room.memberSeen && typeof room.memberSeen === "object" ? room.memberSeen : {};
+  let changed = false;
+  const cutoff = now - 20000;
+  const before = room.members.length;
+  room.members = room.members.filter(name => {
+    const key = String(name).toLowerCase();
+    if (!room.memberSeen[key]) {
+      room.memberSeen[key] = now;
+      changed = true;
+      return true;
+    }
+    if (Number(room.memberSeen[key]) < cutoff) {
+      delete room.memberSeen[key];
+      changed = true;
+      return false;
+    }
+    return true;
+  });
+  if (room.members.length !== before) changed = true;
+  if (!room.members.length && !room.closedAt) {
+    room.videoId = ""; room.title = ""; room.playing = false; room.position = 0;
+    room.closedAt = new Date(now).toISOString(); room.updatedAt = now; changed = true;
+  } else if (room.members.length && !room.members.some(name => name.toLowerCase() === String(room.host || "").toLowerCase())) {
+    room.host = room.members[0]; room.updatedAt = now; changed = true;
+  }
+  return changed;
+}
+function closeRoom(room, now = Date.now()) {
+  room.members = []; room.memberSeen = {}; room.videoId = ""; room.title = "";
+  room.playing = false; room.position = 0; room.votes = [];
+  room.closedAt = new Date(now).toISOString(); room.updatedAt = now;
+}
 function findRoom(db, code) {
   return (db.rooms || []).find(room => room.code === code);
 }
@@ -150,19 +191,32 @@ export default {
         const body = await request.json();
         const username = cleanUsername(body.username);
         const avatarData = typeof body.avatarData === "string" ? body.avatarData : "";
+        const hasAvatar = Object.prototype.hasOwnProperty.call(body, "avatarData");
+        const hasDisplayName = Object.prototype.hasOwnProperty.call(body, "displayName");
+        const hasStyle = Object.prototype.hasOwnProperty.call(body, "borderColor") || Object.prototype.hasOwnProperty.call(body, "checkColor");
         if (!username) return json({ error: "Username tidak valid." }, 400);
-        if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(avatarData) || avatarData.length > 18000) {
+        if (hasAvatar && (!/^data:image\\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(avatarData) || avatarData.length > 18000)) {
           return json({ error: "Foto tidak valid atau terlalu besar setelah kompresi." }, 400);
+        }
+        if (hasDisplayName && (typeof body.displayName !== "string" || body.displayName.trim().length < 1 || body.displayName.trim().length > 32)) {
+          return json({ error: "Display name harus 1–32 karakter." }, 400);
+        }
+        if (hasStyle && (!BORDER_COLORS.includes(String(body.borderColor || "blue")) || !CHECK_COLORS.includes(String(body.checkColor || "blue")))) {
+          return json({ error: "Pilihan border atau centang tidak valid." }, 400);
         }
         const result = await mutate(env, db => {
           db.users = db.users || [];
-          const user = db.users.find(item =>
-            String(item.username || "").toLowerCase() === username.toLowerCase()
-          );
+          const user = db.users.find(item => String(item.username || "").toLowerCase() === username.toLowerCase());
           if (!user) throw new Error("USER_NOT_FOUND");
-          user.avatar = avatarData;
-          user.avatarUpdatedAt = new Date().toISOString();
-          return { username: user.username };
+          if (hasAvatar) { user.avatar = avatarData; user.avatarUpdatedAt = new Date().toISOString(); }
+          if (hasDisplayName) user.displayName = cleanDisplayName(body.displayName, user.username);
+          if (hasStyle) {
+            if (user.role !== "developer") throw new Error("DEVELOPER_ONLY");
+            user.borderColor = String(body.borderColor || "blue");
+            user.checkColor = String(body.checkColor || "blue");
+          }
+          user.profileUpdatedAt = new Date().toISOString();
+          return { username: user.username, displayName: user.displayName || user.username, role: user.role || "member", borderColor: user.borderColor || "blue", checkColor: user.checkColor || "blue" };
         });
         return json({ ok: true, user: result.result });
       }
@@ -179,7 +233,7 @@ export default {
         const result = await mutate(env, db => {
           db.users = db.users || [];
           if (!db.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-            db.users.push({ username, role: "member", createdAt: new Date().toISOString() });
+            db.users.push({ username, displayName: username, role: "member", borderColor: "blue", checkColor: "blue", createdAt: new Date().toISOString() });
           }
         });
         return json({ ok: true, users: result.data.users });
@@ -206,9 +260,22 @@ export default {
       if (url.pathname === "/api/rooms" && request.method === "GET") {
         const code = cleanCode(url.searchParams.get("code"));
         const { data } = await readDatabase(env);
-        if (!code) return json({ ok: true, rooms: (data.rooms || []).filter(room => Date.now() - new Date(room.createdAt || 0).getTime() < 86400000).slice(-50).map(roomSnapshot) });
+        if (!code) {
+          const now = Date.now();
+          const needsCleanup = (data.rooms || []).some(room => pruneRoom(room, now));
+          if (needsCleanup) {
+            await mutate(env, db => { (db.rooms || []).forEach(room => pruneRoom(room, now)); });
+            const refreshed = await readDatabase(env);
+            data.rooms = refreshed.data.rooms || [];
+          }
+          return json({ ok: true, rooms: (data.rooms || []).filter(room => !room.closedAt && Date.now() - new Date(room.createdAt || 0).getTime() < 86400000).slice(-50).map(roomSnapshot) });
+        }
         const room = findRoom(data, code);
         if (!room) return json({ error: "Room tidak ditemukan." }, 404);
+        if (pruneRoom(room) || room.closedAt) {
+          await mutate(env, db => { const target = findRoom(db, code); if (target) pruneRoom(target); });
+          return json({ error: "Room sudah ditutup karena semua anggota keluar atau offline." }, 410);
+        }
         return json({ ok: true, room: roomSnapshot(room) });
       }
 
@@ -236,9 +303,10 @@ export default {
               if (!findRoom(db, code)) break;
             }
             const room = {
-              code, host: username, members: [username], videoId: "", title: "",
-              position: 0, playing: false, updatedAt: Date.now(), votes: [],
-              createdAt: new Date().toISOString()
+              code, host: username, members: [username],
+              memberSeen: { [username.toLowerCase()]: Date.now() },
+              videoId: "", title: "", position: 0, playing: false,
+              updatedAt: Date.now(), votes: [], createdAt: new Date().toISOString()
             };
             db.rooms.push(room);
             db.rooms = db.rooms.slice(-100);
@@ -251,13 +319,30 @@ export default {
 
           room.members = room.members || [];
           room.votes = room.votes || [];
+          room.memberSeen = room.memberSeen || {};
+          pruneRoom(room);
+          if (room.closedAt) throw new Error("ROOM_CLOSED");
 
           if (action === "join") {
             if (!room.members.some(name => name.toLowerCase() === username.toLowerCase())) room.members.push(username);
+            room.memberSeen[username.toLowerCase()] = Date.now();
             return room;
           }
-
+          if (action === "heartbeat") {
+            if (!room.members.some(name => name.toLowerCase() === username.toLowerCase())) throw new Error("NOT_ROOM_MEMBER");
+            room.memberSeen[username.toLowerCase()] = Date.now();
+            return room;
+          }
+          if (action === "leave") {
+            room.members = room.members.filter(name => name.toLowerCase() !== username.toLowerCase());
+            delete room.memberSeen[username.toLowerCase()];
+            room.votes = room.votes.filter(name => name.toLowerCase() !== username.toLowerCase());
+            if (!room.members.length) closeRoom(room);
+            else if (room.host.toLowerCase() === username.toLowerCase()) room.host = room.members[0];
+            return room;
+          }
           if (!room.members.some(name => name.toLowerCase() === username.toLowerCase())) throw new Error("NOT_ROOM_MEMBER");
+          room.memberSeen[username.toLowerCase()] = Date.now();
 
           if (action === "play") {
             if (room.host.toLowerCase() !== username.toLowerCase()) throw new Error("HOST_ONLY");
@@ -318,12 +403,15 @@ export default {
     } catch (error) {
       const message = String(error.message || error);
       const status = message === "ROOM_NOT_FOUND" || message === "USER_NOT_FOUND" ? 404 :
-        message === "NOT_ROOM_MEMBER" || message === "HOST_ONLY" ? 403 :
-        message === "VIDEO_INVALID" || message === "NO_VIDEO" || message === "MESSAGE_INVALID" || message === "ACTION_INVALID" ? 400 : 500;
+        message === "NOT_ROOM_MEMBER" || message === "HOST_ONLY" || message === "DEVELOPER_ONLY" ? 403 :
+        message === "VIDEO_INVALID" || message === "NO_VIDEO" || message === "MESSAGE_INVALID" || message === "ACTION_INVALID" ? 400 :
+        message === "ROOM_CLOSED" ? 410 : 500;
       return json({ error: message === "ROOM_NOT_FOUND" ? "Room tidak ditemukan." :
         message === "USER_NOT_FOUND" ? "Pengguna tidak ditemukan." :
         message === "NOT_ROOM_MEMBER" ? "Gabung room dulu." :
         message === "HOST_ONLY" ? "Hanya host yang bisa mengatur video." :
+        message === "DEVELOPER_ONLY" ? "Pengaturan border dan centang hanya untuk developer." :
+        message === "ROOM_CLOSED" ? "Room sudah ditutup." :
         message === "VIDEO_INVALID" ? "Video tidak valid." :
         message === "NO_VIDEO" ? "Belum ada video di room." :
         message === "MESSAGE_INVALID" ? "Pesan kosong atau terlalu panjang." :
