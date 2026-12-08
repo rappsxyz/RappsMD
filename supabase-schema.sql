@@ -65,9 +65,18 @@ begin
   if char_length(desired_username) < 3 then
     desired_username := 'user' || substr(replace(new.id::text,'-',''),1,8);
   end if;
+  if exists(select 1 from public.profiles where username=left(desired_username,24)) then
+    desired_username := left(desired_username,15) || '_' || substr(replace(new.id::text,'-',''),1,8);
+  end if;
   insert into public.profiles(id,username)
   values(new.id, left(desired_username,24))
   on conflict (id) do nothing;
+
+  -- Bootstrap the shared public room on the first registration.
+  if not exists(select 1 from public.rooms where name='general' and visibility='public') then
+    insert into public.rooms(name,description,visibility,owner_id)
+    values('general','Obrolan umum komunitas RappsMD.','public',new.id);
+  end if;
   return new;
 end;
 $$;
@@ -81,8 +90,8 @@ for each row execute procedure public.handle_new_user();
 insert into public.rooms(name,description,visibility,owner_id)
 select 'general','Obrolan umum komunitas RappsMD.','public',p.id
 from public.profiles p
-where p.role='admin'
-and not exists (select 1 from public.rooms where name='general')
+where not exists (select 1 from public.rooms where name='general' and visibility='public')
+order by p.created_at
 limit 1;
 
 -- Create owner membership automatically for new rooms.
@@ -153,8 +162,8 @@ create policy "rooms owner update" on public.rooms for update to authenticated
 using (owner_id=auth.uid()) with check (owner_id=auth.uid());
 
 drop policy if exists "members read room" on public.room_members;
-create policy "members read room" on public.room_members for select to authenticated
-using (user_id=auth.uid() or exists(select 1 from public.room_members mine where mine.room_id=room_id and mine.user_id=auth.uid()));
+create policy "members read own membership" on public.room_members for select to authenticated
+using (user_id=auth.uid());
 -- Membership insertion is performed through the two SECURITY DEFINER join functions or room-owner trigger.
 
 drop policy if exists "messages read room members" on public.messages;
@@ -167,12 +176,24 @@ with check (user_id=auth.uid() and exists(select 1 from public.room_members rm w
 drop policy if exists "watch state read members" on public.watch_states;
 create policy "watch state read members" on public.watch_states for select to authenticated
 using (exists(select 1 from public.room_members rm where rm.room_id=watch_states.room_id and rm.user_id=auth.uid()));
-drop policy if exists "watch state update members" on public.watch_states;
-create policy "watch state update members" on public.watch_states for update to authenticated
-using (exists(select 1 from public.room_members rm where rm.room_id=watch_states.room_id and rm.user_id=auth.uid()))
-with check (exists(select 1 from public.room_members rm where rm.room_id=watch_states.room_id and rm.user_id=auth.uid()));
+drop policy if exists "watch state update host" on public.watch_states;
+create policy "watch state update host" on public.watch_states for update to authenticated
+using (exists(select 1 from public.rooms r where r.id=watch_states.room_id and r.owner_id=auth.uid()))
+with check (exists(select 1 from public.rooms r where r.id=watch_states.room_id and r.owner_id=auth.uid()));
+drop policy if exists "watch state insert host" on public.watch_states;
+create policy "watch state insert host" on public.watch_states for insert to authenticated
+with check (exists(select 1 from public.rooms r where r.id=watch_states.room_id and r.owner_id=auth.uid()));
 
--- Realtime: enable these tables in Database > Publications if not already enabled.
-alter publication supabase_realtime add table public.messages;
-alter publication supabase_realtime add table public.watch_states;
-alter publication supabase_realtime add table public.room_members;
+-- Realtime: add tables only when they are not already in the publication.
+do $
+begin
+  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='messages') then
+    alter publication supabase_realtime add table public.messages;
+  end if;
+  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='watch_states') then
+    alter publication supabase_realtime add table public.watch_states;
+  end if;
+  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='room_members') then
+    alter publication supabase_realtime add table public.room_members;
+  end if;
+end $;
