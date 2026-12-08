@@ -385,7 +385,7 @@ h1,h2,h3,.brand-name,.hero-name,.path{font-family:'Space Grotesk','DM Sans',sans
 </div>
 <div class="watch-search"><input id="youtubeSearch" type="text" maxlength="100" placeholder="Cari video YouTube atau YouTube Live..." autocomplete="off"><button onclick="searchYouTube()">SEARCH</button></div>
 <div id="watchStatus" class="watch-status">Buat atau gabung room untuk mulai nobar bersama. Pencarian YouTube tetap bisa digunakan.</div>
-<div id="youtubePlayer" class="youtube-player"><iframe id="youtubeFrame" src="" title="YouTube Player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div id="youtubeNow" class="youtube-now">No video selected.</div></div>
+<div id="youtubePlayer" class="youtube-player"><div id="youtubeFrame"></div><div id="youtubeNow" class="youtube-now">No video selected.</div></div>
 <div id="youtubeResults" class="youtube-results"></div>
 </div></section>
 
@@ -555,7 +555,7 @@ async function registerCurrentUser(){
 function startChatPolling(){if(chatPollTimer)clearInterval(chatPollTimer);registerCurrentUser().finally(refreshChat);chatPollTimer=setInterval(refreshChat,5000);}
 
 /* WATCH PARTY ROOM */
-let activeRoom=null,roomPollTimer=null,roomSyncTimer=null,lastRoomVideo="";
+let activeRoom=null,roomPollTimer=null,roomSyncTimer=null,lastRoomVideo="",ytPlayer=null;
 async function roomRequest(action,extra={}){
  const response=await fetch(CHAT_API_URL+"/api/rooms"+(action==="state"?"?code="+encodeURIComponent(activeRoom.code):""),action==="state"?{cache:"no-store"}:{
   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,username:currentUsername,...extra})
@@ -598,24 +598,27 @@ async function refreshRoom(){
   const data=await roomRequest("state");const room=data.room;showRoom(room);
   if(room.videoId&&room.videoId!==lastRoomVideo){
    lastRoomVideo=room.videoId;
-   const player=document.getElementById("youtubePlayer");
-   document.getElementById("youtubeFrame").src="https://www.youtube.com/embed/"+encodeURIComponent(room.videoId)+"?autoplay=1&start="+Math.floor(room.position||0);
+   document.getElementById("youtubePlayer").style.display="block";
    document.getElementById("youtubeNow").textContent="▶ NOW PLAYING • "+(room.title||"YouTube video");
-   player.style.display="block";
+   if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById({videoId:room.videoId,startSeconds:Math.floor(room.position||0)});
   }else if(!room.videoId&&lastRoomVideo){
-   lastRoomVideo="";document.getElementById("youtubeFrame").src="";
+   lastRoomVideo="";
+   if(ytPlayer&&ytPlayer.stopVideo)ytPlayer.stopVideo();
    document.getElementById("youtubePlayer").style.display="none";
    document.getElementById("watchStatus").textContent="Video dilewati oleh voting. Host bisa memilih video berikutnya.";
+  }else if(room.videoId&&ytPlayer&&ytPlayer.getCurrentTime){
+   const localTime=ytPlayer.getCurrentTime(),targetTime=Number(room.position||0);
+   if(Math.abs(localTime-targetTime)>4)ytPlayer.seekTo(targetTime,true);
+   if(room.playing&&ytPlayer.getPlayerState()!==1)ytPlayer.playVideo();
+   if(!room.playing&&ytPlayer.getPlayerState()===1)ytPlayer.pauseVideo();
   }
  }catch(error){document.getElementById("roomStatus").textContent=error.message;}
 }
 async function syncHostPlayback(){
- if(!activeRoom||activeRoom.host.toLowerCase()!==currentUsername.toLowerCase()||!activeRoom.videoId)return;
- const frame=document.getElementById("youtubeFrame");
+ if(!activeRoom||activeRoom.host.toLowerCase()!==currentUsername.toLowerCase()||!activeRoom.videoId||!ytPlayer||!ytPlayer.getCurrentTime)return;
  try{
-  const current=new URL(frame.src);
-  const start=Number(current.searchParams.get("start")||0);
-  await roomRequest("sync",{code:activeRoom.code,position:start,playing:true});
+  const state=ytPlayer.getPlayerState();
+  await roomRequest("sync",{code:activeRoom.code,position:ytPlayer.getCurrentTime(),playing:state===1});
  }catch(error){}
 }
 async function voteSkip(){
@@ -660,14 +663,22 @@ async function searchYouTube(){
 }
 function playYouTube(videoId,title){
  if(activeRoom){publishRoomVideo(videoId,title);return;}
- const player=document.getElementById("youtubePlayer"),frame=document.getElementById("youtubeFrame"),now=document.getElementById("youtubeNow");
- frame.src="https://www.youtube.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1";
- now.textContent="▶ NOW PLAYING • "+title;player.style.display="block";player.scrollIntoView({behavior:"smooth",block:"start"});
+ const player=document.getElementById("youtubePlayer"),now=document.getElementById("youtubeNow");
+ now.textContent="▶ NOW PLAYING • "+title;player.style.display="block";
+ if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById(videoId);
+ player.scrollIntoView({behavior:"smooth",block:"start"});
 }
+window.onYouTubeIframeAPIReady=function(){
+ ytPlayer=new YT.Player("youtubeFrame",{width:"100%",height:"390",videoId:"",playerVars:{playsinline:1,rel:0},events:{
+  onReady:function(){if(activeRoom)refreshRoom();},
+  onStateChange:function(){}
+ }});
+};
 document.getElementById("youtubeSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchYouTube();});
 
 /* SAFE TEXT OUTPUT */
 function escapeHTML(value){const div=document.createElement("div");div.textContent=String(value);return div.innerHTML;}
 </script>
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
