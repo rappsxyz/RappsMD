@@ -16,6 +16,7 @@ Create a fine-grained personal access token restricted to **only** `RappsMD-Data
 Deploy `cloudflare-worker/src/index.js` using Cloudflare Workers. Set variables from `cloudflare-worker/wrangler.toml` and add these secrets:
 - `GITHUB_TOKEN`: fine-grained token described above.
 - `APP_SECRET`: a random private secret of at least 32 bytes.
+- `ADMIN_EMAIL`: email address that should receive the first admin role (set this before that account registers).
 
 Set `ALLOWED_ORIGINS` to the GitHub Pages origin only (for example `https://rappsxyz.github.io`). Deploy and copy the Worker URL.
 
