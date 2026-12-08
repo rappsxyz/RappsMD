@@ -725,7 +725,7 @@ body{background-attachment:scroll!important}
 <div class="watch-stage" id="watchStage">
 <div class="room-topbar"><div><small>ROOM CODE</small><strong id="roomCodeLabel">------</strong></div><div class="skip-meter" id="roomMemberCount">0 anggota</div><button id="noticeSoundButton" onclick="toggleNoticeSound()"><i data-lucide="bell-off" class="inline-icon"></i> SUARA OFF</button><button onclick="leaveWatchRoom()">KELUAR ROOM</button></div>
 <div id="roomStatus" class="watch-status">Menunggu video...</div>
-<div id="youtubePlayer" class="youtube-player"><div class="floating-player-head"><span>● NOBAR INDO PLAYER</span><button id="floatingPlayerToggle" onclick="toggleFloatingPlayer()">MINIMIZE</button></div><div class="youtube-frame-wrap"><div id="youtubeFrame"></div></div><div id="youtubeNow" class="youtube-now">▶ Menunggu host memulai stream...</div></div>
+<div id="youtubePlayer" class="youtube-player"><div class="floating-player-head"><span>● NOBAR INDO PLAYER</span><button id="roomPlayToggle" onclick="toggleRoomPlayback()">PLAY / PAUSE</button><button id="floatingPlayerToggle" onclick="toggleFloatingPlayer()">MINIMIZE</button></div><div class="youtube-frame-wrap"><div id="youtubeFrame"></div></div><div id="youtubeNow" class="youtube-now">▶ Menunggu host memulai stream...</div></div>
 <div class="room-controls room-live-controls"><span class="skip-meter" id="skipVoteCount">Voting skip: 0/10</span><button class="skip-vote" onclick="voteSkip()">VOTE SKIP</button><span id="skipVoteHint">Video dilewati setelah 10 anggota berbeda vote.</span></div>
 <div class="room-host-tools"><div class="watch-search"><input id="youtubeSearch" type="text" maxlength="100" placeholder="Cari video YouTube atau YouTube Live..." autocomplete="off"><button onclick="searchYouTube()">SEARCH</button></div><div id="youtubeResults" class="youtube-results"></div></div>
 <div class="room-chat"><div class="room-chat-head"><strong><i data-lucide="messages-square" class="inline-icon"></i> OBROLAN ROOM</strong><span id="roomChatStatus">Terhubung ke room</span></div><div id="roomChatMessages" class="room-chat-messages"><div class="room-chat-empty">Belum ada obrolan. Sapa anggota room!</div></div><form class="room-chat-form" onsubmit="sendRoomChat(event)"><input id="roomChatInput" maxlength="500" autocomplete="off" placeholder="Tulis pesan ke anggota room..."><button type="submit">KIRIM</button></form></div>
@@ -1143,7 +1143,7 @@ function toggleFloatingPlayer(){
 }
 
 /* WATCH PARTY ROOM */
-let activeRoom=null,roomPollTimer=null,roomSyncTimer=null,lastRoomVideo="",ytPlayer=null;
+let activeRoom=null,roomPollTimer=null,roomSyncTimer=null,lastRoomVideo="",ytPlayer=null,lastRoomHeartbeatAt=0;
 let roomStartSeen={},roomListInitialized=false;
 async function roomRequest(action,extra={}){
  const response=await fetch(CHAT_API_URL+"/api/rooms"+(action==="state"?"?code="+encodeURIComponent(activeRoom.code):""),action==="state"?{cache:"no-store"}:{
@@ -1201,8 +1201,10 @@ async function loadAvailableRooms(){
   });
  }catch(error){box.innerHTML='<div class="room-list-empty">Gagal memuat daftar room. Coba refresh.</div>';}
 }
-function leaveWatchRoom(){
- activeRoom=null;lastRoomVideo="";
+function leaveWatchRoom(options={}){
+ const leavingRoom=activeRoom;
+ if(leavingRoom&&!options.skipRequest)roomRequest("leave",{code:leavingRoom.code}).catch(()=>{});
+ activeRoom=null;lastRoomVideo="";lastRoomHeartbeatAt=0;
  if(roomPollTimer)clearInterval(roomPollTimer);if(roomSyncTimer)clearInterval(roomSyncTimer);
  if(ytPlayer&&ytPlayer.stopVideo)ytPlayer.stopVideo();
  document.getElementById("youtubePlayer").style.display="none";
@@ -1220,6 +1222,7 @@ function showRoomToast(message){
 function startRoomPolling(){
  if(roomPollTimer)clearInterval(roomPollTimer);
  if(roomSyncTimer)clearInterval(roomSyncTimer);
+ lastRoomHeartbeatAt=0;
  refreshRoom();
  roomPollTimer=setInterval(refreshRoom,2500);
  roomSyncTimer=setInterval(syncHostPlayback,4000);
@@ -1237,15 +1240,18 @@ async function refreshRoomChat(){
    const newest=messages[messages.length-1];
    const key=[newest.createdAt,newest.username,newest.text].join("|");
    if(roomChatInitialized&&key!==lastRoomMessageKey&&String(newest.username).toLowerCase()!==currentUsername.toLowerCase()){
-    playNoticeTone("chat");showRoomToast((newest.username||"User")+": "+(newest.text||"Pesan baru"));
+    playNoticeTone("chat");
+    if(String(newest.text||"").toLowerCase().includes("@"+currentUsername.toLowerCase()))showRoomToast("Lu ditag oleh @"+newest.username);
+    else showRoomToast((newest.username||"User")+": "+(newest.text||"Pesan baru"));
    }
    lastRoomMessageKey=key;roomChatInitialized=true;
   }else{roomChatInitialized=true;lastRoomMessageKey="";}
   if(!messages.length){box.innerHTML='<div class="room-chat-empty">Belum ada obrolan. Sapa anggota room!</div>';}
   messages.forEach(item=>{
    const row=document.createElement("div");row.className="room-chat-message"+(String(item.username).toLowerCase()===currentUsername.toLowerCase()?" own":"");
-   const name=document.createElement("div");name.className="room-chat-name";name.textContent=item.username||"Guest";
-   const bubble=document.createElement("div");bubble.className="room-chat-bubble";bubble.textContent=item.text||"";
+   const user=chatUsersCache.find(entry=>String(entry.username||"").toLowerCase()===String(item.username||"").toLowerCase())||{};
+   const name=document.createElement("div");name.className="room-chat-name";name.textContent=(user.displayName||item.username||"Guest")+"  @"+(item.username||"guest");
+   const bubble=document.createElement("div");bubble.className="room-chat-bubble";appendTaggedText(bubble,item.text||"");
    const time=document.createElement("div");time.className="room-chat-time";time.textContent=item.createdAt?new Date(item.createdAt).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
    row.append(name,bubble,time);box.appendChild(row);
   });
@@ -1266,33 +1272,61 @@ async function sendRoomChat(event){
 async function refreshRoom(){
  if(!activeRoom)return;
  try{
-  const data=await roomRequest("state");const room=data.room;showRoom(room);refreshRoomChat();
+  if(Date.now()-lastRoomHeartbeatAt>5000){
+   await roomRequest("heartbeat",{code:activeRoom.code});
+   lastRoomHeartbeatAt=Date.now();
+  }
+  const data=await roomRequest("state");const room=data.room;
+  if(!room.members||!room.members.some(name=>String(name).toLowerCase()===currentUsername.toLowerCase())){
+   showRoomToast("Room sudah ditutup atau sesi lu berakhir.");
+   leaveWatchRoom({skipRequest:true});return;
+  }
+  showRoom(room);refreshRoomChat();
   if(room.videoId&&room.videoId!==lastRoomVideo){
    const firstStart=!lastRoomVideo;lastRoomVideo=room.videoId;
    document.getElementById("youtubePlayer").style.display="block";
    document.getElementById("youtubeNow").textContent="▶ NOW PLAYING • "+(room.title||"YouTube video");
-   if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById({videoId:room.videoId,startSeconds:Math.floor(room.position||0)});
+   if(ytPlayer&&ytPlayer.loadVideoById){
+    ytPlayer.loadVideoById({videoId:room.videoId,startSeconds:Math.floor(room.position||0)});
+    if(room.playing)setTimeout(()=>{if(activeRoom&&activeRoom.videoId===room.videoId&&ytPlayer&&ytPlayer.playVideo)ytPlayer.playVideo();},500);
+   }
    if(firstStart){showRoomToast(room.host+" Sedang memulai stream Nobar");playNoticeTone("stream");}
   }else if(!room.videoId&&lastRoomVideo){
    lastRoomVideo="";
    if(ytPlayer&&ytPlayer.stopVideo)ytPlayer.stopVideo();
    document.getElementById("youtubeNow").textContent="Menunggu host memulai stream...";
-   document.getElementById("watchStatus").textContent="Video dilewati oleh voting. Host bisa memilih video berikutnya.";
+   document.getElementById("watchStatus").textContent="Video dihentikan atau dilewati. Host bisa memilih video berikutnya.";
   }else if(room.videoId&&ytPlayer&&ytPlayer.getCurrentTime){
    const localState=ytPlayer.getPlayerState(),targetTime=Number(room.position||0);
-   if(Math.abs(ytPlayer.getCurrentTime()-targetTime)>8)ytPlayer.seekTo(targetTime,true);
-   if(room.playing&&localState!==1&&localState!==3&&localState!==5)ytPlayer.playVideo();
-   if(!room.playing&&localState===1&&Date.now()-Number(room.updatedAt||0)>1800)ytPlayer.pauseVideo();
+   if(Math.abs(ytPlayer.getCurrentTime()-targetTime)>10)ytPlayer.seekTo(targetTime,true);
+   if(room.playing&&localState!==1&&localState!==3)ytPlayer.playVideo();
+   if(!room.playing&&localState===1)ytPlayer.pauseVideo();
   }
- }catch(error){document.getElementById("roomStatus").textContent=error.message;}
+ }catch(error){
+  document.getElementById("roomStatus").textContent=error.message;
+  if(/ditutup|tidak ditemukan|sudah ditutup/i.test(error.message))leaveWatchRoom({skipRequest:true});
+ }
 }
 async function syncHostPlayback(){
  if(!activeRoom||activeRoom.host.toLowerCase()!==currentUsername.toLowerCase()||!activeRoom.videoId||!ytPlayer||!ytPlayer.getCurrentTime)return;
  try{
   const state=ytPlayer.getPlayerState();
-  if(state!==1&&state!==2)return;
-  await roomRequest("sync",{code:activeRoom.code,position:ytPlayer.getCurrentTime(),playing:state===1});
+  if(state!==1)return;
+  await roomRequest("sync",{code:activeRoom.code,position:ytPlayer.getCurrentTime(),playing:true});
  }catch(error){}
+}
+async function toggleRoomPlayback(){
+ if(!activeRoom||activeRoom.host.toLowerCase()!==currentUsername.toLowerCase()){
+  document.getElementById("watchStatus").textContent="Hanya host yang bisa mengatur play/pause stream.";
+  return;
+ }
+ if(!ytPlayer||!ytPlayer.getPlayerState)return;
+ const state=ytPlayer.getPlayerState(),playing=state!==1;
+ try{
+  if(playing)ytPlayer.playVideo();else ytPlayer.pauseVideo();
+  const data=await roomRequest("sync",{code:activeRoom.code,position:ytPlayer.getCurrentTime(),playing});
+  showRoom(data.room);
+ }catch(error){document.getElementById("watchStatus").textContent=error.message;}
 }
 async function voteSkip(){
  if(!activeRoom){document.getElementById("watchStatus").textContent="Buat atau gabung room dulu.";return;}
@@ -1342,21 +1376,30 @@ function playYouTube(videoId,title){
  document.getElementById("watchStage").scrollIntoView({behavior:"smooth",block:"start"});
 }
 window.onYouTubeIframeAPIReady=function(){
- ytPlayer=new YT.Player("youtubeFrame",{width:"100%",height:"390",videoId:"",playerVars:{playsinline:1,rel:0},events:{
+ ytPlayer=new YT.Player("youtubeFrame",{width:"100%",height:"390",videoId:"",playerVars:{playsinline:1,rel:0,enablejsapi:1,autoplay:1,origin:location.origin,controls:1,iv_load_policy:3},events:{
   onReady:function(){if(activeRoom)refreshRoom();},
-  onStateChange:function(){}
+  onStateChange:function(event){
+   const button=document.getElementById("roomPlayToggle");
+   if(button&&activeRoom&&activeRoom.host.toLowerCase()===currentUsername.toLowerCase())button.textContent=event.data===1?"PAUSE STREAM":"PLAY STREAM";
+  }
  }});
 };
 document.getElementById("youtubeSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchYouTube();});
 loadAvailableRooms();
 setInterval(()=>{if(!activeRoom)loadAvailableRooms();},12000);
+window.addEventListener("pagehide",()=>{
+ if(!activeRoom||!currentUsername)return;
+ const payload=JSON.stringify({action:"leave",username:currentUsername,code:activeRoom.code});
+ try{navigator.sendBeacon(CHAT_API_URL+"/api/rooms",new Blob([payload],{type:"application/json"}));}catch(error){}
+});
 
 /* SAFE TEXT OUTPUT */
 function escapeHTML(value){const div=document.createElement("div");div.textContent=String(value);return div.innerHTML;}
 </script>
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script>refreshLucideIcons();</script>
-<script src="https://www.youtube.com/iframe_api">
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
 /* DRAGGABLE FLOATING NOBAR PLAYER — drag from its top bar */
 function enableFloatingPlayerDrag(){
  const player=document.getElementById("youtubePlayer");
