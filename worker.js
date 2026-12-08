@@ -151,7 +151,7 @@ export default {
         const username = cleanUsername(body.username);
         const avatarData = typeof body.avatarData === "string" ? body.avatarData : "";
         if (!username) return json({ error: "Username tidak valid." }, 400);
-        if (!/^data:image\\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(avatarData) || avatarData.length > 18000) {
+        if (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(avatarData) || avatarData.length > 18000) {
           return json({ error: "Foto tidak valid atau terlalu besar setelah kompresi." }, 400);
         }
         const result = await mutate(env, db => {
