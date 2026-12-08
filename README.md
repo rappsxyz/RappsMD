@@ -44,12 +44,12 @@ RappsMD/
 ## Fitur
 - Home, portfolio, tools, calendar, dan dashboard.
 - Community: register/login, profil, chat polling, public/private rooms, invite code, dan YouTube watch party.
-- Data akun disimpan di private GitHub JSON repository melalui Cloudflare Worker.
+- Data testing disimpan sebagai file JSON di folder `database/` dalam repository public `RappsMD`, melalui Cloudflare Worker.
 
 ## Setup Community
-Ikuti [WORKER_SETUP.md](WORKER_SETUP.md). Website repository tetap public untuk GitHub Pages. Database harus berada di repository terpisah yang private bernama `RappsMD-Database`.
+Ikuti [WORKER_SETUP.md](WORKER_SETUP.md). Website dan database testing berada dalam satu repository public `RappsMD`. **Jangan simpan data pribadi atau password yang dipakai di akun lain**, karena isi folder database dapat dibaca siapa saja.
 
-**Jangan pernah memasukkan GitHub token atau APP_SECRET ke frontend.** Simpan keduanya sebagai Cloudflare Worker secrets. Password anggota disimpan dalam bentuk salted PBKDF2 hash, bukan plaintext.
+**Jangan pernah memasukkan GitHub token atau APP_SECRET ke frontend.** Simpan keduanya sebagai Cloudflare Worker secrets. Password disimpan sebagai salted PBKDF2 hash, tetapi hash tersebut tetap dapat dilihat publik; gunakan kredensial dummy untuk testing.
 
 ## Batasan
 GitHub JSON membuat commit untuk setiap perubahan. Sistem ini cocok untuk komunitas kecil dan prototipe, bukan chat bertrafik tinggi. Chat dan watch party menggunakan polling, bukan WebSocket realtime. Tambahkan rate limiting, anti-spam, dan moderasi sebelum membuka ke komunitas besar.
