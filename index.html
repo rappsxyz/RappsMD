@@ -596,10 +596,41 @@ function startRoomPolling(){
  roomPollTimer=setInterval(refreshRoom,2500);
  roomSyncTimer=setInterval(syncHostPlayback,4000);
 }
+async function refreshRoomChat(){
+ if(!activeRoom)return;
+ const status=document.getElementById("roomChatStatus"),box=document.getElementById("roomChatMessages");
+ try{
+  const response=await fetch(CHAT_API_URL+"/api/rooms/chat?code="+encodeURIComponent(activeRoom.code),{cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Chat room gagal dimuat.");
+  box.innerHTML="";
+  const messages=data.messages||[];
+  if(!messages.length){box.innerHTML='<div class="room-chat-empty">Belum ada obrolan. Sapa anggota room!</div>';}
+  messages.forEach(item=>{
+   const row=document.createElement("div");row.className="room-chat-message"+(String(item.username).toLowerCase()===currentUsername.toLowerCase()?" own":"");
+   const name=document.createElement("div");name.className="room-chat-name";name.textContent=item.username||"Guest";
+   const bubble=document.createElement("div");bubble.className="room-chat-bubble";bubble.textContent=item.text||"";
+   const time=document.createElement("div");time.className="room-chat-time";time.textContent=item.createdAt?new Date(item.createdAt).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
+   row.append(name,bubble,time);box.appendChild(row);
+  });
+  box.scrollTop=box.scrollHeight;status.textContent=messages.length+" pesan";
+ }catch(error){status.textContent="Chat offline";}
+}
+async function sendRoomChat(event){
+ event.preventDefault();
+ const input=document.getElementById("roomChatInput"),text=input.value.trim();
+ if(!activeRoom||!text)return;
+ const button=document.querySelector(".room-chat-form button");button.disabled=true;
+ try{
+  await roomRequest("chat",{code:activeRoom.code,text});
+  input.value="";await refreshRoomChat();
+ }catch(error){document.getElementById("roomChatStatus").textContent=error.message;}
+ finally{button.disabled=false;}
+}
 async function refreshRoom(){
  if(!activeRoom)return;
  try{
-  const data=await roomRequest("state");const room=data.room;showRoom(room);
+  const data=await roomRequest("state");const room=data.room;showRoom(room);refreshRoomChat();
   if(room.videoId&&room.videoId!==lastRoomVideo){
    lastRoomVideo=room.videoId;
    document.getElementById("watchStage").classList.add("visible");document.getElementById("youtubePlayer").style.display="block";
