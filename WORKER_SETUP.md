@@ -2,12 +2,10 @@
 
 Website frontend tetap berada di repository public `RappsMD` agar GitHub Pages tetap bisa melayani website. Data anggota disimpan di repository GitHub yang terpisah dan private.
 
-## 1. Buat private database repository
-1. Buka GitHub dan tekan **New repository**.
-2. Nama repository: `RappsMD-Database`.
-3. Pilih **Private**.
-4. Centang **Add a README file**, lalu buat repository.
-5. Jangan menaruh file database user di repository website yang public.
+## 1. Database repository (sudah dibuat)
+Repository `rappsxyz/RappsMD-Database` sudah tersedia, berstatus **Private**, dan memakai branch `main`. Tidak perlu membuat repo lagi.
+
+Jangan menaruh file database user di repository website yang public. Worker akan memakai repo private tersebut untuk menyimpan data.
 
 Worker akan membuat file JSON ini secara otomatis saat pertama kali dipakai:
 - `users.json` — email, username, role, dan password hash PBKDF2 bersalt (bukan password asli).
