@@ -28,10 +28,9 @@ export default {async fetch(req,env){
   if(path==="/api/register"&&req.method==="POST"){
    const b=await req.json(),username=String(b.username||"").trim(),password=String(b.password||"");
    if(!validName(username))return reply({error:"Username 3–24 karakter, gunakan huruf, angka, underscore."},400,o);
-   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160)return reply({error:"Email tidak valid."},400,o);
    if(password.length<10||password.length>128)return reply({error:"Password harus 10–128 karakter."},400,o);
-   const users=await read(env,"database/users.json");if(users.some(u=>u.username.toLowerCase()===username.toLowerCase()))return reply({error:"Username sudah digunakan."},409,o);if(users.some(u=>u.email===email))return reply({error:"Email sudah terdaftar."},409,o);
-   const isAdmin=!!env.ADMIN_EMAIL&&email===env.ADMIN_EMAIL.trim().toLowerCase();const u={id:uid(),username,email,password:await newPass(password),role:isAdmin?"admin":"member",createdAt:time()};users.push(u);await write(env,"database/users.json",users);if(isAdmin){const general=rooms.find(r=>r.id==="general");if(general){general.ownerId=u.id;await write(env,"database/rooms.json",rooms);}}return reply({token:await tokenFor(u,env.APP_SECRET),user:safe(u)},201,o);
+   const users=await read(env,"database/users.json");if(users.some(u=>u.username.toLowerCase()===username.toLowerCase()))return reply({error:"Username sudah digunakan."},409,o);
+   const isAdmin=!!env.ADMIN_USERNAME&&username.toLowerCase()===env.ADMIN_USERNAME.trim().toLowerCase();const u={id:uid(),username,password:await newPass(password),role:isAdmin?"admin":"member",createdAt:time()};users.push(u);await write(env,"database/users.json",users);if(isAdmin){const general=rooms.find(r=>r.id==="general");if(general){general.ownerId=u.id;await write(env,"database/rooms.json",rooms);}}return reply({token:await tokenFor(u,env.APP_SECRET),user:safe(u)},201,o);
   }
   if(path==="/api/login"&&req.method==="POST"){
    const b=await req.json(),login=String(b.login||"").trim().toLowerCase(),password=String(b.password||""),users=await read(env,"database/users.json"),u=users.find(x=>x.username.toLowerCase()===login);
