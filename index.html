@@ -257,6 +257,24 @@ body::before{display:none!important}
  .room-topbar button{padding:9px 10px}
 }
 
+
+/* USER AVATAR + DEVELOPER VIP */
+.profile-card .profile-avatar{width:140px;height:140px;object-fit:cover;border-radius:50%;border:3px solid #75408f;box-shadow:0 0 18px #a900ff22}
+.profile-card .profile-avatar.developer-avatar{border:3px solid #bd68ff;box-shadow:0 0 0 4px #a900ff22,0 0 28px #a900ff88}
+.avatar-upload{display:inline-flex;margin-top:14px;padding:10px 16px;border:1px solid #a900ff66;border-radius:10px;background:#7900b833;color:#e5baff;font-size:10px;font-weight:bold;cursor:pointer}
+.avatar-hint{margin-top:8px;color:#806d87;font-size:9px}
+.message-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.message-avatar{width:32px;height:32px;flex:0 0 32px;object-fit:cover;border-radius:50%;border:1px solid #633078}
+.message-avatar.developer-avatar{border:2px solid #bd68ff;box-shadow:0 0 0 2px #a900ff22,0 0 13px #a900ff88}
+.message-content{min-width:0}
+.message-name-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px;color:#a967c4;font-size:9px}
+.message.own .message-head{justify-content:flex-end}
+.message.own .message-name-line{justify-content:flex-end;color:#c77aff}
+.verified-check{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;background:#2587f5;color:white;font-size:9px;font-weight:900;line-height:1}
+.vip-label{padding:2px 5px;border:1px solid #a900ff77;border-radius:5px;background:#8500bd22;color:#dca5ff;font-size:7px;font-weight:bold;letter-spacing:.5px}
+.member img.developer-avatar{border:2px solid #bd68ff;box-shadow:0 0 0 2px #a900ff22,0 0 12px #a900ff88}
+.member-name-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#avatarStatus{min-height:14px}
 </style>
 <style>
 .manga-section{margin-top:22px;padding:18px;background:rgba(8,8,8,.88);border:1px solid #ffffff30;border-radius:4px;box-shadow:6px 6px 0 #000}
@@ -525,7 +543,7 @@ button,input,textarea{font-size:14px}
 <div class="top-right"><span>Ping: <b id="ping">24</b> ms</span><span class="online">● ONLINE</span></div></div>
 
 <section id="home" class="page active">
-<div class="hero"><img class="avatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Avatar">
+<div class="hero"><img id="heroAvatar" class="avatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Avatar">
 <div><div class="welcome">Welcome Back,</div><div id="heroName" class="hero-name">User</div>
 <div class="hero-sub">Building things. Breaking limits.</div>
 <div class="badges"><div class="badge">◇ Developer</div><div class="badge online">● Online</div></div></div>
@@ -593,8 +611,8 @@ button,input,textarea{font-size:14px}
 </div></section>
 
 <section id="profile" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg> Profile</h2><p>Your dashboard identity.</p></div>
-<div class="profile-grid"><div class="profile-card"><img src="https://u.pone.rs/pvgdhqum.jpeg" alt="Profile avatar"><h2 id="profileName">User</h2><p>Developer • Online</p></div>
-<div class="info-box"><div class="info-row"><span>Nickname</span><b id="profileName2">User</b></div><div class="info-row"><span>Community</span><b>VoidXID Comunity</b></div><div class="info-row"><span>Role</span><b>Developer</b></div><div class="info-row"><span>Status</span><b class="online">Online</b></div><div class="info-row"><span>System</span><b>NOBAR INDO</b></div></div>
+<div class="profile-grid"><div class="profile-card"><img id="profileAvatar" class="profile-avatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Profile avatar"><h2 id="profileName">User</h2><p id="profileRoleLabel">Community Member • Online</p><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><label class="avatar-upload" for="avatarFile">GANTI FOTO PROFIL</label><div class="avatar-hint" id="avatarStatus">JPG, PNG, atau WebP.</div></div>
+<div class="info-box"><div class="info-row"><span>Nickname</span><b id="profileName2">User</b></div><div class="info-row"><span>Community</span><b>VoidXID Comunity</b></div><div class="info-row"><span>Role</span><b id="profileRoleValue">Member</b></div><div class="info-row"><span>Status</span><b class="online">Online</b></div><div class="info-row"><span>System</span><b>NOBAR INDO</b></div></div>
 </div></section>
 <div class="footer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg> NOBAR INDO<br><br>By : Rappsxyz Track</div>
 </main></div>
@@ -613,12 +631,12 @@ updateTopbar();
 /* LOGIN */
 const USER_STORAGE_KEY="rappsmd_username";
 let currentUsername="";
+let currentProfile={};
 function applyLogin(name){
  currentUsername=name;
  document.getElementById("login").style.display="none";
  document.getElementById("app").style.display="block";
  ["heroName","profileName","profileName2","sideName"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=name;});
- const profileRole=document.querySelector(".profile-card p");if(profileRole)profileRole.textContent="Community Member • Online";
  addLog("User "+name+" entered dashboard.");
  startChatPolling();
 }
@@ -697,34 +715,112 @@ const CHAT_API_URL="https://rappsmd-chat.rappsxyz.workers.dev";
 let chatPollTimer=null,chatSending=false;
 function chatApiReady(){return CHAT_API_URL.startsWith("https://")&&!CHAT_API_URL.includes("YOUR-RAPPSMD-WORKER");}
 function setChatStatus(text,online=false){const el=document.getElementById("chatConnection");if(el){el.textContent=(online?"● ":"● ")+text;el.style.color=online?"#00ed98":"#ffb35c";}}
+function updateMyProfile(user={}){
+ const fallback="https://u.pone.rs/pvgdhqum.jpeg";
+ const avatarUrl=user.avatar||fallback;
+ const developer=user.role==="developer";
+ ["profileAvatar","heroAvatar"].forEach(id=>{
+  const img=document.getElementById(id);
+  if(img){img.src=avatarUrl;img.onerror=()=>{img.onerror=null;img.src=fallback;};img.classList.toggle("developer-avatar",developer);}
+ });
+ const label=document.getElementById("profileRoleLabel");
+ const value=document.getElementById("profileRoleValue");
+ if(label)label.textContent=developer?"Verified Developer • Online":"Community Member • Online";
+ if(value)value.textContent=developer?"Developer ✓":"Member";
+}
+async function compressAvatar(file){
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("Gunakan JPG, PNG, atau WebP.");
+ const bitmap=await createImageBitmap(file);
+ const size=128,canvas=document.createElement("canvas");
+ canvas.width=size;canvas.height=size;
+ const ctx=canvas.getContext("2d");
+ const scale=Math.max(size/bitmap.width,size/bitmap.height);
+ ctx.drawImage(bitmap,(size-bitmap.width*scale)/2,(size-bitmap.height*scale)/2,bitmap.width*scale,bitmap.height*scale);
+ bitmap.close();
+ const data=canvas.toDataURL("image/jpeg",0.58);
+ if(data.length>18000)throw new Error("Foto terlalu besar setelah kompresi. Pilih foto lain.");
+ return data;
+}
+async function uploadAvatar(file){
+ const status=document.getElementById("avatarStatus");
+ if(!file||!currentUsername)return;
+ try{
+  status.textContent="Memproses foto...";
+  const avatarData=await compressAvatar(file);
+  const response=await fetch(CHAT_API_URL+"/api/profile",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({username:currentUsername,avatarData})
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Gagal menyimpan foto.");
+  status.textContent="Foto profil berhasil diperbarui.";
+  await refreshChat();
+ }catch(error){status.textContent=error.message||"Gagal mengganti foto.";}
+}
+document.getElementById("avatarFile").addEventListener("change",event=>{
+ const file=event.target.files&&event.target.files[0];
+ if(file)uploadAvatar(file);
+ event.target.value="";
+});
 function renderChatState(data){
  const box=document.getElementById("chatMessages"),list=document.getElementById("memberList");
  if(!box||!list)return;
+ const users=data.users||[];
+ const userMap=new Map(users.map(user=>[String(user.username||"").toLowerCase(),user]));
+ const fallback="https://u.pone.rs/pvgdhqum.jpeg";
+ const getUser=name=>userMap.get(String(name||"").toLowerCase())||{};
+ const developer=user=>user.role==="developer";
+ const setAvatar=(img,user)=>{
+  img.src=user.avatar||fallback;
+  img.onerror=()=>{img.onerror=null;img.src=fallback;};
+  if(developer(user))img.classList.add("developer-avatar");
+ };
  box.innerHTML='<div class="chat-date">GLOBAL CHAT</div>';
- const globalMessages=(data.messages||[]).slice(-150);
- if(globalMessages.length){
-  const newest=globalMessages[globalMessages.length-1];
+ const messages=(data.messages||[]).slice(-150);
+ if(messages.length){
+  const newest=messages[messages.length-1];
   const key=[newest.createdAt,newest.username,newest.text].join("|");
   if(globalChatInitialized&&key!==lastGlobalMessageKey&&String(newest.username).toLowerCase()!==currentUsername.toLowerCase())playNoticeTone("chat");
   lastGlobalMessageKey=key;globalChatInitialized=true;
  }
- globalMessages.forEach(item=>{
-  const row=document.createElement("div");row.className="message"+(item.username===currentUsername?" own":"");
-  const name=document.createElement("div");name.className="message-name";name.textContent=item.username||"Guest";
+ messages.forEach(item=>{
+  const user=getUser(item.username),isDev=developer(user);
+  const row=document.createElement("div");
+  row.className="message"+(String(item.username).toLowerCase()===currentUsername.toLowerCase()?" own":"");
+  const head=document.createElement("div");head.className="message-head";
+  const avatar=document.createElement("img");avatar.className="message-avatar";avatar.alt="";setAvatar(avatar,user);
+  const content=document.createElement("div");content.className="message-content";
+  const name=document.createElement("div");name.className="message-name-line";
+  const username=document.createElement("span");username.textContent=item.username||"Guest";name.appendChild(username);
+  if(isDev){
+   const check=document.createElement("span");check.className="verified-check";check.textContent="✓";check.title="Verified Developer";
+   const vip=document.createElement("span");vip.className="vip-label";vip.textContent="DEVELOPER";
+   name.append(check,vip);
+  }
   const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=item.text||"";
   const time=document.createElement("div");time.className="message-time";time.textContent=item.createdAt?new Date(item.createdAt).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
-  row.append(name,bubble,time);box.appendChild(row);
+  content.append(name,bubble,time);head.append(avatar,content);row.appendChild(head);box.appendChild(row);
  });
- if(!(data.messages||[]).length){const empty=document.createElement("div");empty.className="chat-system-note";empty.textContent="Belum ada pesan. Mulai percakapan pertama!";box.appendChild(empty);}
+ if(!messages.length){const empty=document.createElement("div");empty.className="chat-system-note";empty.textContent="Belum ada pesan. Mulai percakapan pertama!";box.appendChild(empty);}
  box.scrollTop=box.scrollHeight;
- const users=data.users||[];document.getElementById("membersTitle").textContent="MEMBERS • "+users.length;
+ document.getElementById("membersTitle").textContent="MEMBERS • "+users.length;
  list.innerHTML="";
  users.slice(0,50).forEach(user=>{
   const row=document.createElement("div");row.className="member";
-  const avatar=document.createElement("img");avatar.src="https://u.pone.rs/pvgdhqum.jpeg";avatar.alt="";
-  const wrap=document.createElement("div");const n=document.createElement("div");n.className="member-name";n.textContent=user.username||user;
-  const role=document.createElement("div");role.className="member-role";role.textContent="● Registered";wrap.append(n,role);row.append(avatar,wrap);list.appendChild(row);
+  const avatar=document.createElement("img");avatar.alt="";setAvatar(avatar,user);
+  const wrap=document.createElement("div"),nameRow=document.createElement("div");nameRow.className="member-name-row";
+  const name=document.createElement("div");name.className="member-name";name.textContent=user.username||"";
+  nameRow.appendChild(name);
+  const role=document.createElement("div");role.className="member-role";role.textContent=developer(user)?"◆ DEVELOPER":"● MEMBER";
+  if(developer(user)){
+   const check=document.createElement("span");check.className="verified-check";check.textContent="✓";
+   const vip=document.createElement("span");vip.className="vip-label";vip.textContent="VIP";
+   nameRow.append(check,vip);
+  }
+  wrap.append(nameRow,role);row.append(avatar,wrap);list.appendChild(row);
  });
+ currentProfile=getUser(currentUsername);
+ updateMyProfile(currentProfile);
 }
 async function refreshChat(){
  if(!currentUsername)return;
