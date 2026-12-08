@@ -155,11 +155,72 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:700px){.sidebar{width:68px;padding:18px 7px}.brand{justify-content:center}.brand-name{display:none}.menu button{justify-content:center;padding:13px 5px}.menu button span:last-child{display:none}.side-user{left:7px;right:7px;justify-content:center}.side-user span{display:none}.content{margin-left:68px;padding:12px}.topbar{top:8px}.topbar.scrolled{height:47px;transform:translateY(-2px) scale(.97);backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%)}.tools-grid{grid-template-columns:1fr}.hero{padding:20px}.avatar{width:70px;height:70px;margin-right:15px}.hero-name{font-size:25px}.top-right{display:none}.youtube-results{grid-template-columns:1fr}.youtube-player iframe{height:250px}}
 @media(max-width:450px){.status-grid{grid-template-columns:1fr 1fr}.hero-sub{font-size:9px}.avatar{width:60px;height:60px}.hero-name{font-size:21px}.watch-search{flex-direction:column}.watch-search button{padding:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* MANGA THEME — monochrome ink, paper grain, halftone and panel framing */
+:root{--purple:#171717;--purple2:#303030;--bg:#f2eee5;--text:#171717;--muted:#68645e;--manga-paper:#f3efe6;--manga-ink:#171717;--manga-red:#c92727}
+body{color:#171717;font-family:Arial,Helvetica,sans-serif;background-color:#e9e5dc;background-image:radial-gradient(#17171714 .75px,transparent .75px),linear-gradient(135deg,#f8f5ed,#ded9cf);background-size:5px 5px,cover}
+body::before{z-index:0;background:repeating-linear-gradient(135deg,transparent 0 10px,#17171708 10px 11px);opacity:.55}
+#login,.sidebar,.topbar,.status,.terminal,.tool,.music-box,.profile-box,.info-box,.profile-card,.chat-main,.members,.watch-box,.target-box,.process-box,.community-box,.add-box{background:var(--manga-paper);color:var(--manga-ink);border:2px solid var(--manga-ink);border-radius:3px;box-shadow:5px 5px 0 #171717}
+#login{background:radial-gradient(#17171712 .8px,transparent .8px),#e9e5dc;background-size:5px 5px}
+.login-box{background:#fffdf7;border:3px solid #171717;border-radius:2px;box-shadow:8px 8px 0 #171717;backdrop-filter:none}
+.login-crown,.brand-icon{color:#171717;text-shadow:none}
+.login-box h1,.brand-name,.section h2,.hero-name,.tool h3,.music-info h3,.profile-card h2,.chat-header h3,.target-box h2,.process-title,.community-box h2,.add-box h2{color:#171717;text-shadow:2px 2px 0 #d8d2c7}
+.login-box h1 span{color:var(--manga-red)}
+.login-box p,.brand-name small,.login-box p,.login-box input,.login-box input:focus,.path,.top-right,.welcome,.hero-sub,.section>p,.status-top,.tool p,.music-info p,.profile-card p,.info-row,.message-time,.members-title,.watch-status,.target-box p,.process-target,.process-text,.community-box p,.add-box p{color:#59554f}
+.login-box input,.target-box input,.add-box input,.chat-input input,.watch-search input{background:#fffdf7;color:#171717;border:2px solid #171717;border-radius:2px}
+.login-button,.continue,.add-confirm,.community-close,.close-process,.watch-search button{background:#171717;color:#fff;border:2px solid #171717;border-radius:2px;box-shadow:3px 3px 0 #aaa}
+.menu button{color:#37332e;border-radius:2px;border-bottom:1px solid #bcb6ab}
+.menu button:hover,.menu button.active{color:#fff;background:#171717;border-color:#171717;box-shadow:inset 4px 0 var(--manga-red)}
+.menu-icon{width:24px;display:flex;align-items:center;justify-content:center}
+.ui-icon{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-icon .ui-icon{width:20px;height:20px}
+.brand-icon .ui-icon,.login-crown .ui-icon{width:42px;height:42px}
+.tool-icon .ui-icon{width:26px;height:26px}
+.hero{background:linear-gradient(110deg,#fffdf7 0%,#e4dfd5 100%);border:3px solid #171717;border-radius:2px;box-shadow:7px 7px 0 #171717}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#17171719 .8px,transparent .8px);background-size:5px 5px;opacity:.5}
+.avatar,.profile-card img,.side-user img,.community-avatar,.member img,.music-cover{border:2px solid #171717;box-shadow:3px 3px 0 #aaa;border-radius:2px}
+.badge{background:#171717;color:#fff;border:1px solid #171717;border-radius:2px}
+.hero-info{background:#f4f0e7;border:2px solid #171717;border-radius:2px;color:#39352f}
+.hero-info b,.path b{color:#171717}
+.status{border-radius:2px}
+.status strong{color:#171717}
+.terminal{background:#171717;color:#f7f2e8;border:2px solid #171717;border-radius:2px}
+.terminal-title{color:#fff}.logs{color:#d8d4cc}
+.tool{border-radius:2px}.tool-icon{background:#e2ddd3;border:2px solid #171717;border-radius:2px;color:#171717}
+.tool h3{color:#171717}
+.execute,.music-buttons button,.chat-send,.add-user{background:#171717;color:#fff;border:2px solid #171717;border-radius:2px;box-shadow:3px 3px 0 #aaa}
+.execute:hover,.music-buttons button:hover,.add-user:hover{background:var(--manga-red);color:#fff}
+.music-box,.profile-card,.info-box,.watch-box,.chat-main,.members{border-radius:2px}
+.info-row{border-bottom:1px solid #c9c3b8}.info-row b{color:#171717}
+.chat-header,.chat-input{border-color:#c7c0b5}
+.message-bubble{background:#fffdf7;color:#171717;border:2px solid #171717;border-radius:2px 10px 2px 10px}
+.message.own .message-bubble{background:#ded9cf;border-color:#171717}
+.message-name{color:var(--manga-red)}
+.member-name{color:#171717}.member-role,.online{color:#333}
+.owner-badge{color:#171717;border:1px solid #171717;border-radius:2px}
+.youtube-player,.youtube-card{background:#fffdf7;border:2px solid #171717;border-radius:2px}
+.youtube-now,.youtube-title{color:#171717}
+.youtube-channel{color:#68635c}
+#targetModal,#processModal,#communityModal,#addUserModal{background:#171717b8}
+.target-box,.process-box,.community-box,.add-box{border:3px solid #171717;box-shadow:7px 7px 0 #000;border-radius:2px}
+.target-icon,.process-icon{color:#171717;text-shadow:none}
+.progress-outer{background:#d4cec3;border:1px solid #171717;border-radius:0}
+.progress-bar{background:repeating-linear-gradient(135deg,#171717 0 6px,#555 6px 10px);box-shadow:none}
+.done{color:#171717}
+.community-stat{background:#e8e3d9;border:1px solid #171717;border-radius:2px}
+.community-stat b{color:#171717}
+.cancel,.add-cancel{background:#e3ded4;color:#171717;border:2px solid #171717;border-radius:2px}
+.footer{color:#4d4942}
+.topbar{border-radius:2px;box-shadow:4px 4px 0 #171717}
+.topbar.scrolled{background:#fffdf7;border-color:#171717;box-shadow:4px 4px 0 #171717}
+.topbar::after{background:var(--manga-red)}
+@media(max-width:700px){.sidebar{background:#f3efe6}.menu button{border-radius:2px}.side-user{background:#e7e1d7;border:1px solid #171717;border-radius:2px}}
+
 </style>
 </head>
 <body>
 <div id="login"><div class="login-box">
-<div class="login-crown">👑</div>
+<div class="login-crown"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg></div>
 <h1>VOIDXID<span>DYTEX CROWN</span></h1>
 <p>PRIVATE DEVELOPER DASHBOARD</p>
 <input id="nickname" type="text" maxlength="20" placeholder="Masukan nama panggilan..." autocomplete="off">
@@ -168,18 +229,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </div></div>
 
 <div id="targetModal"><div class="target-box">
-<div class="target-icon">⚡</div><h2>INPUT YOUR TARGET</h2>
+<div class="target-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/></svg></div><h2>INPUT YOUR TARGET</h2>
 <p id="targetDescription">ENTER TARGET TO CONTINUE</p>
 <input id="targetInput" type="text" placeholder="Enter target..." autocomplete="off">
 <div class="target-buttons"><button class="cancel" onclick="closeTarget()">CANCEL</button><button class="continue" onclick="confirmTarget()">CONTINUE</button></div>
 </div></div>
 
 <div id="processModal"><div class="process-box">
-<div class="process-icon">⚡</div><div id="processTitle" class="process-title">PROCESSING</div>
+<div class="process-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/></svg></div><div id="processTitle" class="process-title">PROCESSING</div>
 <div id="processTarget" class="process-target">TARGET</div><div id="processText" class="process-text">Initializing...</div>
 <div class="progress-outer"><div id="progressBar" class="progress-bar"></div></div>
 <div id="percent" class="percent">0%</div>
-<div id="done" class="done">DONE ✅<small>Out By Rapp</small></div>
+<div id="done" class="done">DONE <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><small>Out By Rapp</small></div>
 <button id="closeProcess" class="close-process" onclick="closeProcess()">CLOSE</button>
 </div></div>
 
@@ -194,22 +255,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </div></div>
 
 <div id="addUserModal"><div class="add-box">
-<h2>➕ ADD USER</h2><p>Add member to VoidXID Comunity</p>
+<h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ADD USER</h2><p>Add member to VoidXID Comunity</p>
 <input id="newUser" type="text" maxlength="25" placeholder="Username..." autocomplete="off">
 <div class="add-buttons"><button class="add-cancel" onclick="closeAddUser()">CANCEL</button><button class="add-confirm" onclick="addUser()">ADD USER</button></div>
 </div></div>
 
 <div id="app">
 <aside class="sidebar">
-<div class="brand"><div class="brand-icon">👑</div><div class="brand-name">VOIDXID<small>DYTEX CROWN</small></div></div>
+<div class="brand"><div class="brand-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg></div><div class="brand-name">VOIDXID<small>DYTEX CROWN</small></div></div>
 <nav class="menu">
-<button class="active" onclick="changePage('home',this)"><span class="menu-icon">🏠</span><span>Home</span></button>
-<button onclick="changePage('tools',this)"><span class="menu-icon">🛠️</span><span>Tools</span></button>
-<button onclick="changePage('projects',this)"><span class="menu-icon">🚀</span><span>Projects</span></button>
-<button onclick="changePage('chat',this)"><span class="menu-icon">💬</span><span>Global Chat</span></button>
-<button onclick="changePage('watch',this)"><span class="menu-icon">🎬</span><span>Nonton Bareng</span></button>
-<button onclick="changePage('musicPage',this)"><span class="menu-icon">🎵</span><span>Music</span></button>
-<button onclick="changePage('profile',this)"><span class="menu-icon">👤</span><span>Profile</span></button>
+<button class="active" onclick="changePage('home',this)"><span class="menu-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></span><span>Home</span></button>
+<button onclick="changePage('tools',this)"><span class="menu-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3 3 3M3 21l8.5-8.5M14 4a5 5 0 0 0 6 6l-5 5-6-6 5-5Z"/><path d="m13 14 6 6 2-2-6-6"/></svg></span><span>Tools</span></button>
+<button onclick="changePage('projects',this)"><span class="menu-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 4-2 4s2.7-.5 4-2L19 6a3 3 0 0 0-4-4L4.5 16.5Z"/><path d="m14 5 5 5M8 12l-4-1-3 3 6 2M12 16l1 4 3 3 2-6"/></svg></span><span>Projects</span></button>
+<button onclick="changePage('chat',this)"><span class="menu-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg></span><span>Global Chat</span></button>
+<button onclick="changePage('watch',this)"><span class="menu-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 4 5 6m1-6 5 6M3 10h18M8 20l5-6m1 6 5-6"/></svg></span><span>Nonton Bareng</span></button>
+<button onclick="changePage('musicPage',this)"><span class="menu-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span>Music</span></button>
+<button onclick="changePage('profile',this)"><span class="menu-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><span>Profile</span></button>
 </nav>
 <div class="side-user"><img src="https://u.pone.rs/pvgdhqum.jpeg" alt="User avatar"><span id="sideName">User</span></div>
 </aside>
@@ -235,61 +296,61 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div class="terminal"><div class="terminal-title">› System Terminal</div><div id="logs" class="logs">[SYSTEM] Interface initialized.<br>[SYSTEM] Visual modules loaded.<br>[SYSTEM] Dashboard ready.<br>[SYSTEM] Waiting for command...</div></div>
 </section>
 
-<section id="tools" class="page"><div class="section"><h2>🛠️ Developer Tools</h2><p>Virtual command interface. Semua fitur di halaman ini hanya simulasi visual.</p></div>
+<section id="tools" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3 3 3M3 21l8.5-8.5M14 4a5 5 0 0 0 6 6l-5 5-6-6 5-5Z"/><path d="m13 14 6 6 2-2-6-6"/></svg> Developer Tools</h2><p>Virtual command interface. Semua fitur di halaman ini hanya simulasi visual.</p></div>
 <div class="tools-grid">
-<div class="tool"><div class="tool-head"><div class="tool-icon">❄️</div><div><h3>Freeze Handphone</h3><p>Simulasi pembekuan perangkat.</p></div></div><button class="execute" onclick="startTool('Freeze Handphone')">EXECUTE</button></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">📡</div><div><h3>Killer WiFi LAN</h3><p>Simulasi proses jaringan LAN.</p></div></div><button class="execute" onclick="startTool('Killer WiFi LAN')">EXECUTE</button></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">📱</div><div><h3>Blank Android</h3><p>Simulasi layar Android blank.</p></div></div><button class="execute" onclick="startTool('Blank Android')">EXECUTE</button></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">⛔</div><div><h3>Banned Nomor</h3><p>Simulasi pemblokiran nomor.</p></div></div><button class="execute" onclick="startTool('Banned Nomor')">EXECUTE</button></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">🌐</div><div><h3>Shutdown Web</h3><p>Simulasi website shutdown.</p></div></div><button class="execute" onclick="startTool('Shutdown Web')">EXECUTE</button></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">🔎</div><div><h3>System Scan</h3><p>Simulasi scanning system.</p></div></div><button class="execute" onclick="startTool('System Scan')">SCAN</button></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">💥</div><div><h3>Target Destroy</h3><p>Simulasi target process.</p></div></div><button class="execute" onclick="startTool('Target Destroy')">EXECUTE</button></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">🛰️</div><div><h3>Satellite Access</h3><p>Simulasi akses satelit.</p></div></div><button class="execute" onclick="startTool('Satellite Access')">EXECUTE</button></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">🔐</div><div><h3>Force Login</h3><p>Simulasi autentikasi.</p></div></div><button class="execute" onclick="startTool('Force Login')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6 4 18M8 3l4 3 4-3M8 21l4-3 4 3M3 10l1-4 4 1M21 10l-1-4-4 1M3 14l1 4 4-1M21 14l-1 4-4-1"/></svg></div><div><h3>Freeze Handphone</h3><p>Simulasi pembekuan perangkat.</p></div></div><button class="execute" onclick="startTool('Freeze Handphone')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18v4M8 22h8M5 15a10 10 0 0 1 14 0M2 11a14 14 0 0 1 20 0M8.5 18a5 5 0 0 1 7 0"/><circle cx="12" cy="13" r="1"/></svg></div><div><h3>Killer WiFi LAN</h3><p>Simulasi proses jaringan LAN.</p></div></div><button class="execute" onclick="startTool('Killer WiFi LAN')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><h3>Blank Android</h3><p>Simulasi layar Android blank.</p></div></div><button class="execute" onclick="startTool('Blank Android')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14"/></svg></div><div><h3>Banned Nomor</h3><p>Simulasi pemblokiran nomor.</p></div></div><button class="execute" onclick="startTool('Banned Nomor')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><div><h3>Shutdown Web</h3><p>Simulasi website shutdown.</p></div></div><button class="execute" onclick="startTool('Shutdown Web')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><div><h3>System Scan</h3><p>Simulasi scanning system.</p></div></div><button class="execute" onclick="startTool('System Scan')">SCAN</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 8H4l7 5-2 7 7-8h5l-6-5 1-7-3 4Z"/></svg></div><div><h3>Target Destroy</h3><p>Simulasi target process.</p></div></div><button class="execute" onclick="startTool('Target Destroy')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 12 8-8M16 4l4 4M4 16l4 4M3 9l6-6 6 6-6 6-6-6ZM15 15l6 6"/></svg></div><div><h3>Satellite Access</h3><p>Simulasi akses satelit.</p></div></div><button class="execute" onclick="startTool('Satellite Access')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4M12 15v3"/></svg></div><div><h3>Force Login</h3><p>Simulasi autentikasi.</p></div></div><button class="execute" onclick="startTool('Force Login')">EXECUTE</button></div>
 </div>
 <div class="terminal"><div class="terminal-title">› Tool Terminal</div><div id="toolLogs" class="logs">[TOOLS] Waiting for command...</div></div>
 </section>
 
-<section id="projects" class="page"><div class="section"><h2>🚀 Projects</h2><p>Current development projects.</p></div>
+<section id="projects" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 4-2 4s2.7-.5 4-2L19 6a3 3 0 0 0-4-4L4.5 16.5Z"/><path d="m14 5 5 5M8 12l-4-1-3 3 6 2M12 16l1 4 3 3 2-6"/></svg> Projects</h2><p>Current development projects.</p></div>
 <div class="tools-grid">
-<div class="tool"><div class="tool-head"><div class="tool-icon">👑</div><div><h3>DYTEX CROWN</h3><p>Main dashboard system.</p></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg></div><div><h3>DYTEX CROWN</h3><p>Main dashboard system.</p></div></div></div>
 <div class="tool"><div class="tool-head"><div class="tool-icon">◇</div><div><h3>VOIDXID CORE</h3><p>Development environment.</p></div></div></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">⚡</div><div><h3>CROWN SYSTEM</h3><p>Virtual command interface.</p></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/></svg></div><div><h3>CROWN SYSTEM</h3><p>Virtual command interface.</p></div></div></div>
 </div></section>
 
-<section id="chat" class="page"><div class="section"><h2>💬 Global Chat</h2><p>VoidXID Comunity</p></div>
+<section id="chat" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg> Global Chat</h2><p>VoidXID Comunity</p></div>
 <div class="chat-layout"><div class="chat-main">
 <div class="chat-header" onclick="openCommunity()"><img class="community-avatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Community avatar"><div><h3>VoidXID Comunity</h3><p>● Community Online</p></div><span style="margin-left:auto;color:#806087;font-size:18px">›</span></div>
 <div id="chatMessages" class="chat-messages"><div class="chat-date">TODAY</div>
 <div class="message"><div class="message-name">VoidXID System</div><div class="message-bubble">Welcome to VoidXID Comunity.</div><div class="message-time">SYSTEM</div></div>
-<div class="message"><div class="message-name">Rappsxyz.id</div><div class="message-bubble">Welcome everyone 👋</div><div class="message-time">OWNER</div></div>
+<div class="message"><div class="message-name">Rappsxyz.id</div><div class="message-bubble">Welcome everyone </div><div class="message-time">OWNER</div></div>
 </div>
-<div class="chat-input"><input id="chatInput" type="text" maxlength="300" placeholder="Message VoidXID Comunity..."><button class="chat-send" onclick="sendMessage()">➤</button></div>
+<div class="chat-input"><input id="chatInput" type="text" maxlength="300" placeholder="Message VoidXID Comunity..."><button class="chat-send" onclick="sendMessage()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button></div>
 </div>
 <div class="members"><div id="membersTitle" class="members-title">MEMBERS • 1</div>
 <div class="member"><img src="https://u.pone.rs/pvgdhqum.jpeg" alt="Owner avatar"><div><div class="member-name">Rappsxyz.id</div><div class="member-role">● Online</div></div><span class="owner-badge">OWNER</span></div>
-<button class="add-user" onclick="openAddUser()">➕ ADD USER</button>
+<button class="add-user" onclick="openAddUser()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ADD USER</button>
 </div></div></section>
 
-<section id="watch" class="page"><div class="section"><h2>🎬 Nonton Bareng</h2><p>Cari dan tonton video YouTube bersama VoidXID.</p></div>
+<section id="watch" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 4 5 6m1-6 5 6M3 10h18M8 20l5-6m1 6 5-6"/></svg> Nonton Bareng</h2><p>Cari dan tonton video YouTube bersama VoidXID.</p></div>
 <div class="watch-box"><div class="watch-search"><input id="youtubeSearch" type="text" maxlength="100" placeholder="Cari video YouTube..." autocomplete="off"><button onclick="searchYouTube()">SEARCH</button></div>
 <div id="watchStatus" class="watch-status">Masukkan judul video yang ingin dicari.</div>
 <div id="youtubePlayer" class="youtube-player"><iframe id="youtubeFrame" src="" title="YouTube Player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div id="youtubeNow" class="youtube-now">No video selected.</div></div>
 <div id="youtubeResults" class="youtube-results"></div>
 </div></section>
 
-<section id="musicPage" class="page"><div class="section"><h2>🎵 Music</h2><p>Background music controller.</p></div>
+<section id="musicPage" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Music</h2><p>Background music controller.</p></div>
 <div class="music-box"><div class="music-head"><img class="music-cover" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Music cover"><div class="music-info"><h3>VOIDXID DYTEX CROWN</h3><p>Background Sound</p></div></div>
 <video id="backgroundMusic" loop playsinline preload="metadata" style="display:none"><source src="https://h.uguu.se/vGPOHMFg.mp4" type="video/mp4"></video>
-<div class="music-buttons"><button onclick="playMusic()">▶ PLAY</button><button onclick="pauseMusic()">⏸ PAUSE</button><button onclick="toggleMusic()">🔊 TOGGLE</button></div>
-<div id="musicStatus" class="music-status">● MUSIC OFF 🔇</div>
+<div class="music-buttons"><button onclick="playMusic()">▶ PLAY</button><button onclick="pauseMusic()">⏸ PAUSE</button><button onclick="toggleMusic()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/></svg> TOGGLE</button></div>
+<div id="musicStatus" class="music-status">● MUSIC OFF <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6m0-6-5 6"/></svg></div>
 </div></section>
 
-<section id="profile" class="page"><div class="section"><h2>👤 Profile</h2><p>Your dashboard identity.</p></div>
+<section id="profile" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg> Profile</h2><p>Your dashboard identity.</p></div>
 <div class="profile-grid"><div class="profile-card"><img src="https://u.pone.rs/pvgdhqum.jpeg" alt="Profile avatar"><h2 id="profileName">User</h2><p>Developer • Online</p></div>
 <div class="info-box"><div class="info-row"><span>Nickname</span><b id="profileName2">User</b></div><div class="info-row"><span>Community</span><b>VoidXID Comunity</b></div><div class="info-row"><span>Role</span><b>Developer</b></div><div class="info-row"><span>Status</span><b class="online">Online</b></div><div class="info-row"><span>System</span><b>VOIDXID</b></div></div>
 </div></section>
-<div class="footer">👑 VOIDXID DYTEX CROWN<br><br>By : Rappsxyz Track</div>
+<div class="footer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg> VOIDXID DYTEX CROWN<br><br>By : Rappsxyz Track</div>
 </main></div>
 
 <script>
@@ -367,8 +428,8 @@ setInterval(()=>{const ping=Math.floor(Math.random()*30)+15;document.getElementB
 
 /* MUSIC */
 const music=document.getElementById("backgroundMusic"),musicStatus=document.getElementById("musicStatus");
-function playMusic(){music.play().then(()=>{musicStatus.textContent="● MUSIC ON 🔊";}).catch(()=>{musicStatus.textContent="● AUDIO ERROR";});}
-function pauseMusic(){music.pause();musicStatus.textContent="● MUSIC OFF 🔇";}
+function playMusic(){music.play().then(()=>{musicStatus.textContent="● MUSIC ON <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/></svg>";}).catch(()=>{musicStatus.textContent="● AUDIO ERROR";});}
+function pauseMusic(){music.pause();musicStatus.textContent="● MUSIC OFF <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6m0-6-5 6"/></svg>";}
 function toggleMusic(){if(music.paused)playMusic();else pauseMusic();}
 
 /* LOCAL DEMO CHAT — MESSAGES ARE NOT SHARED BETWEEN VISITORS */
