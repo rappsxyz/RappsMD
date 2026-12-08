@@ -312,6 +312,10 @@ body::before{display:none!important}
 .vip-label{padding:2px 5px;border:1px solid #a900ff77;border-radius:5px;background:#8500bd22;color:#dca5ff;font-size:7px;font-weight:bold;letter-spacing:.5px}
 .member img.developer-avatar{border:2px solid #bd68ff;box-shadow:0 0 0 2px #a900ff22,0 0 12px #a900ff88}
 .member-name-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.verified-check{--check-color:#379bff;background:var(--check-color)!important;color:#fff!important}
+.verified-check[data-color="rainbow"]{background:linear-gradient(120deg,#ff4545,#ffb52e,#fff04a,#49df79,#38aaff,#a45cff,#ff55b5)!important}
+.message-avatar.developer-avatar{border-color:var(--avatar-border,#379bff);box-shadow:0 0 0 2px #a900ff22,0 0 12px color-mix(in srgb,var(--avatar-border,#379bff) 55%,transparent)}
+.member img.developer-avatar{border-color:var(--avatar-border,#379bff);box-shadow:0 0 0 2px #a900ff22,0 0 12px color-mix(in srgb,var(--avatar-border,#379bff) 55%,transparent)}
 #avatarStatus{min-height:14px}
 </style>
 <style>
@@ -868,18 +872,98 @@ const CHAT_API_URL="https://rappsmd-chat.rappsxyz.workers.dev";
 let chatPollTimer=null,chatSending=false;
 function chatApiReady(){return CHAT_API_URL.startsWith("https://")&&!CHAT_API_URL.includes("YOUR-RAPPSMD-WORKER");}
 function setChatStatus(text,online=false){const el=document.getElementById("chatConnection");if(el){el.textContent=(online?"● ":"● ")+text;el.style.color=online?"#00ed98":"#ffb35c";}}
+const PROFILE_BORDER_MAP={red:"#f04458",blue:"#379bff",purple:"#b45cff",gold:"#d6a83b",rainbow:"linear-gradient(120deg,#ff4545,#ffb52e,#fff04a,#49df79,#38aaff,#a45cff,#ff55b5)"};
+const PROFILE_CHECK_MAP={blue:"#2587f5",red:"#ed394b",black:"#17131b",gray:"#85858f",rainbow:"linear-gradient(120deg,#ff4545,#ffb52e,#fff04a,#49df79,#38aaff,#a45cff,#ff55b5)"};
+let chatUsersCache=[];
+function borderCss(name){return PROFILE_BORDER_MAP[name]||PROFILE_BORDER_MAP.blue;}
+function checkCss(name){return PROFILE_CHECK_MAP[name]||PROFILE_CHECK_MAP.blue;}
+function applyAvatarAppearance(img,user={}){
+ const color=user.borderColor||"blue";
+ img.style.setProperty("--avatar-border",color==="rainbow"?"#b45cff":borderCss(color));
+ img.classList.toggle("rainbow-border",color==="rainbow");
+ if(user.role==="developer")img.classList.add("developer-avatar");
+ else img.classList.remove("developer-avatar");
+}
 function updateMyProfile(user={}){
  const fallback="https://u.pone.rs/pvgdhqum.jpeg";
  const avatarUrl=user.avatar||fallback;
  const developer=user.role==="developer";
+ const displayName=user.displayName||user.username||currentUsername||"User";
+ const borderColor=user.borderColor||"blue",checkColor=user.checkColor||"blue";
  ["profileAvatar","heroAvatar"].forEach(id=>{
   const img=document.getElementById(id);
-  if(img){img.src=avatarUrl;img.onerror=()=>{img.onerror=null;img.src=fallback;};img.classList.toggle("developer-avatar",developer);}
+  if(img){img.src=avatarUrl;img.onerror=()=>{img.onerror=null;img.src=fallback;};applyAvatarAppearance(img,user);}
  });
+ const frame=document.getElementById("profileAvatarFrame");
+ if(frame)frame.dataset.border=developer?borderColor:"blue";
+ const name=document.getElementById("profileName");if(name)name.textContent=displayName;
+ const handle=document.getElementById("profileUsername");if(handle)handle.textContent="@"+currentUsername;
+ const tag=document.getElementById("profileTag");if(tag)tag.textContent="@"+currentUsername;
+ const nameValue=document.getElementById("profileName2");if(nameValue)nameValue.textContent="@"+currentUsername;
  const label=document.getElementById("profileRoleLabel");
  const value=document.getElementById("profileRoleValue");
+ const roleChip=document.getElementById("profileRoleChip");
+ const verified=document.getElementById("profileVerifiedBadge");
  if(label)label.textContent=developer?"Verified Developer • Online":"Community Member • Online";
- if(value)value.textContent=developer?"Developer ✓":"Member";
+ if(value)value.textContent=developer?"Developer":"Member";
+ if(roleChip){roleChip.textContent=developer?"DEVELOPER":"MEMBER";roleChip.style.color=developer?"#e5bdff":"#cbb9d4";}
+ if(verified){verified.style.display=developer?"inline-flex":"none";verified.style.setProperty("--check-color",checkCss(checkColor));verified.dataset.color=checkColor;}
+ const settings=document.getElementById("developerProfileSettings");
+ if(settings)settings.style.display=developer?"block":"none";
+ const displayInput=document.getElementById("displayNameInput");
+ if(displayInput&&document.activeElement!==displayInput)displayInput.value=displayName;
+ const borderSelect=document.getElementById("borderColorSelect");
+ const checkSelect=document.getElementById("checkColorSelect");
+ if(borderSelect&&document.activeElement!==borderSelect)borderSelect.value=borderColor;
+ if(checkSelect&&document.activeElement!==checkSelect)checkSelect.value=checkColor;
+}
+async function postProfileUpdate(payload){
+ const response=await fetch(CHAT_API_URL+"/api/profile",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:currentUsername,...payload})});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(result.error||"Gagal menyimpan profil.");
+ return result;
+}
+async function saveProfileSettings(){
+ const input=document.getElementById("displayNameInput"),status=document.getElementById("avatarStatus");
+ const displayName=input.value.trim();
+ if(!displayName||displayName.length>32){status.textContent="Display name harus 1–32 karakter.";return;}
+ try{status.textContent="Menyimpan profil...";await postProfileUpdate({displayName});status.textContent="Display name berhasil disimpan.";await refreshChat();}
+ catch(error){status.textContent=error.message;}
+}
+async function saveDeveloperStyle(){
+ const status=document.getElementById("avatarStatus");
+ if(!currentProfile||currentProfile.role!=="developer"){status.textContent="Pengaturan ini khusus developer.";return;}
+ try{
+  status.textContent="Menyimpan tampilan developer...";
+  await postProfileUpdate({borderColor:document.getElementById("borderColorSelect").value,checkColor:document.getElementById("checkColorSelect").value});
+  status.textContent="Border dan warna centang berhasil diperbarui.";
+  await refreshChat();
+ }catch(error){status.textContent=error.message;}
+}
+async function copyProfileTag(){
+ const tag="@"+currentUsername;
+ try{await navigator.clipboard.writeText(tag);document.getElementById("avatarStatus").textContent="Tag "+tag+" berhasil disalin.";}
+ catch(error){document.getElementById("avatarStatus").textContent="Tag profil: "+tag;}
+}
+function insertTag(username){
+ const input=document.getElementById("chatInput");
+ if(!input)return;
+ input.value=(input.value?input.value+" ":"")+"@"+username+" ";
+ input.focus();
+}
+function appendTaggedText(target,text){
+ const value=String(text||"");
+ const matcher=/@([A-Za-z0-9_.-]{3,24})/g;
+ let last=0,match;
+ while((match=matcher.exec(value))){
+  if(match.index>last)target.appendChild(document.createTextNode(value.slice(last,match.index)));
+  const tag=document.createElement("button");
+  tag.type="button";tag.className="mention-tag"+(match[1].toLowerCase()===currentUsername.toLowerCase()?" mention-self":"");
+  tag.textContent="@"+match[1];tag.title="Klik untuk menandai @"+match[1];
+  tag.addEventListener("click",()=>insertTag(match[1]));
+  target.appendChild(tag);last=matcher.lastIndex;
+ }
+ if(last<value.length)target.appendChild(document.createTextNode(value.slice(last)));
 }
 async function compressAvatar(file){
  if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("Gunakan JPG, PNG, atau WebP.");
@@ -919,6 +1003,7 @@ function renderChatState(data){
  const box=document.getElementById("chatMessages"),list=document.getElementById("memberList");
  if(!box||!list)return;
  const users=data.users||[];
+ chatUsersCache=users;
  const userMap=new Map(users.map(user=>[String(user.username||"").toLowerCase(),user]));
  const fallback="https://u.pone.rs/pvgdhqum.jpeg";
  const getUser=name=>userMap.get(String(name||"").toLowerCase())||{};
@@ -926,14 +1011,17 @@ function renderChatState(data){
  const setAvatar=(img,user)=>{
   img.src=user.avatar||fallback;
   img.onerror=()=>{img.onerror=null;img.src=fallback;};
-  if(developer(user))img.classList.add("developer-avatar");
+  applyAvatarAppearance(img,user);
  };
  box.innerHTML='<div class="chat-date">GLOBAL CHAT</div>';
  const messages=(data.messages||[]).slice(-150);
  if(messages.length){
   const newest=messages[messages.length-1];
   const key=[newest.createdAt,newest.username,newest.text].join("|");
-  if(globalChatInitialized&&key!==lastGlobalMessageKey&&String(newest.username).toLowerCase()!==currentUsername.toLowerCase())playNoticeTone("chat");
+  if(globalChatInitialized&&key!==lastGlobalMessageKey&&String(newest.username).toLowerCase()!==currentUsername.toLowerCase()){
+   playNoticeTone("chat");
+   if(new RegExp("@"+currentUsername.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(String(newest.text||"")))setChatStatus("YOU WERE TAGGED BY @"+newest.username,true);
+  }
   lastGlobalMessageKey=key;globalChatInitialized=true;
  }
  messages.forEach(item=>{
@@ -944,13 +1032,14 @@ function renderChatState(data){
   const avatar=document.createElement("img");avatar.className="message-avatar";avatar.alt="";setAvatar(avatar,user);
   const content=document.createElement("div");content.className="message-content";
   const name=document.createElement("div");name.className="message-name-line";
-  const username=document.createElement("span");username.textContent=item.username||"Guest";name.appendChild(username);
+  const display=document.createElement("span");display.textContent=user.displayName||item.username||"Guest";name.appendChild(display);
+  const handle=document.createElement("span");handle.className="message-handle";handle.textContent="@"+(item.username||"guest");name.appendChild(handle);
   if(isDev){
-   const check=document.createElement("span");check.className="verified-check";check.innerHTML='<i data-lucide="badge-check"></i>';check.title="Verified Developer";
+   const check=document.createElement("span");check.className="verified-check";check.dataset.color=user.checkColor||"blue";check.style.background=checkCss(user.checkColor);check.innerHTML='<i data-lucide="badge-check"></i>';check.title="Verified Developer";
    const vip=document.createElement("span");vip.className="vip-label";vip.textContent="DEVELOPER";
    name.append(check,vip);refreshLucideIcons(name);
   }
-  const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=item.text||"";
+  const bubble=document.createElement("div");bubble.className="message-bubble";appendTaggedText(bubble,item.text||"");
   const time=document.createElement("div");time.className="message-time";time.textContent=item.createdAt?new Date(item.createdAt).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
   content.append(name,bubble,time);head.append(avatar,content);row.appendChild(head);box.appendChild(row);
  });
@@ -962,15 +1051,16 @@ function renderChatState(data){
   const row=document.createElement("div");row.className="member";
   const avatar=document.createElement("img");avatar.alt="";setAvatar(avatar,user);
   const wrap=document.createElement("div"),nameRow=document.createElement("div");nameRow.className="member-name-row";
-  const name=document.createElement("div");name.className="member-name";name.textContent=user.username||"";
+  const name=document.createElement("div");name.className="member-name";name.textContent=user.displayName||user.username||"";name.title="Klik untuk tag @"+user.username;name.style.cursor="pointer";name.onclick=()=>insertTag(user.username);
+  const handle=document.createElement("div");handle.className="member-handle";handle.textContent="@"+user.username;
   nameRow.appendChild(name);
   const role=document.createElement("div");role.className="member-role";role.textContent=developer(user)?"◆ DEVELOPER":"● MEMBER";
   if(developer(user)){
-   const check=document.createElement("span");check.className="verified-check";check.innerHTML='<i data-lucide="badge-check"></i>';
+   const check=document.createElement("span");check.className="verified-check";check.dataset.color=user.checkColor||"blue";check.style.background=checkCss(user.checkColor);check.innerHTML='<i data-lucide="badge-check"></i>';
    const vip=document.createElement("span");vip.className="vip-label";vip.textContent="VIP";
    nameRow.append(check,vip);refreshLucideIcons(nameRow);
   }
-  wrap.append(nameRow,role);row.append(avatar,wrap);list.appendChild(row);
+  wrap.append(nameRow,handle,role);row.append(avatar,wrap);list.appendChild(row);
  });
  currentProfile=getUser(currentUsername);
  updateMyProfile(currentProfile);
