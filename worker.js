@@ -106,6 +106,46 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(request.url);
     try {
+      // Private admin API: only the dedicated Telegram bot Worker knows WORKER_SECRET.
+      if (url.pathname.startsWith("/api/admin/")) {
+        const supplied = request.headers.get("X-Worker-Secret") || "";
+        if (!env.WORKER_SECRET || supplied !== env.WORKER_SECRET) {
+          return json({ error: "Unauthorized" }, 401);
+        }
+
+        if (request.method === "GET" && url.pathname === "/api/admin/users") {
+          const { data } = await readDatabase(env);
+          return json({
+            ok: true,
+            users: (data.users || []).map(user => ({
+              username: user.username,
+              role: user.role || "member",
+              createdAt: user.createdAt || null
+            }))
+          });
+        }
+
+        if (request.method === "POST" && url.pathname === "/api/admin/role") {
+          const body = await request.json();
+          const username = cleanUsername(body.username);
+          const role = String(body.role || "").toLowerCase();
+          if (!username || !["member", "developer"].includes(role)) {
+            return json({ error: "Username atau role tidak valid." }, 400);
+          }
+          const result = await mutate(env, db => {
+            db.users = db.users || [];
+            const user = db.users.find(item =>
+              String(item.username || "").toLowerCase() === username.toLowerCase()
+            );
+            if (!user) throw new Error("USER_NOT_FOUND");
+            user.role = role;
+            user.roleUpdatedAt = new Date().toISOString();
+            return { username: user.username, role: user.role };
+          });
+          return json({ ok: true, user: result.result });
+        }
+      }
+
       if (request.method === "GET" && url.pathname === "/api/state") {
         const { data } = await readDatabase(env);
         return json({ users: data.users || [], messages: (data.messages || []).slice(-150) });
@@ -118,7 +158,7 @@ export default {
         const result = await mutate(env, db => {
           db.users = db.users || [];
           if (!db.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-            db.users.push({ username, createdAt: new Date().toISOString() });
+            db.users.push({ username, role: "member", createdAt: new Date().toISOString() });
           }
         });
         return json({ ok: true, users: result.data.users });
@@ -256,10 +296,11 @@ export default {
       return json({ error: "Not found" }, 404);
     } catch (error) {
       const message = String(error.message || error);
-      const status = message === "ROOM_NOT_FOUND" ? 404 :
+      const status = message === "ROOM_NOT_FOUND" || message === "USER_NOT_FOUND" ? 404 :
         message === "NOT_ROOM_MEMBER" || message === "HOST_ONLY" ? 403 :
         message === "VIDEO_INVALID" || message === "NO_VIDEO" || message === "MESSAGE_INVALID" || message === "ACTION_INVALID" ? 400 : 500;
       return json({ error: message === "ROOM_NOT_FOUND" ? "Room tidak ditemukan." :
+        message === "USER_NOT_FOUND" ? "Pengguna tidak ditemukan." :
         message === "NOT_ROOM_MEMBER" ? "Gabung room dulu." :
         message === "HOST_ONLY" ? "Hanya host yang bisa mengatur video." :
         message === "VIDEO_INVALID" ? "Video tidak valid." :
