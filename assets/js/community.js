@@ -52,7 +52,8 @@
     $("#userRole").textContent = profile.role || "Member";
     $("#userAvatar").src = profile.avatar_url || "https://api.dicebear.com/9.x/initials/svg?seed=" + encodeURIComponent(profile.username);
     await loadRooms();
-    await selectRoom("general");
+    const requestedRoom = new URLSearchParams(location.search).get("room");
+    await selectRoom(requestedRoom || "general");
     startPresence();
   }
   authForm.addEventListener("submit", async e => {
@@ -98,6 +99,10 @@
     $("#activeRoomType").textContent = data.visibility === "private" ? "PRIVATE ROOM" : "PUBLIC CHANNEL";
     $("#activeRoomDescription").textContent = data.description || "Ruang komunitas RappsMD.";
     $("#watchRoomLabel").textContent = data.name;
+    const isHost = data.owner_id === user.id;
+    $("#youtubeUrl").disabled = !isHost;
+    $("#videoForm").querySelector("button").disabled = !isHost;
+    $("#youtubeUrl").placeholder = isHost ? "Tempel link YouTube di sini..." : "Host room yang memilih video";
     document.querySelectorAll(".room-link").forEach(b => b.classList.remove("active"));
     const roomBtn = [...document.querySelectorAll(".room-link")].find(b => b.textContent.trim().includes(data.name));
     roomBtn?.classList.add("active");
@@ -221,7 +226,7 @@
     const wait=setInterval(()=>{
       if(!window.YT?.Player){return;}
       clearInterval(wait);
-      player=new YT.Player("yt-player",{videoId,playerVars:{start:Math.floor(startAt),rel:0,playsinline:1},events:{
+      player=new YT.Player("yt-player",{videoId,playerVars:{start:Math.floor(startAt),rel:0,playsinline:1,controls:activeRoom?.owner_id===user?.id?1:0},events:{
         onReady:()=>{if(playing)player.playVideo();else player.pauseVideo();},
         onStateChange:e=>{if(applyingRemote)return;if(e.data===YT.PlayerState.PLAYING||e.data===YT.PlayerState.PAUSED)pushWatchState();}
       }});
