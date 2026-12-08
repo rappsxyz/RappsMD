@@ -659,7 +659,6 @@ async function roomRequest(action,extra={}){
 }
 function showRoom(room){
  activeRoom=room;
- roomChatInitialized=false;lastRoomMessageKey="";
  document.getElementById("roomLobby").style.display="none";
  document.getElementById("watchStage").classList.add("visible");
  document.getElementById("roomCodeLabel").textContent=room.code;
@@ -671,14 +670,14 @@ function showRoom(room){
 }
 async function createWatchRoom(){
  if(!currentUsername)return alert("Login dulu.");
- try{const data=await roomRequest("create");showRoom(data.room);startRoomPolling();showRoomToast("Room "+data.room.code+" berhasil dibuat.");}
+ try{const data=await roomRequest("create");roomChatInitialized=false;lastRoomMessageKey="";showRoom(data.room);startRoomPolling();showRoomToast("Room "+data.room.code+" berhasil dibuat.");}
  catch(error){document.getElementById("watchStatus").textContent=error.message;}
 }
 async function joinWatchRoom(codeOverride){
  if(!currentUsername)return alert("Login dulu.");
  const code=String(codeOverride||document.getElementById("roomCodeInput").value).trim().toUpperCase();
  if(!/^[A-Z0-9]{6}$/.test(code)){document.getElementById("watchStatus").textContent="Kode room harus 6 karakter.";return;}
- try{const data=await roomRequest("join",{code});showRoom(data.room);startRoomPolling();}
+ try{const data=await roomRequest("join",{code});roomChatInitialized=false;lastRoomMessageKey="";showRoom(data.room);startRoomPolling();}
  catch(error){document.getElementById("watchStatus").textContent=error.message;}
 }
 async function loadAvailableRooms(){
