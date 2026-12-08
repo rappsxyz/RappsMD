@@ -144,8 +144,8 @@ export default {
 
       if (url.pathname === "/api/rooms" && request.method === "GET") {
         const code = cleanCode(url.searchParams.get("code"));
-        if (!code) return json({ error: "Kode room tidak valid." }, 400);
         const { data } = await readDatabase(env);
+        if (!code) return json({ ok: true, rooms: (data.rooms || []).slice(-50).map(roomSnapshot) });
         const room = findRoom(data, code);
         if (!room) return json({ error: "Room tidak ditemukan." }, 404);
         return json({ ok: true, room: roomSnapshot(room) });
@@ -207,6 +207,7 @@ export default {
             room.position = 0;
             room.playing = true;
             room.updatedAt = Date.now();
+            room.startedAt = Date.now();
             room.votes = [];
             return room;
           }
