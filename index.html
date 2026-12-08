@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>VOIDXID DYTEX CROWN</title>
+<title>NOBAR INDO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--purple:#a900ff;--purple2:#7100d9;--bg:#07020c;--text:#ead9f0;--muted:#806d87}
@@ -220,6 +220,43 @@ body::before{z-index:0;background:repeating-linear-gradient(135deg,transparent 0
 
 
 .room-lobby-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.room-lobby-head h3{margin:0;font-size:14px}.room-lobby-head p{margin:5px 0 0;color:#8d7899;font-size:10px}.room-lobby-head button,.room-topbar button{border:1px solid #a900ff55;background:#170b22;color:#e8d7f2;border-radius:9px;padding:10px 13px;font-size:9px;font-weight:bold}.available-rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px}.room-list-empty{padding:20px;text-align:center;color:#897592;font-size:10px;border:1px dashed #a900ff35;border-radius:12px}.available-room{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px;background:#120a1a;border:1px solid #a900ff30;border-radius:12px}.available-room strong{display:block;color:#f0e5f5;font-size:11px}.available-room small{display:block;color:#927ca0;font-size:9px;margin-top:5px}.available-room button{border:0;border-radius:8px;padding:9px 12px;background:#7200b9;color:white;font-size:9px;font-weight:bold}.room-lobby-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.room-lobby-actions .room-action-card{margin:0}.room-topbar{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:10px;background:#0b0611;border:1px solid #a900ff35;border-radius:13px}.room-topbar>div:first-child{flex:1}.room-topbar small,.room-topbar strong{display:block}.room-topbar small{font-size:8px;color:#9a82a5}.room-topbar strong{font-size:14px;letter-spacing:2px;color:#d8a4ff}.room-topbar button{color:#ff9bcf;border-color:#ff64b255}.room-live-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0}.room-live-controls #skipVoteHint{font-size:9px;color:#927ca0}.room-host-tools{margin:6px 0 14px}.room-toast{position:fixed;z-index:999999;top:18px;left:50%;transform:translate(-50%,-18px);opacity:0;pointer-events:none;max-width:92vw;padding:13px 18px;border:1px solid #b45aff88;border-radius:13px;background:#170a24f2;color:#f5eaff;box-shadow:0 10px 40px #0009;font-size:12px;text-align:center;transition:opacity .25s,transform .25s}.room-toast.show{opacity:1;transform:translate(-50%,0)}.watch-stage.visible{display:block}.watch-stage:not(.visible){display:none}@media(max-width:600px){.room-lobby-actions{grid-template-columns:1fr}.room-topbar{flex-wrap:wrap}}
+
+/* NOBAR INDO — LIGHTWEIGHT THEME */
+:root{--purple:#7657e8;--purple2:#5840bd;--bg:#0b0e17;--text:#edf0fa;--muted:#929bb0}
+html{scroll-behavior:auto}
+body{background:#0b0e17!important;background-image:radial-gradient(ellipse at 15% 0%,#252044 0,transparent 42%),linear-gradient(135deg,#0b0e17,#111827)!important;background-attachment:scroll!important}
+body::before{display:none!important}
+#login{background:#0b0e17!important;background-image:radial-gradient(ellipse at 50% 10%,#29214a 0,transparent 65%)!important}
+.login-box,.sidebar,.topbar,.status,.tool,.music-box,.profile-box,.info-box,.profile-card,.chat-main,.members,.watch-box,.room-chat,.room-topbar,.available-room,.room-action-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.login-box{background:#151a29;border:1px solid #343b58;animation:none}
+.sidebar{background:#101522;border-color:#252d42}
+.topbar,.topbar.scrolled{background:#141a29;border-color:#29334c;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none;transition:none}
+.page.active,.page.active .hero,.page.active .section,.page.active .status-grid,.page.active .tools-grid,.page.active .chat-layout,.page.active .profile-grid,.page.active .watch-box,.page.active .music-box{animation:none!important;filter:none!important}
+.hero,.status,.tool,.music-box,.profile-box,.info-box,.profile-card,.chat-main,.members,.watch-box,.room-chat{background:#141a29;border:1px solid #29334c}
+.hero{border-color:#343b58}
+.status:hover,.tool:hover,.youtube-card:hover{transform:none;box-shadow:none}
+.menu button:hover,.menu button.active{background:#24203d;border-color:#51458b;box-shadow:inset 3px 0 #8b78f5}
+.login-button,.watch-search button,.room-action-card button,.room-chat-form button,.execute{background:#6554cf}
+.youtube-player{position:fixed!important;right:16px;bottom:16px;z-index:99998;width:min(440px,calc(100vw - 32px));margin:0!important;background:#101522;border:1px solid #5c55a0;border-radius:14px;box-shadow:0 12px 40px #0009!important;overflow:hidden}
+.youtube-player .youtube-frame-wrap{aspect-ratio:16/9;max-height:none;height:auto;min-height:0}
+.youtube-player #youtubeFrame,.youtube-player #youtubeFrame iframe{width:100%;height:100%;min-height:0}
+.youtube-player iframe{height:100%;min-height:0}
+.floating-player-head{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:#191e30;color:#c9c5ff;font-size:9px;font-weight:bold;letter-spacing:.5px}
+.floating-player-head button{border:1px solid #454d6a;border-radius:6px;background:#252b40;color:#e9eaff;padding:5px 8px;font-size:8px}
+.youtube-now{padding:9px 11px;background:#101522;color:#dce0f4;font-size:10px}
+.youtube-player.minimized{width:210px}
+.youtube-player.minimized .youtube-frame-wrap,.youtube-player.minimized .youtube-now{display:none}
+.youtube-player.minimized .floating-player-head{border-radius:12px}
+.room-toast{background:#171d2d;border-color:#6659a5;box-shadow:0 8px 24px #0008}
+@media(max-width:700px){
+ .youtube-player{right:10px;bottom:78px;width:min(340px,calc(100vw - 20px))}
+ .youtube-player.minimized{width:190px}
+ .youtube-player .youtube-frame-wrap{aspect-ratio:16/9}
+ .youtube-player #youtubeFrame,.youtube-player #youtubeFrame iframe{min-height:0}
+ .room-topbar{gap:7px}
+ .room-topbar button{padding:9px 10px}
+}
+
 </style>
 <style>
 .manga-section{margin-top:22px;padding:18px;background:rgba(8,8,8,.88);border:1px solid #ffffff30;border-radius:4px;box-shadow:6px 6px 0 #000}
@@ -290,7 +327,7 @@ h1,h2,h3,.brand-name,.hero-name,.path{font-family:'Space Grotesk','DM Sans',sans
 <body>
 <div id="login"><div class="login-box">
 <div class="login-crown"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg></div>
-<h1>VOIDXID<span>DYTEX CROWN</span></h1>
+<h1>NOBAR INDO<span>NOBAR INDO</span></h1>
 <p>PRIVATE DEVELOPER DASHBOARD</p>
 <input id="nickname" type="text" maxlength="20" placeholder="Masukan nama panggilan..." autocomplete="off">
 <button class="login-button" onclick="login()">ENTER SYSTEM</button>
@@ -328,7 +365,7 @@ h1,h2,h3,.brand-name,.hero-name,.path{font-family:'Space Grotesk','DM Sans',sans
 </nav>
 
 <main class="content">
-<div class="topbar"><div class="path"><b>VOIDXID</b> / <span id="pageName">Dashboard</span></div>
+<div class="topbar"><div class="path"><b>NOBAR INDO</b> / <span id="pageName">Dashboard</span></div>
 <div class="top-right"><span>Ping: <b id="ping">24</b> ms</span><span class="online">● ONLINE</span></div></div>
 
 <section id="home" class="page active">
@@ -336,7 +373,7 @@ h1,h2,h3,.brand-name,.hero-name,.path{font-family:'Space Grotesk','DM Sans',sans
 <div><div class="welcome">Welcome Back,</div><div id="heroName" class="hero-name">User</div>
 <div class="hero-sub">Building things. Breaking limits.</div>
 <div class="badges"><div class="badge">◇ Developer</div><div class="badge online">● Online</div></div></div>
-<div class="hero-info"><div>System: <b>VOIDXID</b></div><div>Ping: <b id="ping2">24 ms</b></div><div>Status: <b class="online">Online</b></div></div>
+<div class="hero-info"><div>System: <b>NOBAR INDO</b></div><div>Ping: <b id="ping2">24 ms</b></div><div>Status: <b class="online">Online</b></div></div>
 </div>
 <section class="manga-section">
   <div class="manga-heading"><div><span class="manga-kicker">INK / PANEL COLLECTION</span><h2>Manga Gallery</h2><p>Black & white frames • curated visual mood</p></div><span class="manga-stamp">VOL. 01</span></div>
@@ -360,8 +397,8 @@ h1,h2,h3,.brand-name,.hero-name,.path{font-family:'Space Grotesk','DM Sans',sans
 
 <section id="projects" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 4-2 4s2.7-.5 4-2L19 6a3 3 0 0 0-4-4L4.5 16.5Z"/><path d="m14 5 5 5M8 12l-4-1-3 3 6 2M12 16l1 4 3 3 2-6"/></svg> Projects</h2><p>Current development projects.</p></div>
 <div class="tools-grid">
-<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg></div><div><h3>DYTEX CROWN</h3><p>Main dashboard system.</p></div></div></div>
-<div class="tool"><div class="tool-head"><div class="tool-icon">◇</div><div><h3>VOIDXID CORE</h3><p>Development environment.</p></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg></div><div><h3>NOBAR INDO</h3><p>Main dashboard system.</p></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">◇</div><div><h3>NOBAR INDO CORE</h3><p>Development environment.</p></div></div></div>
 <div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/></svg></div><div><h3>CROWN SYSTEM</h3><p>Virtual command interface.</p></div></div></div>
 </div></section>
 
@@ -384,16 +421,16 @@ h1,h2,h3,.brand-name,.hero-name,.path{font-family:'Space Grotesk','DM Sans',sans
 <div class="room-action-card"><h3>MASUK DENGAN KODE</h3><p>Masukkan kode 6 karakter dari teman.</p><input id="roomCodeInput" maxlength="6" placeholder="KODE ROOM"><button onclick="joinWatchRoom()">GABUNG ROOM</button></div>
 </div><div id="watchStatus" class="watch-status">Pilih room untuk mulai nobar.</div></div>
 <div class="watch-stage" id="watchStage">
-<div class="room-topbar"><div><small>ROOM CODE</small><strong id="roomCodeLabel">------</strong></div><div class="skip-meter" id="roomMemberCount">0 anggota</div><button onclick="leaveWatchRoom()">KELUAR ROOM</button></div>
+<div class="room-topbar"><div><small>ROOM CODE</small><strong id="roomCodeLabel">------</strong></div><div class="skip-meter" id="roomMemberCount">0 anggota</div><button id="noticeSoundButton" onclick="toggleNoticeSound()">🔔 SUARA OFF</button><button onclick="leaveWatchRoom()">KELUAR ROOM</button></div>
 <div id="roomStatus" class="watch-status">Menunggu video...</div>
-<div id="youtubePlayer" class="youtube-player"><div class="youtube-frame-wrap"><div id="youtubeFrame"></div></div><div id="youtubeNow" class="youtube-now">▶ Menunggu host memulai stream...</div></div>
+<div id="youtubePlayer" class="youtube-player"><div class="floating-player-head"><span>● NOBAR INDO PLAYER</span><button id="floatingPlayerToggle" onclick="toggleFloatingPlayer()">MINIMIZE</button></div><div class="youtube-frame-wrap"><div id="youtubeFrame"></div></div><div id="youtubeNow" class="youtube-now">▶ Menunggu host memulai stream...</div></div>
 <div class="room-controls room-live-controls"><span class="skip-meter" id="skipVoteCount">Voting skip: 0/10</span><button class="skip-vote" onclick="voteSkip()">VOTE SKIP</button><span id="skipVoteHint">Video dilewati setelah 10 anggota berbeda vote.</span></div>
 <div class="room-host-tools"><div class="watch-search"><input id="youtubeSearch" type="text" maxlength="100" placeholder="Cari video YouTube atau YouTube Live..." autocomplete="off"><button onclick="searchYouTube()">SEARCH</button></div><div id="youtubeResults" class="youtube-results"></div></div>
 <div class="room-chat"><div class="room-chat-head"><strong>💬 OBROLAN ROOM</strong><span id="roomChatStatus">Terhubung ke room</span></div><div id="roomChatMessages" class="room-chat-messages"><div class="room-chat-empty">Belum ada obrolan. Sapa anggota room!</div></div><form class="room-chat-form" onsubmit="sendRoomChat(event)"><input id="roomChatInput" maxlength="500" autocomplete="off" placeholder="Tulis pesan ke anggota room..."><button type="submit">KIRIM</button></form></div>
 </div><div id="roomToast" class="room-toast" role="status"></div></section>
 
 <section id="musicPage" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Music</h2><p>Background music controller.</p></div>
-<div class="music-box"><div class="music-head"><img class="music-cover" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Music cover"><div class="music-info"><h3>VOIDXID DYTEX CROWN</h3><p>Background Sound</p></div></div>
+<div class="music-box"><div class="music-head"><img class="music-cover" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Music cover"><div class="music-info"><h3>NOBAR INDO</h3><p>Background Sound</p></div></div>
 <video id="backgroundMusic" loop playsinline preload="metadata" style="display:none"><source src="https://h.uguu.se/vGPOHMFg.mp4" type="video/mp4"></video>
 <div class="music-buttons"><button onclick="playMusic()">▶ PLAY</button><button onclick="pauseMusic()">⏸ PAUSE</button><button onclick="toggleMusic()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/></svg> TOGGLE</button></div>
 <div id="musicStatus" class="music-status">● MUSIC OFF <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6m0-6-5 6"/></svg></div>
@@ -401,9 +438,9 @@ h1,h2,h3,.brand-name,.hero-name,.path{font-family:'Space Grotesk','DM Sans',sans
 
 <section id="profile" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg> Profile</h2><p>Your dashboard identity.</p></div>
 <div class="profile-grid"><div class="profile-card"><img src="https://u.pone.rs/pvgdhqum.jpeg" alt="Profile avatar"><h2 id="profileName">User</h2><p>Developer • Online</p></div>
-<div class="info-box"><div class="info-row"><span>Nickname</span><b id="profileName2">User</b></div><div class="info-row"><span>Community</span><b>VoidXID Comunity</b></div><div class="info-row"><span>Role</span><b>Developer</b></div><div class="info-row"><span>Status</span><b class="online">Online</b></div><div class="info-row"><span>System</span><b>VOIDXID</b></div></div>
+<div class="info-box"><div class="info-row"><span>Nickname</span><b id="profileName2">User</b></div><div class="info-row"><span>Community</span><b>VoidXID Comunity</b></div><div class="info-row"><span>Role</span><b>Developer</b></div><div class="info-row"><span>Status</span><b class="online">Online</b></div><div class="info-row"><span>System</span><b>NOBAR INDO</b></div></div>
 </div></section>
-<div class="footer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg> VOIDXID DYTEX CROWN<br><br>By : Rappsxyz Track</div>
+<div class="footer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg> NOBAR INDO<br><br>By : Rappsxyz Track</div>
 </main></div>
 
 <script>
@@ -454,7 +491,7 @@ function changePage(id,button){
 }
 
 /* LOGS */
-function addLog(message){const logs=document.getElementById("logs");logs.innerHTML+="<br>[VOIDXID] "+escapeHTML(message);logs.scrollTop=logs.scrollHeight;}
+function addLog(message){const logs=document.getElementById("logs");logs.innerHTML+="<br>[NOBAR INDO] "+escapeHTML(message);logs.scrollTop=logs.scrollHeight;}
 function toolLog(message){const logs=document.getElementById("toolLogs");logs.innerHTML+="<br>[TOOLS] "+escapeHTML(message);logs.scrollTop=logs.scrollHeight;}
 
 /* VISUAL TOOL SIMULATIONS ONLY */
@@ -508,7 +545,14 @@ function renderChatState(data){
  const box=document.getElementById("chatMessages"),list=document.getElementById("memberList");
  if(!box||!list)return;
  box.innerHTML='<div class="chat-date">GLOBAL CHAT</div>';
- (data.messages||[]).slice(-150).forEach(item=>{
+ const globalMessages=(data.messages||[]).slice(-150);
+ if(globalMessages.length){
+  const newest=globalMessages[globalMessages.length-1];
+  const key=[newest.createdAt,newest.username,newest.text].join("|");
+  if(globalChatInitialized&&key!==lastGlobalMessageKey&&String(newest.username).toLowerCase()!==currentUsername.toLowerCase())playNoticeTone("chat");
+  lastGlobalMessageKey=key;globalChatInitialized=true;
+ }
+ globalMessages.forEach(item=>{
   const row=document.createElement("div");row.className="message"+(item.username===currentUsername?" own":"");
   const name=document.createElement("div");name.className="message-name";name.textContent=item.username||"Guest";
   const bubble=document.createElement("div");bubble.className="message-bubble";bubble.textContent=item.text||"";
@@ -557,6 +601,51 @@ async function registerCurrentUser(){
 }
 function startChatPolling(){if(chatPollTimer)clearInterval(chatPollTimer);registerCurrentUser().finally(refreshChat);chatPollTimer=setInterval(refreshChat,5000);}
 
+
+/* SOUND NOTIFICATIONS — user enables once; browsers require a tap first */
+let noticeSoundEnabled=false,noticeAudioContext=null;
+let globalChatInitialized=false,lastGlobalMessageKey="",roomChatInitialized=false,lastRoomMessageKey="";
+function toggleNoticeSound(){
+ noticeSoundEnabled=!noticeSoundEnabled;
+ const button=document.getElementById("noticeSoundButton");
+ if(noticeSoundEnabled){
+  try{
+   const AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(AudioCtx){noticeAudioContext=noticeAudioContext||new AudioCtx();noticeAudioContext.resume();}
+  }catch(e){}
+  if(button)button.textContent="🔔 SUARA ON";
+  playNoticeTone("chat");
+ }else if(button){button.textContent="🔕 SUARA OFF";}
+}
+function playNoticeTone(kind="chat"){
+ if(!noticeSoundEnabled)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  noticeAudioContext=noticeAudioContext||new AudioCtx();
+  if(noticeAudioContext.state==="suspended")noticeAudioContext.resume();
+  const now=noticeAudioContext.currentTime;
+  const notes=kind==="stream"?[660,880,1046]:[880,660];
+  notes.forEach((frequency,index)=>{
+   const oscillator=noticeAudioContext.createOscillator();
+   const gain=noticeAudioContext.createGain();
+   oscillator.type="sine";oscillator.frequency.value=frequency;
+   gain.gain.setValueAtTime(.0001,now+index*.13);
+   gain.gain.exponentialRampToValueAtTime(.11,now+index*.13+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+index*.13+.16);
+   oscillator.connect(gain);gain.connect(noticeAudioContext.destination);
+   oscillator.start(now+index*.13);oscillator.stop(now+index*.13+.18);
+  });
+ }catch(e){}
+}
+function toggleFloatingPlayer(){
+ const player=document.getElementById("youtubePlayer");
+ const button=document.getElementById("floatingPlayerToggle");
+ if(!player)return;
+ player.classList.toggle("minimized");
+ if(button)button.textContent=player.classList.contains("minimized")?"EXPAND":"MINIMIZE";
+}
+
 /* WATCH PARTY ROOM */
 let activeRoom=null,roomPollTimer=null,roomSyncTimer=null,lastRoomVideo="",ytPlayer=null;
 let roomStartSeen={},roomListInitialized=false;
@@ -570,6 +659,7 @@ async function roomRequest(action,extra={}){
 }
 function showRoom(room){
  activeRoom=room;
+ roomChatInitialized=false;lastRoomMessageKey="";
  document.getElementById("roomLobby").style.display="none";
  document.getElementById("watchStage").classList.add("visible");
  document.getElementById("roomCodeLabel").textContent=room.code;
@@ -600,7 +690,7 @@ async function loadAvailableRooms(){
   if(roomListInitialized){
    rooms.forEach(room=>{
     if(room.startedAt&&roomStartSeen[room.code]&&Number(room.startedAt)>roomStartSeen[room.code]){
-     showRoomToast((room.host||"User")+" Sedang memulai stream Nobar");
+     showRoomToast((room.host||"User")+" Sedang memulai stream Nobar");playNoticeTone("stream");
     }
    });
   }
@@ -620,6 +710,9 @@ function leaveWatchRoom(){
  activeRoom=null;lastRoomVideo="";
  if(roomPollTimer)clearInterval(roomPollTimer);if(roomSyncTimer)clearInterval(roomSyncTimer);
  if(ytPlayer&&ytPlayer.stopVideo)ytPlayer.stopVideo();
+ document.getElementById("youtubePlayer").style.display="none";
+ document.getElementById("youtubePlayer").classList.remove("minimized");
+ const floatToggle=document.getElementById("floatingPlayerToggle");if(floatToggle)floatToggle.textContent="MINIMIZE";
  document.getElementById("watchStage").classList.remove("visible");
  document.getElementById("roomLobby").style.display="block";
  document.getElementById("youtubeResults").innerHTML="";
@@ -645,6 +738,14 @@ async function refreshRoomChat(){
   if(!response.ok)throw new Error(data.error||"Chat room gagal dimuat.");
   box.innerHTML="";
   const messages=data.messages||[];
+  if(messages.length){
+   const newest=messages[messages.length-1];
+   const key=[newest.createdAt,newest.username,newest.text].join("|");
+   if(roomChatInitialized&&key!==lastRoomMessageKey&&String(newest.username).toLowerCase()!==currentUsername.toLowerCase()){
+    playNoticeTone("chat");showRoomToast((newest.username||"User")+": "+(newest.text||"Pesan baru"));
+   }
+   lastRoomMessageKey=key;roomChatInitialized=true;
+  }else{roomChatInitialized=true;lastRoomMessageKey="";}
   if(!messages.length){box.innerHTML='<div class="room-chat-empty">Belum ada obrolan. Sapa anggota room!</div>';}
   messages.forEach(item=>{
    const row=document.createElement("div");row.className="room-chat-message"+(String(item.username).toLowerCase()===currentUsername.toLowerCase()?" own":"");
@@ -676,7 +777,7 @@ async function refreshRoom(){
    document.getElementById("youtubePlayer").style.display="block";
    document.getElementById("youtubeNow").textContent="▶ NOW PLAYING • "+(room.title||"YouTube video");
    if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById({videoId:room.videoId,startSeconds:Math.floor(room.position||0)});
-   if(firstStart)showRoomToast(room.host+" Sedang memulai stream Nobar");
+   if(firstStart){showRoomToast(room.host+" Sedang memulai stream Nobar");playNoticeTone("stream");}
   }else if(!room.videoId&&lastRoomVideo){
    lastRoomVideo="";
    if(ytPlayer&&ytPlayer.stopVideo)ytPlayer.stopVideo();
