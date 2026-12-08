@@ -1604,6 +1604,7 @@ window.addEventListener("resize",()=>{
    active=false;
    cinema.classList.remove("active");
    document.body.style.overflow="";
+   if(playerParent&&player.parentNode!==playerParent)playerParent.insertBefore(player,playerNext);
    if(chatParent)chatParent.insertBefore(chatMain,chatNext);
    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(error){}
    try{if(document.fullscreenElement)await document.exitFullscreen();}catch(error){}
