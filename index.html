@@ -446,6 +446,39 @@ button{transition:background-color .15s ease,border-color .15s ease,color .15s e
 @media(max-width:380px){.bottom-nav button small{font-size:6px!important}.bottom-nav button>span{font-size:16px!important}.topbar{padding:0 12px!important}.top-right{gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+
+<style id="nobar-crisp-font-fix">
+/* Crisp typography: native Android/system fonts, no remote font dependency */
+html,body,button,input,textarea,select{
+ font-family:Roboto,"Arial",system-ui,-apple-system,sans-serif!important;
+ font-synthesis:none!important;
+ text-rendering:optimizeLegibility;
+ -webkit-font-smoothing:subpixel-antialiased;
+ -moz-osx-font-smoothing:auto;
+}
+h1,h2,h3,h4,h5,h6,.brand-name,.hero-name,.path,.section h2{
+ font-family:Roboto,"Arial",system-ui,-apple-system,sans-serif!important;
+ font-weight:700!important;
+ letter-spacing:normal!important;
+ text-shadow:none!important;
+}
+body{font-weight:400}
+p,small,span,label,button,input,textarea,.message-bubble,.room-chat-bubble{
+ text-shadow:none!important;
+ filter:none!important;
+}
+button,input,textarea{font-size:14px}
+.menu button,.bottom-nav button{font-weight:600}
+.bottom-nav button small{font-weight:600!important}
+.hero-name{font-size:clamp(27px,4vw,38px)!important}
+.page.active,.page.active *{animation:none!important;filter:none!important}
+@media(max-width:700px){
+ body{-webkit-text-size-adjust:100%}
+ .section h2{font-size:19px}
+ .tool h3,.chat-header h3{font-size:14px}
+ .bottom-nav button small{font-size:8px!important}
+}
+</style>
 </head>
 <body>
 <div id="login"><div class="login-box">
