@@ -146,6 +146,27 @@ export default {
         }
       }
 
+      if (request.method === "POST" && url.pathname === "/api/profile") {
+        const body = await request.json();
+        const username = cleanUsername(body.username);
+        const avatarData = typeof body.avatarData === "string" ? body.avatarData : "";
+        if (!username) return json({ error: "Username tidak valid." }, 400);
+        if (!/^data:image\\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(avatarData) || avatarData.length > 18000) {
+          return json({ error: "Foto tidak valid atau terlalu besar setelah kompresi." }, 400);
+        }
+        const result = await mutate(env, db => {
+          db.users = db.users || [];
+          const user = db.users.find(item =>
+            String(item.username || "").toLowerCase() === username.toLowerCase()
+          );
+          if (!user) throw new Error("USER_NOT_FOUND");
+          user.avatar = avatarData;
+          user.avatarUpdatedAt = new Date().toISOString();
+          return { username: user.username };
+        });
+        return json({ ok: true, user: result.result });
+      }
+
       if (request.method === "GET" && url.pathname === "/api/state") {
         const { data } = await readDatabase(env);
         return json({ users: data.users || [], messages: (data.messages || []).slice(-150) });
