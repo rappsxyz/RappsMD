@@ -43,7 +43,7 @@ RappsMD/
 
 ## Fitur
 - Home, portfolio, tools, calendar, dan dashboard.
-- Community: register/login, profil, chat polling, public/private rooms, invite code, dan YouTube watch party.
+- Community: register/login memakai username + password (tanpa email), profil, chat polling, public/private rooms, invite code, dan YouTube watch party.
 - Data testing disimpan sebagai file JSON di folder `database/` dalam repository public `RappsMD`, melalui Cloudflare Worker.
 
 ## Setup Community
