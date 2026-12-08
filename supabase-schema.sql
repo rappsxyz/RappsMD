@@ -109,6 +109,14 @@ drop trigger if exists on_room_created_rappsmd on public.rooms;
 create trigger on_room_created_rappsmd after insert on public.rooms
 for each row execute procedure public.add_room_owner();
 
+-- Backfill owner membership and watch-state rows for rooms created before this trigger.
+insert into public.room_members(room_id,user_id)
+select id,owner_id from public.rooms
+on conflict do nothing;
+insert into public.watch_states(room_id)
+select id from public.rooms
+on conflict do nothing;
+
 -- Join a public room or a private room using its invite code.
 create or replace function public.join_room_by_code(code text)
 returns uuid language plpgsql security definer set search_path = public
