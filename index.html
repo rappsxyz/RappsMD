@@ -454,7 +454,7 @@ function pauseMusic(){music.pause();musicStatus.textContent="● MUSIC OFF";}
 function toggleMusic(){if(music.paused)playMusic();else pauseMusic();}
 
 /* GLOBAL CHAT API — URL diisi setelah Cloudflare Worker dipasang */
-const CHAT_API_URL="https://YOUR-RAPPSMD-WORKER.workers.dev";
+const CHAT_API_URL="https://rappsmd-chat.rappsxyz.workers.dev";
 let chatPollTimer=null,chatSending=false;
 function chatApiReady(){return CHAT_API_URL.startsWith("https://")&&!CHAT_API_URL.includes("YOUR-RAPPSMD-WORKER");}
 function setChatStatus(text,online=false){const el=document.getElementById("chatConnection");if(el){el.textContent=(online?"● ":"● ")+text;el.style.color=online?"#00ed98":"#ffb35c";}}
