@@ -31,7 +31,7 @@ export default {async fetch(req,env){
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160)return reply({error:"Email tidak valid."},400,o);
    if(password.length<10||password.length>128)return reply({error:"Password harus 10–128 karakter."},400,o);
    const users=await read(env,"users.json");if(users.some(u=>u.username.toLowerCase()===username.toLowerCase()))return reply({error:"Username sudah digunakan."},409,o);if(users.some(u=>u.email===email))return reply({error:"Email sudah terdaftar."},409,o);
-   const first=users.length===0;const u={id:uid(),username,email,password:await newPass(password),role:first?"admin":"member",createdAt:time()};users.push(u);await write(env,"users.json",users);if(first){const general=rooms.find(r=>r.id==="general");if(general){general.ownerId=u.id;await write(env,"rooms.json",rooms);}}return reply({token:await tokenFor(u,env.APP_SECRET),user:safe(u)},201,o);
+   const isAdmin=!!env.ADMIN_EMAIL&&email===env.ADMIN_EMAIL.trim().toLowerCase();const u={id:uid(),username,email,password:await newPass(password),role:isAdmin?"admin":"member",createdAt:time()};users.push(u);await write(env,"users.json",users);if(isAdmin){const general=rooms.find(r=>r.id==="general");if(general){general.ownerId=u.id;await write(env,"rooms.json",rooms);}}return reply({token:await tokenFor(u,env.APP_SECRET),user:safe(u)},201,o);
   }
   if(path==="/api/login"&&req.method==="POST"){
    const b=await req.json(),login=String(b.login||"").trim().toLowerCase(),password=String(b.password||""),users=await read(env,"users.json"),u=users.find(x=>x.email===login||x.username.toLowerCase()===login);
