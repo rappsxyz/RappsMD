@@ -6,7 +6,7 @@ Website personal all-in-one untuk profil, portfolio, tools, kalender, dashboard,
 - HTML5, CSS3, Vanilla JavaScript
 - Lucide icons
 - Browser Local Storage untuk agenda dan task pribadi
-- Supabase Auth, PostgreSQL, Row Level Security, Realtime untuk Community
+- Cloudflare Worker API + private GitHub JSON repository untuk Community
 - YouTube IFrame Player API untuk video watch party
 
 ## Struktur project
@@ -19,7 +19,7 @@ RappsMD/
 ├── api.html
 ├── community.html
 ├── supabase-schema.sql
-├── SUPABASE_SETUP.md
+├── WORKER_SETUP.md
 ├── assets/
 │   ├── css/
 │   │   ├── style.css
@@ -55,12 +55,12 @@ RappsMD/
 - **Community:** register/login, profil user, public chat, public/private rooms, undangan private room, online presence, dan YouTube watch party dengan sinkronisasi kontrol host.
 
 ## Menyiapkan Community
-Community membutuhkan project Supabase sendiri. Ikuti panduan lengkap di [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
+Community membutuhkan project Cloudflare Worker sendiri. Ikuti panduan lengkap di [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
 
 Ringkasnya:
 1. Buat project Supabase.
 2. Jalankan `supabase-schema.sql` melalui SQL Editor.
-3. Isi Project URL dan anon/publishable key di `assets/js/supabase-config.js`.
+3. Isi Worker API URL di `assets/js/supabase-config.js`.
 4. Atur Site URL dan Redirect URLs di Supabase Auth sesuai alamat GitHub Pages.
 5. Setelah akun pertama dibuat, jadikan akun pemilik sebagai admin melalui SQL sesuai panduan.
 
@@ -68,7 +68,7 @@ Ringkasnya:
 
 ## Database & privasi
 - Password ditangani Supabase Auth, bukan disimpan di tabel profil.
-- Row Level Security membatasi akses data.
+- Worker memvalidasi sesi dan akses room sebelum membaca/menulis JSON.
 - Pesan hanya dapat dibaca dan dikirim oleh anggota room.
 - Hanya host/pemilik room yang dapat mengubah status pemutaran nobar.
 - Agenda dan task personal tetap disimpan di localStorage perangkat.
