@@ -625,6 +625,12 @@ body{background-attachment:scroll!important}
 @media(max-width:700px){.hero-video-bg{opacity:.42}}
 @media(prefers-reduced-motion:reduce){.hero-video-bg{display:none}}
 </style>
+<style>
+@media(max-width:800px){.profile-grid{grid-template-columns:1fr}.profile-card{max-width:none}.profile-settings{min-width:0}}
+@media(max-width:450px){.profile-options-grid{grid-template-columns:1fr}.profile-settings{padding:15px}.profile-identity h2{font-size:20px}.profile-avatar-frame{width:120px;height:120px;margin-top:-60px}.profile-cover{height:100px}}
+.message-avatar.rainbow-border,.member img.rainbow-border{filter:drop-shadow(0 0 2px #ff4545) drop-shadow(0 0 3px #38aaff) drop-shadow(0 0 4px #ff55b5)}
+.profile-chip.verified[data-color="rainbow"]{background:linear-gradient(120deg,#ff4545,#ffb52e,#fff04a,#49df79,#38aaff,#a45cff,#ff55b5);color:#fff;border-color:#fff8}
+</style>
 </head>
 <body>
 <div id="login"><div class="login-box">
@@ -1272,7 +1278,7 @@ async function sendRoomChat(event){
 async function refreshRoom(){
  if(!activeRoom)return;
  try{
-  if(Date.now()-lastRoomHeartbeatAt>5000){
+  if(Date.now()-lastRoomHeartbeatAt>15000){
    await roomRequest("heartbeat",{code:activeRoom.code});
    lastRoomHeartbeatAt=Date.now();
   }
