@@ -110,6 +110,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .watch-search button:active{transform:scale(.94)}
 .watch-status{margin-top:12px;color:#806d87;font-size:9px}
 .youtube-player{display:none;margin-top:18px;overflow:hidden;background:#030107;border:1px solid #a900ff40;border-radius:15px;animation:playerIphone .8s cubic-bezier(.22,1,.36,1)}
+/* CINEMA ROOM + ROOM CHAT */
+.watch-stage{display:none;margin-top:16px}.watch-stage.visible{display:block;animation:contentIphone .55s ease}.youtube-player{margin-top:0;width:100%;border-radius:16px}.youtube-frame-wrap{width:100%;aspect-ratio:16/9;max-height:72vh;background:#000}#youtubeFrame{width:100%;height:100%;min-height:220px}#youtubeFrame iframe{width:100%;height:100%;min-height:220px}.youtube-player iframe{height:100%;min-height:220px}.youtube-now{padding:13px 16px;font-size:12px}.room-chat{margin-top:12px;overflow:hidden;background:#0b0611dd;border:1px solid #a900ff35;border-radius:16px}.room-chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #a900ff25}.room-chat-head strong{font-size:12px}.room-chat-head span{color:#806d87;font-size:9px}.room-chat-messages{height:230px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.room-chat-empty{margin:auto;color:#806d87;font-size:10px;text-align:center}.room-chat-message{max-width:85%;align-self:flex-start}.room-chat-message.own{align-self:flex-end}.room-chat-name{margin:0 0 4px 3px;color:#bd79df;font-size:9px}.room-chat-message.own .room-chat-name{text-align:right}.room-chat-bubble{padding:9px 12px;background:#170b1d;border:1px solid #a900ff25;border-radius:4px 12px 12px 12px;color:#e2d4e7;font-size:11px;line-height:1.45;overflow-wrap:anywhere}.room-chat-message.own .room-chat-bubble{background:#57008a55;border-radius:12px 4px 12px 12px}.room-chat-time{margin-top:3px;color:#786783;font-size:8px}.room-chat-form{display:flex;gap:8px;padding:11px;border-top:1px solid #a900ff25}.room-chat-form input{flex:1;min-width:0;padding:12px;color:white;background:#08030d;border:1px solid #4a2054;border-radius:10px;outline:none}.room-chat-form button{padding:0 16px;border:0;border-radius:10px;background:linear-gradient(90deg,#6900c8,#a900ff);color:#fff;font-weight:bold}@media(max-width:700px){.youtube-frame-wrap{max-height:none}.room-chat-messages{height:210px}}
 @keyframes playerIphone{from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 .youtube-player iframe{display:block;width:100%;height:450px;border:0}
 .youtube-now{padding:12px 15px;color:#d9c2df;font-size:11px;border-top:1px solid #a900ff25}
@@ -385,9 +387,11 @@ h1,h2,h3,.brand-name,.hero-name,.path{font-family:'Space Grotesk','DM Sans',sans
 </div>
 <div class="watch-search"><input id="youtubeSearch" type="text" maxlength="100" placeholder="Cari video YouTube atau YouTube Live..." autocomplete="off"><button onclick="searchYouTube()">SEARCH</button></div>
 <div id="watchStatus" class="watch-status">Buat atau gabung room untuk mulai nobar bersama. Pencarian YouTube tetap bisa digunakan.</div>
-<div id="youtubePlayer" class="youtube-player"><div id="youtubeFrame"></div><div id="youtubeNow" class="youtube-now">No video selected.</div></div>
+
 <div id="youtubeResults" class="youtube-results"></div>
-</div></section>
+</div>
+<div class="watch-stage" id="watchStage"><div id="youtubePlayer" class="youtube-player"><div class="youtube-frame-wrap"><div id="youtubeFrame"></div></div><div id="youtubeNow" class="youtube-now">▶ Pilih video untuk memulai nobar</div></div><div class="room-chat"><div class="room-chat-head"><strong>💬 OBROLAN ROOM</strong><span id="roomChatStatus">Terhubung ke room</span></div><div id="roomChatMessages" class="room-chat-messages"><div class="room-chat-empty">Belum ada obrolan. Sapa anggota room!</div></div><form class="room-chat-form" onsubmit="sendRoomChat(event)"><input id="roomChatInput" maxlength="500" autocomplete="off" placeholder="Tulis pesan ke anggota room..."><button type="submit">KIRIM</button></form></div></div>
+</section>
 
 <section id="musicPage" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Music</h2><p>Background music controller.</p></div>
 <div class="music-box"><div class="music-head"><img class="music-cover" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Music cover"><div class="music-info"><h3>VOIDXID DYTEX CROWN</h3><p>Background Sound</p></div></div>
@@ -598,13 +602,13 @@ async function refreshRoom(){
   const data=await roomRequest("state");const room=data.room;showRoom(room);
   if(room.videoId&&room.videoId!==lastRoomVideo){
    lastRoomVideo=room.videoId;
-   document.getElementById("youtubePlayer").style.display="block";
+   document.getElementById("watchStage").classList.add("visible");document.getElementById("youtubePlayer").style.display="block";
    document.getElementById("youtubeNow").textContent="▶ NOW PLAYING • "+(room.title||"YouTube video");
    if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById({videoId:room.videoId,startSeconds:Math.floor(room.position||0)});
   }else if(!room.videoId&&lastRoomVideo){
    lastRoomVideo="";
    if(ytPlayer&&ytPlayer.stopVideo)ytPlayer.stopVideo();
-   document.getElementById("youtubePlayer").style.display="none";
+   document.getElementById("youtubePlayer").style.display="none";document.getElementById("watchStage").classList.remove("visible");
    document.getElementById("watchStatus").textContent="Video dilewati oleh voting. Host bisa memilih video berikutnya.";
   }else if(room.videoId&&ytPlayer&&ytPlayer.getCurrentTime){
    const localTime=ytPlayer.getCurrentTime(),targetTime=Number(room.position||0);
@@ -664,9 +668,9 @@ async function searchYouTube(){
 function playYouTube(videoId,title){
  if(activeRoom){publishRoomVideo(videoId,title);return;}
  const player=document.getElementById("youtubePlayer"),now=document.getElementById("youtubeNow");
- now.textContent="▶ NOW PLAYING • "+title;player.style.display="block";
+ now.textContent="▶ NOW PLAYING • "+title;player.style.display="block";document.getElementById("watchStage").classList.add("visible");
  if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById(videoId);
- player.scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("watchStage").scrollIntoView({behavior:"smooth",block:"start"});
 }
 window.onYouTubeIframeAPIReady=function(){
  ytPlayer=new YT.Player("youtubeFrame",{width:"100%",height:"390",videoId:"",playerVars:{playsinline:1,rel:0},events:{
