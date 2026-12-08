@@ -502,7 +502,14 @@ async function sendMessage(){
  finally{chatSending=false;document.getElementById("chatSend").disabled=false;}
 }
 document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
-function startChatPolling(){if(chatPollTimer)clearInterval(chatPollTimer);refreshChat();chatPollTimer=setInterval(refreshChat,5000);}
+async function registerCurrentUser(){
+ if(!currentUsername||!chatApiReady())return;
+ try{
+  const response=await fetch(CHAT_API_URL+"/api/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:currentUsername})});
+  if(!response.ok)throw new Error("Register failed");
+ }catch(error){setChatStatus("GAGAL MENYIMPAN USERNAME");}
+}
+function startChatPolling(){if(chatPollTimer)clearInterval(chatPollTimer);registerCurrentUser().finally(refreshChat);chatPollTimer=setInterval(refreshChat,5000);}
 
 /* YOUTUBE SEARCH */
 const YOUTUBE_API_KEY="AIzaSyChIs8S76D8aRI9cVSlfOWeGZhzu1cQNnw";
