@@ -1,33 +1,68 @@
 # RappsMD Community — GitHub JSON + Cloudflare Worker
 
-## 1. Private database repository
-Create a separate **private** GitHub repository named `RappsMD-Database` under your account. Initialize it with a README so the default `main` branch exists. Keep the existing `RappsMD` website repository public for GitHub Pages. Never place private user records in the public website repository.
+Website frontend tetap berada di repository public `RappsMD` agar GitHub Pages tetap bisa melayani website. Data anggota disimpan di repository GitHub yang terpisah dan private.
 
-Worker creates these JSON files on its first request:
-- `users.json` — account records with salted PBKDF2-SHA256 password hashes (never plaintext).
-- `rooms.json` — public/private rooms and membership.
-- `messages.json` — chat history.
-- `watchparty.json` — YouTube playback state.
+## 1. Buat private database repository
+1. Buka GitHub dan tekan **New repository**.
+2. Nama repository: `RappsMD-Database`.
+3. Pilih **Private**.
+4. Centang **Add a README file**, lalu buat repository.
+5. Jangan menaruh file database user di repository website yang public.
 
-## 2. GitHub token
-Create a fine-grained personal access token restricted to **only** `RappsMD-Database`. Grant only **Contents: Read and write**. Add it as Cloudflare Worker secret `GITHUB_TOKEN`. Do not put this token in the website repo or browser code.
+Worker akan membuat file JSON ini secara otomatis saat pertama kali dipakai:
+- `users.json` — email, username, role, dan password hash PBKDF2 bersalt (bukan password asli).
+- `rooms.json` — room publik/private, pemilik, dan anggota.
+- `messages.json` — riwayat chat.
+- `watchparty.json` — ID video YouTube dan status pemutaran.
 
-## 3. Cloudflare Worker
-Deploy `cloudflare-worker/src/index.js` using Cloudflare Workers. Set variables from `cloudflare-worker/wrangler.toml` and add these secrets:
-- `GITHUB_TOKEN`: fine-grained token described above.
-- `APP_SECRET`: a random private secret of at least 32 bytes.
-- `ADMIN_EMAIL`: email address that should receive the first admin role (set this before that account registers).
+## 2. Buat token akses terbatas
+1. GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
+2. Generate token baru.
+3. Resource owner pilih akun `rappsxyz`.
+4. Repository access pilih **Only select repositories** → `RappsMD-Database`.
+5. Repository permissions → **Contents: Read and write**. Tidak perlu izin repo lain.
+6. Buat token dan simpan secara pribadi. Jangan kirim token ke chat dan jangan masukkan ke file website.
 
-Set `ALLOWED_ORIGINS` to the GitHub Pages origin only (for example `https://rappsxyz.github.io`). Deploy and copy the Worker URL.
+## 3. Deploy Cloudflare Worker
+1. Buka Cloudflare Dashboard → **Workers & Pages** → **Create** → **Create Worker**.
+2. Deploy Worker baru, lalu pilih **Edit code**.
+3. Ganti isi editor dengan seluruh isi file `cloudflare-worker/src/index.js` dari repository ini.
+4. Save and Deploy. Catat URL Worker yang diberikan Cloudflare.
 
-## 4. Connect the website
-Edit `assets/js/api-config.js` and replace the placeholder with the Worker URL, then commit. Visit `/health` on the Worker URL to verify it responds.
+Di pengaturan Worker, buka **Settings → Variables and Secrets** dan tambahkan:
 
-## 5. API routes
+**Variables**
+- `DB_OWNER` = `rappsxyz`
+- `DB_REPO` = `RappsMD-Database`
+- `DB_BRANCH` = `main`
+- `ALLOWED_ORIGINS` = `https://rappsxyz.github.io`
+
+**Secrets**
+- `GITHUB_TOKEN` = fine-grained token dari langkah 2.
+- `APP_SECRET` = string acak pribadi minimal 32 karakter.
+- `ADMIN_EMAIL` = email yang akan digunakan untuk akun admin pertama.
+
+Setelah menambah atau mengubah variable/secret, deploy ulang Worker jika dashboard memintanya. Pastikan `ADMIN_EMAIL` benar sebelum akun tersebut register. Email itulah yang akan memperoleh role admin; akun lain otomatis menjadi member.
+
+## 4. Hubungkan website
+1. Buka `assets/js/api-config.js` di repository `RappsMD`.
+2. Ganti URL contoh `https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev` dengan URL Worker milikmu.
+3. Commit perubahan.
+4. Buka `https://URL-WORKER-MU/health`. Respons `{"ok":true,"service":"RappsMD API"}` menandakan Worker aktif.
+5. Aktifkan GitHub Pages di repository website jika belum aktif.
+
+## 5. API yang digunakan
 - POST `/api/register`, POST `/api/login`, GET `/api/me`
 - GET/POST `/api/rooms`, POST `/api/rooms/join`
 - GET/POST `/api/messages?room=general&after=0`
 - GET/PUT `/api/watch?room=general`
 
-## Important limitations
-This is a small-community JSON-backed starter. Each update creates a GitHub commit; it is not a transactional high-traffic chat database. Polling is used for chat/watch synchronization, not true socket realtime. Add Cloudflare rate limiting/Turnstile and moderation tools before large public launch. GitHub commit conflicts can occur under concurrent writes. YouTube embeds remain subject to YouTube restrictions.
+## Catatan keamanan dan batasan
+- Password di-hash menggunakan PBKDF2-SHA256 dengan salt; password plaintext tidak ditulis ke JSON.
+- Sesi ditandatangani HMAC dan kedaluwarsa setelah 7 hari.
+- GitHub token dan APP_SECRET hanya disimpan sebagai Worker secrets.
+- Jangan pernah mengubah repository database menjadi public.
+- Chat dan watch party memakai polling berkala, bukan WebSocket realtime.
+- Setiap perubahan JSON menghasilkan commit GitHub. Ini cocok untuk komunitas kecil/prototipe, bukan chat bertrafik tinggi; perubahan bersamaan bisa berbenturan.
+- Sebelum membuka ke banyak orang, aktifkan rate limiting/anti-spam di Cloudflare dan siapkan moderasi.
+- Video yang dibatasi pemilik, wilayah, atau kebijakan YouTube mungkin tidak bisa di-embed.
