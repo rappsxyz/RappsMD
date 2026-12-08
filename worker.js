@@ -99,7 +99,7 @@ function pruneRoom(room, now = Date.now()) {
   room.members = Array.isArray(room.members) ? room.members : [];
   room.memberSeen = room.memberSeen && typeof room.memberSeen === "object" ? room.memberSeen : {};
   let changed = false;
-  const cutoff = now - 20000;
+  const cutoff = now - 40000;
   const before = room.members.length;
   room.members = room.members.filter(name => {
     const key = String(name).toLowerCase();
