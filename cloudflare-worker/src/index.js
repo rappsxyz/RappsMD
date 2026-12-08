@@ -1,7 +1,6 @@
 const enc=new TextEncoder();
 const cors=o=>({"Access-Control-Allow-Origin":o,"Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Allow-Methods":"GET,POST,PUT,OPTIONS","Vary":"Origin"});
 const reply=(d,s,o)=>new Response(JSON.stringify(d),{status:s,headers:{"Content-Type":"application/json; charset=utf-8",...cors(o)}});
-const b64=btoa(String.fromCharCode(...new Uint8Array(arguments[0]||new Uint8Array())));
 function toB64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function fromB64(s){return Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));}
 async function mac(secret,s){const k=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return toB64(await crypto.subtle.sign("HMAC",k,enc.encode(s)));}
@@ -32,7 +31,7 @@ export default {async fetch(req,env){
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160)return reply({error:"Email tidak valid."},400,o);
    if(password.length<10||password.length>128)return reply({error:"Password harus 10–128 karakter."},400,o);
    const users=await read(env,"users.json");if(users.some(u=>u.username.toLowerCase()===username.toLowerCase()))return reply({error:"Username sudah digunakan."},409,o);if(users.some(u=>u.email===email))return reply({error:"Email sudah terdaftar."},409,o);
-   const u={id:uid(),username,email,password:await newPass(password),role:"member",createdAt:time()};users.push(u);await write(env,"users.json",users);return reply({token:await tokenFor(u,env.APP_SECRET),user:safe(u)},201,o);
+   const first=users.length===0;const u={id:uid(),username,email,password:await newPass(password),role:first?"admin":"member",createdAt:time()};users.push(u);await write(env,"users.json",users);if(first){const general=rooms.find(r=>r.id==="general");if(general){general.ownerId=u.id;await write(env,"rooms.json",rooms);}}return reply({token:await tokenFor(u,env.APP_SECRET),user:safe(u)},201,o);
   }
   if(path==="/api/login"&&req.method==="POST"){
    const b=await req.json(),login=String(b.login||"").trim().toLowerCase(),password=String(b.password||""),users=await read(env,"users.json"),u=users.find(x=>x.email===login||x.username.toLowerCase()===login);
