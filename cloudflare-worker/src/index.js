@@ -11,7 +11,7 @@ async function read(env,file){const u="https://api.github.com/repos/"+env.DB_OWN
 async function write(env,file,value){const u="https://api.github.com/repos/"+env.DB_OWNER+"/"+env.DB_REPO+"/contents/"+file;for(let n=0;n<4;n++){const g=await fetch(u,{headers:gh(env)});let sha;if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw Error("GitHub metadata "+g.status);const bytes=enc.encode(JSON.stringify(value,null,2));let bin="";for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));const p=await fetch(u,{method:"PUT",headers:{...gh(env),"Content-Type":"application/json"},body:JSON.stringify({message:"RappsMD database update: "+file,content:btoa(bin),branch:env.DB_BRANCH||"main",...(sha?{sha}:{})})});if(p.ok)return;if(p.status!==409&&p.status!==422)throw Error("GitHub write "+p.status);await new Promise(r=>setTimeout(r,200*(n+1)));}throw Error("Database sedang sibuk, coba lagi.");}
 async function tokenFor(user,secret){const p=toB64(enc.encode(JSON.stringify({sub:user.id,exp:Date.now()+604800000})));return p+"."+await mac(secret,p);}
 async function getUser(req,env){const t=(req.headers.get("Authorization")||"").replace(/^Bearer\s+/i,""),[p,s]=t.split(".");if(!p||!s||s!==await mac(env.APP_SECRET,p))return null;try{const v=JSON.parse(new TextDecoder().decode(fromB64(p)));if(v.exp<Date.now())return null;return (await read(env,"database/users.json")).find(x=>x.id===v.sub)||null;}catch{return null;}}
-const safe=u=>({id:u.id,username:u.username,email:u.email,avatar:u.avatar||"",role:u.role||"member",createdAt:u.createdAt});
+const safe=u=>({id:u.id,username:u.username,avatar:u.avatar||"",role:u.role||"member",createdAt:u.createdAt});
 const uid=()=>crypto.randomUUID(),time=()=>new Date().toISOString();
 const validName=s=>/^[a-zA-Z0-9_]{3,24}$/.test(s||"");
 const can=(r,u)=>r&&(r.visibility==="public"||r.ownerId===u.id||(r.members||[]).includes(u.id));
@@ -26,7 +26,7 @@ export default {async fetch(req,env){
   let rooms=await read(env,"database/rooms.json");
   if(!rooms.some(r=>r.id==="general")){rooms.push({id:"general",name:"general",description:"Obrolan umum komunitas RappsMD.",visibility:"public",ownerId:"system",members:[],createdAt:time()});await write(env,"database/rooms.json",rooms);}
   if(path==="/api/register"&&req.method==="POST"){
-   const b=await req.json(),username=String(b.username||"").trim(),email=String(b.email||"").trim().toLowerCase(),password=String(b.password||"");
+   const b=await req.json(),username=String(b.username||"").trim(),password=String(b.password||"");
    if(!validName(username))return reply({error:"Username 3–24 karakter, gunakan huruf, angka, underscore."},400,o);
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160)return reply({error:"Email tidak valid."},400,o);
    if(password.length<10||password.length>128)return reply({error:"Password harus 10–128 karakter."},400,o);
@@ -34,8 +34,8 @@ export default {async fetch(req,env){
    const isAdmin=!!env.ADMIN_EMAIL&&email===env.ADMIN_EMAIL.trim().toLowerCase();const u={id:uid(),username,email,password:await newPass(password),role:isAdmin?"admin":"member",createdAt:time()};users.push(u);await write(env,"database/users.json",users);if(isAdmin){const general=rooms.find(r=>r.id==="general");if(general){general.ownerId=u.id;await write(env,"database/rooms.json",rooms);}}return reply({token:await tokenFor(u,env.APP_SECRET),user:safe(u)},201,o);
   }
   if(path==="/api/login"&&req.method==="POST"){
-   const b=await req.json(),login=String(b.login||"").trim().toLowerCase(),password=String(b.password||""),users=await read(env,"database/users.json"),u=users.find(x=>x.email===login||x.username.toLowerCase()===login);
-   if(!u?.password||await passHash(password,u.password.salt)!==u.password.hash)return reply({error:"Username/email atau password salah."},401,o);
+   const b=await req.json(),login=String(b.login||"").trim().toLowerCase(),password=String(b.password||""),users=await read(env,"database/users.json"),u=users.find(x=>x.username.toLowerCase()===login);
+   if(!u?.password||await passHash(password,u.password.salt)!==u.password.hash)return reply({error:"Username atau password salah."},401,o);
    return reply({token:await tokenFor(u,env.APP_SECRET),user:safe(u)},200,o);
   }
   const user=await getUser(req,env);if(!user)return reply({error:"Silakan login kembali."},401,o);
