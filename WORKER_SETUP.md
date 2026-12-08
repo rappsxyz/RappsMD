@@ -4,7 +4,7 @@ Semua file website dan JSON database berada dalam satu repository public: `rapps
 
 ## Struktur database
 Worker akan membuat folder `database/` dan file berikut secara otomatis saat pertama kali dipakai:
-- `database/users.json` — username, role, dan hash password.
+- `database/users.json` — username, role, dan hash password. Tidak ada email yang diminta.
 - `database/rooms.json` — room publik/private dan keanggotaannya.
 - `database/messages.json` — riwayat chat.
 - `database/watchparty.json` — ID video YouTube dan status pemutaran.
@@ -36,11 +36,11 @@ Di Settings → Variables and Secrets, tambahkan:
 **Secrets**
 - `GITHUB_TOKEN` = fine-grained token tadi.
 - `APP_SECRET` = string acak pribadi minimal 32 karakter.
-- `ADMIN_EMAIL` = email akun admin pertama (jika masih memakai alur login versi email).
+- `ADMIN_USERNAME` = username admin yang akan dibuat saat registrasi pertama (contoh: `rappsxyz`).
 
 Simpan perubahan dan deploy ulang Worker jika diminta.
 
-## 3. Hubungkan website
+Pastikan username yang dipilih pada `ADMIN_USERNAME` sama persis dengan username akun admin saat registrasi. Pendaftaran lain otomatis menjadi member.\n\n## 3. Hubungkan website
 1. Buka `assets/js/api-config.js` di repository `RappsMD`.
 2. Ganti URL contoh dengan URL Worker milikmu.
 3. Commit perubahan.
