@@ -90,7 +90,7 @@ function cleanCode(value) {
 }
 function cleanDisplayName(value, fallback) {
   if (typeof value !== "string") return fallback;
-  const name = value.trim().replace(/\\s+/g, " ").slice(0, 32);
+  const name = value.trim().split(" ").filter(Boolean).join(" ").slice(0, 32);
   return name || fallback;
 }
 const BORDER_COLORS = ["red", "blue", "purple", "gold", "rainbow"];
@@ -195,7 +195,9 @@ export default {
         const hasDisplayName = Object.prototype.hasOwnProperty.call(body, "displayName");
         const hasStyle = Object.prototype.hasOwnProperty.call(body, "borderColor") || Object.prototype.hasOwnProperty.call(body, "checkColor");
         if (!username) return json({ error: "Username tidak valid." }, 400);
-        if (hasAvatar && (!/^data:image\\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(avatarData) || avatarData.length > 18000)) {
+        const validImagePrefix = ["data:image/jpeg;base64,", "data:image/png;base64,", "data:image/webp;base64,"].some(prefix => avatarData.startsWith(prefix));
+        const imagePayload = avatarData.split(",")[1] || "";
+        if (hasAvatar && (!validImagePrefix || !/^[A-Za-z0-9+/=]+$/.test(imagePayload) || avatarData.length > 18000)) {
           return json({ error: "Foto tidak valid atau terlalu besar setelah kompresi." }, 400);
         }
         if (hasDisplayName && (typeof body.displayName !== "string" || body.displayName.trim().length < 1 || body.displayName.trim().length > 32)) {
