@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VOIDXID DYTEX CROWN</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#a900ff;--purple2:#7100d9;--bg:#07020c;--text:#ead9f0;--muted:#806d87}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--text);font-family:Arial,sans-serif;background:linear-gradient(rgba(5,0,10,.58),rgba(5,0,10,.84)),url("https://u.pone.rs/nbwsbhqv.jpeg");background-size:cover;background-position:center;background-attachment:fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(180,0,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(180,0,255,.035) 1px,transparent 1px);background-size:35px 35px}
+#login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(4,0,8,.68),rgba(4,0,8,.88)),url("https://u.pone.rs/nbwsbhqv.jpeg");background-size:cover;background-position:center}
+.login-box{width:min(410px,90%);padding:35px;text-align:center;background:rgba(12,4,20,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid #a900ff55;border-radius:24px;box-shadow:0 0 50px #a900ff25;animation:loginIphone .9s cubic-bezier(.22,1,.36,1)}
+@keyframes loginIphone{0%{opacity:0;transform:translateY(30px) scale(.92);filter:blur(9px)}65%{opacity:1;transform:translateY(-4px) scale(1.01);filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+.login-crown{font-size:52px;color:#d064ff;text-shadow:0 0 25px var(--purple)}
+.login-box h1{margin-top:10px;font-size:24px;letter-spacing:2px}
+.login-box h1 span{display:block;color:#b653ff;margin-top:5px}
+.login-box p{margin:13px 0 25px;color:#79677f;font-size:9px;letter-spacing:3px}
+.login-box input{width:100%;padding:15px;color:white;background:#08030d;border:1px solid #492052;border-radius:11px;outline:none;margin-bottom:12px}
+.login-box input:focus{border-color:var(--purple);box-shadow:0 0 15px #a900ff35}
+.login-button{width:100%;padding:14px;border:0;border-radius:11px;background:linear-gradient(90deg,#6900c8,#aa00ff);color:white;font-weight:bold;cursor:pointer;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+.login-button:active{transform:scale(.95)}
+.login-error{margin-top:12px;color:#ff58d4;font-size:10px}
+#app{display:none}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;padding:20px 14px;background:rgba(5,2,11,.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid #a900ff35;z-index:100}
+.brand{display:flex;align-items:center;gap:10px;padding:7px 10px 27px}
+.brand-icon{font-size:30px;color:#cb5aff;text-shadow:0 0 15px var(--purple)}
+.brand-name{font-weight:bold;font-size:15px;letter-spacing:1px}
+.brand-name small{display:block;margin-top:4px;color:#775080;font-size:7px;letter-spacing:3px}
+.menu{display:flex;flex-direction:column;gap:6px}
+.menu button{width:100%;padding:14px;display:flex;align-items:center;gap:14px;border:1px solid transparent;border-radius:12px;background:transparent;color:#95829c;text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.menu button:hover,.menu button.active{color:white;background:#9100ff22;border-color:#a900ff40;box-shadow:inset 3px 0 var(--purple)}
+.menu button:active{transform:scale(.95)}
+.menu-icon{width:22px;text-align:center;font-size:17px}
+.side-user{position:absolute;left:12px;right:12px;bottom:18px;display:flex;align-items:center;gap:9px;padding:10px;background:#19082155;border:1px solid #a900ff30;border-radius:13px}
+.side-user img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:1px solid var(--purple)}
+.side-user span{color:#d0b7d8;font-size:10px}
+.content{margin-left:240px;padding:20px;max-width:1500px;min-height:100vh}
+.topbar{height:57px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:18px;position:sticky;top:12px;z-index:90;background:rgba(13,6,20,.84);backdrop-filter:blur(14px) saturate(115%);-webkit-backdrop-filter:blur(14px) saturate(115%);border:1px solid #a900ff25;border-radius:16px;transform-origin:center top;transition:height 1s cubic-bezier(.22,1,.36,1),margin .9s cubic-bezier(.22,1,.36,1),padding .9s cubic-bezier(.22,1,.36,1),background 1.2s cubic-bezier(.22,1,.36,1),backdrop-filter 1.2s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter 1.2s cubic-bezier(.22,1,.36,1),box-shadow 1.2s cubic-bezier(.22,1,.36,1),border-color 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.topbar.scrolled{height:50px;padding:0 18px;margin-bottom:25px;background:rgba(8,2,14,.48);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);border-color:#a900ff55;box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 35px rgba(169,0,255,.13);transform:translateY(-3px) scale(.985)}
+.topbar::after{content:"";position:absolute;left:12%;right:12%;bottom:-8px;height:1px;background:linear-gradient(90deg,transparent,#a900ff66,transparent);opacity:0;filter:blur(2px);transition:opacity 1s ease,left 1s cubic-bezier(.22,1,.36,1),right 1s cubic-bezier(.22,1,.36,1)}
+.topbar.scrolled::after{opacity:1;left:20%;right:20%}
+.path{color:#9e8ba5;font-size:13px}.path b{color:white}
+.top-right{display:flex;gap:20px;color:#897790;font-size:10px}.online{color:#00ed98}
+.page{display:none}.page.active{display:block;animation:pageIphoneIn 1.05s cubic-bezier(.22,1,.36,1)}
+@keyframes pageIphoneIn{0%{opacity:0;transform:translateY(28px) scale(.965);filter:blur(9px)}45%{opacity:1;transform:translateY(-4px) scale(1.005);filter:blur(1px)}75%{transform:translateY(1px) scale(1.001);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.hero{min-height:230px;display:flex;align-items:center;padding:30px;position:relative;overflow:hidden;background:linear-gradient(100deg,#0f0518ee,#19072588);border:1px solid #b000ff42;border-radius:23px}
+.page.active .hero{animation:heroIphone 1.15s cubic-bezier(.22,1,.36,1)}
+@keyframes heroIphone{0%{opacity:0;transform:translateY(35px) scale(.96);filter:blur(8px)}60%{opacity:1;transform:translateY(-4px) scale(1.008);filter:blur(1px)}100%{transform:translateY(0) scale(1);filter:blur(0)}}
+.avatar{width:115px;height:115px;object-fit:cover;border-radius:50%;border:2px solid #b74dff;box-shadow:0 0 30px #a900ff66;margin-right:25px}
+.welcome{color:#9b8ba0;font-size:12px}.hero-name{margin:5px 0;color:#e5c9ec;font-size:39px;text-shadow:0 0 15px #a900ff55}.hero-sub{color:#7c6c82;font-size:12px}
+.badges{display:flex;gap:8px;margin-top:16px}.badge{padding:8px 12px;background:#8500bd22;border:1px solid #b000ff44;border-radius:20px;color:#c99add;font-size:9px}
+.hero-info{margin-left:auto;min-width:200px;padding:17px;background:#05010866;border:1px solid #a900ff30;border-radius:14px;color:#8d7b94;font-size:10px;line-height:2}.hero-info b{color:#d7bddf}
+.section{margin-top:22px}.page.active .section{animation:sectionIphone 1s cubic-bezier(.22,1,.36,1)}
+@keyframes sectionIphone{0%{opacity:0;transform:translateY(25px) scale(.98);filter:blur(6px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.section h2{font-size:21px}.section>p{margin-top:5px;color:#77697e;font-size:11px}
+.status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:13px}
+.page.active .status-grid,.page.active .tools-grid,.page.active .chat-layout,.page.active .profile-grid,.page.active .watch-box,.page.active .music-box{animation:contentIphone 1.15s cubic-bezier(.22,1,.36,1)}
+@keyframes contentIphone{0%{opacity:0;transform:translateY(32px) scale(.97);filter:blur(7px)}55%{opacity:1;transform:translateY(-3px) scale(1.004);filter:blur(1px)}100%{transform:translateY(0) scale(1);filter:blur(0)}}
+.status{padding:18px;background:#0d0713cc;border:1px solid #a900ff25;border-radius:16px;transition:transform .65s cubic-bezier(.22,1,.36,1),border-color .5s ease,box-shadow .65s ease}
+.status:hover{transform:translateY(-4px) scale(1.008);border-color:#a900ff55;box-shadow:0 0 25px #a900ff15}
+.status-top{display:flex;justify-content:space-between;color:#82738a;font-size:10px}.status strong{display:block;margin-top:10px;font-size:16px}
+.terminal{margin-top:18px;padding:16px;background:#030107dd;border:1px solid #9d00ff35;border-radius:16px}
+.terminal-title{color:#bd70ff;font-size:11px;margin-bottom:9px}.logs{height:110px;overflow:auto;color:#9dffca;font-size:9px;line-height:1.8}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:15px}
+.tool{padding:18px;background:#0d0614dd;border:1px solid #a900ff35;border-radius:17px;transition:transform .65s cubic-bezier(.22,1,.36,1),border-color .5s ease,box-shadow .65s ease}
+.tool:hover{transform:translateY(-5px) scale(1.008);border-color:#b000ff;box-shadow:0 0 25px #a900ff18}
+.tool-head{display:flex;gap:12px;align-items:center}.tool-icon{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:#8500bd25;border:1px solid #a900ff40;border-radius:12px;font-size:21px}
+.tool h3{color:#dfc7e6;font-size:13px}.tool p{margin-top:4px;color:#77677e;font-size:9px;line-height:1.4}
+.execute{width:100%;margin-top:15px;padding:11px;background:#7500b622;color:#d89aff;border:1px solid #a900ff66;border-radius:9px;cursor:pointer;font-weight:bold;font-size:10px;transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s ease,box-shadow .35s ease}
+.execute:hover{background:#7900b8;color:white}.execute:active{transform:scale(.94)}
+.music-box,.profile-box,.info-box{padding:25px;background:#0d0614dd;border:1px solid #a900ff35;border-radius:20px}
+.music-head{display:flex;align-items:center;gap:15px}.music-cover{width:70px;height:70px;object-fit:cover;border-radius:12px;border:1px solid var(--purple)}
+.music-info h3{font-size:15px}.music-info p{margin-top:5px;color:#7e6d85;font-size:10px}
+.music-buttons{display:flex;gap:9px;margin-top:20px}.music-buttons button{padding:11px 17px;border:1px solid #a900ff44;border-radius:9px;background:#18091f;color:#d398e7;cursor:pointer;transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s ease}
+.music-buttons button:active{transform:scale(.94)}
+.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:15px}.profile-card{padding:25px;text-align:center;background:#0d0614dd;border:1px solid #a900ff35;border-radius:20px}
+.profile-card img{width:140px;height:140px;object-fit:cover;border-radius:50%;border:2px solid var(--purple);box-shadow:0 0 30px #a900ff55}
+.profile-card h2{margin-top:14px}.profile-card p{margin-top:5px;color:#796981;font-size:10px}
+.info-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #ffffff0b;color:#81728a;font-size:11px}.info-row b{color:#d9c2df}
+.chat-layout{display:grid;grid-template-columns:1fr 280px;gap:15px;min-height:550px;margin-top:15px}
+.chat-main{display:flex;flex-direction:column;min-height:550px;background:#0b0611dd;border:1px solid #a900ff35;border-radius:18px;overflow:hidden}
+.chat-header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #a900ff30;cursor:pointer}
+.community-avatar{width:46px;height:46px;object-fit:cover;border-radius:50%;border:1px solid var(--purple);box-shadow:0 0 15px #a900ff55}
+.chat-header h3{font-size:14px}.chat-header p{margin-top:4px;color:#00ed98;font-size:8px}
+.chat-messages{flex:1;padding:18px;overflow-y:auto}.chat-date{text-align:center;color:#67566e;font-size:8px;margin:8px 0 18px}
+.message{max-width:75%;margin-bottom:15px}.message.own{margin-left:auto}
+.message-name{margin-bottom:5px;color:#a967c4;font-size:9px}.message.own .message-name{text-align:right;color:#c77aff}
+.message-bubble{padding:10px 13px;background:#170b1d;border:1px solid #a900ff25;border-radius:5px 13px 13px 13px;color:#d4c4d9;font-size:11px;line-height:1.5}
+.message.own .message-bubble{background:#57008a55;border-color:#a900ff55;border-radius:13px 5px 13px 13px}
+.message-time{margin-top:4px;color:#5f5065;font-size:7px;text-align:right}
+.chat-input{display:flex;gap:8px;padding:13px;border-top:1px solid #a900ff30}
+.chat-input input{flex:1;padding:12px;color:white;background:#08030d;border:1px solid #4a2054;border-radius:10px;outline:none}
+.chat-input input:focus{border-color:var(--purple)}
+.chat-send{width:48px;border:0;border-radius:10px;background:#8500cf;color:white;cursor:pointer;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.chat-send:active{transform:scale(.9)}
+.members{background:#0b0611dd;border:1px solid #a900ff35;border-radius:18px;overflow:hidden}
+.members-title{padding:17px;border-bottom:1px solid #a900ff25;font-size:11px}
+.member{display:flex;align-items:center;gap:10px;padding:12px 15px}
+.member img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:1px solid #63227d}
+.member-name{color:#d5c2da;font-size:10px}.member-role{margin-top:4px;color:#00ed98;font-size:8px}
+.owner-badge{margin-left:auto;padding:3px 6px;color:#d16aff;border:1px solid #a900ff55;border-radius:6px;font-size:7px}
+.add-user{width:calc(100% - 24px);margin:12px;padding:10px;background:#170821;color:#c983e0;border:1px solid #a900ff44;border-radius:9px;cursor:pointer;font-size:9px;transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s ease}
+.add-user:active{transform:scale(.94)}
+.watch-box{margin-top:15px;padding:20px;background:#0d0614dd;border:1px solid #a900ff35;border-radius:20px}
+.watch-search{display:flex;gap:10px}.watch-search input{flex:1;padding:14px;color:white;background:#08030d;border:1px solid #4a2054;border-radius:10px;outline:none}
+.watch-search input:focus{border-color:var(--purple);box-shadow:0 0 15px #a900ff25}
+.watch-search button{padding:0 20px;border:1px solid #a900ff66;border-radius:10px;background:linear-gradient(90deg,#6900c8,#a900ff);color:white;font-weight:bold;cursor:pointer;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.watch-search button:active{transform:scale(.94)}
+.watch-status{margin-top:12px;color:#806d87;font-size:9px}
+.youtube-player{display:none;margin-top:18px;overflow:hidden;background:#030107;border:1px solid #a900ff40;border-radius:15px;animation:playerIphone .8s cubic-bezier(.22,1,.36,1)}
+@keyframes playerIphone{from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.youtube-player iframe{display:block;width:100%;height:450px;border:0}
+.youtube-now{padding:12px 15px;color:#d9c2df;font-size:11px;border-top:1px solid #a900ff25}
+.youtube-results{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+.youtube-card{overflow:hidden;background:#100817;border:1px solid #a900ff30;border-radius:14px;cursor:pointer;transition:transform .65s cubic-bezier(.22,1,.36,1),border-color .5s ease,box-shadow .65s ease}
+.youtube-card:hover{transform:translateY(-5px) scale(1.008);border-color:#b000ff;box-shadow:0 0 25px #a900ff20}
+.youtube-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.youtube-card-body{padding:12px}.youtube-title{color:#e1cce6;font-size:11px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.youtube-channel{margin-top:7px;color:#806d87;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.youtube-error{padding:20px;color:#ff63ce;background:#180914;border:1px solid #ff45d533;border-radius:12px;font-size:10px}
+#targetModal,#processModal,#communityModal,#addUserModal{display:none;position:fixed;inset:0;z-index:99990;align-items:center;justify-content:center;padding:20px;background:#000000c9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.target-box,.process-box,.community-box,.add-box{width:min(410px,100%);padding:28px;background:linear-gradient(145deg,#1a0625f8,#08030df8);border:1px solid var(--purple);border-radius:20px;box-shadow:0 0 50px #a900ff44;animation:modalIphone .65s cubic-bezier(.22,1,.36,1)}
+@keyframes modalIphone{0%{opacity:0;transform:translateY(25px) scale(.90);filter:blur(8px)}60%{opacity:1;transform:translateY(-3px) scale(1.015);filter:blur(1px)}100%{transform:translateY(0) scale(1);filter:blur(0)}}
+.target-icon,.process-icon{text-align:center;color:#cf69ff;font-size:34px;text-shadow:0 0 18px var(--purple)}
+.target-box h2{margin-top:7px;text-align:center;color:#e3c1ed;font-size:19px}
+.target-box p{margin:8px 0 18px;text-align:center;color:#796780;font-size:9px}
+.target-box input,.add-box input{width:100%;padding:14px;color:white;background:#08030d;border:1px solid #4a2054;border-radius:10px;outline:none}
+.target-box input:focus,.add-box input:focus{border-color:var(--purple);box-shadow:0 0 15px #a900ff33}
+.target-buttons,.add-buttons{display:flex;gap:10px;margin-top:14px}
+.target-buttons button,.add-buttons button{flex:1;padding:12px;border-radius:9px;cursor:pointer;font-weight:bold;font-size:9px}
+.cancel{background:#100813;border:1px solid #38203f;color:#8c798f}
+.continue,.add-confirm{background:linear-gradient(90deg,#6d00c8,#a900ff);border:1px solid #b000ff;color:white}
+.process-box{text-align:center}.process-title{margin-top:8px;color:#e3c5eb;font-size:19px}
+.process-target{margin-top:7px;color:#796780;font-size:9px;word-break:break-all}
+.process-text{margin:18px 0 12px;color:#96839d;font-size:10px}
+.progress-outer{height:12px;background:#21142a;border-radius:20px;overflow:hidden}
+.progress-bar{width:0%;height:100%;background:linear-gradient(90deg,#6800cc,#c000ff);box-shadow:0 0 15px #a900ff;transition:.25s}
+.percent{margin-top:9px;color:#cf8de8;font-family:monospace;font-size:11px}
+.done{display:none;margin-top:18px;color:#00f59b;font-weight:bold;font-size:16px}
+.done small{display:block;margin-top:5px;color:#cda6d9;font-size:9px}
+.close-process{display:none;width:100%;margin-top:18px;padding:12px;border:0;border-radius:9px;background:#7900b8;color:white;font-weight:bold;cursor:pointer}
+.community-box{text-align:center}.community-box img{width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid var(--purple);box-shadow:0 0 25px #a900ff66}
+.community-box h2{margin-top:14px;font-size:18px}.community-box p{margin-top:5px;color:#79677f;font-size:9px}
+.community-stats{display:flex;gap:8px;margin-top:20px}
+.community-stat{flex:1;padding:12px;background:#100716;border:1px solid #a900ff25;border-radius:10px}
+.community-stat b{display:block;color:#d79bea;font-size:13px}.community-stat span{color:#66556d;font-size:7px}
+.community-close{width:100%;margin-top:18px;padding:11px;border:0;border-radius:9px;background:#7900b8;color:white;cursor:pointer}
+.add-box h2{text-align:center;font-size:18px}.add-box p{margin:7px 0 18px;text-align:center;color:#75637b;font-size:9px}
+.add-cancel{background:#100813;border:1px solid #38203f;color:#88758e}
+.footer{padding:28px 0 10px;text-align:center;color:#624d69;font-size:8px;letter-spacing:1px}
+@media(max-width:1050px){.tools-grid{grid-template-columns:repeat(2,1fr)}.status-grid{grid-template-columns:repeat(2,1fr)}.youtube-results{grid-template-columns:repeat(2,1fr)}.hero-info{display:none}}
+@media(max-width:800px){.chat-layout{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.youtube-results{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sidebar{width:68px;padding:18px 7px}.brand{justify-content:center}.brand-name{display:none}.menu button{justify-content:center;padding:13px 5px}.menu button span:last-child{display:none}.side-user{left:7px;right:7px;justify-content:center}.side-user span{display:none}.content{margin-left:68px;padding:12px}.topbar{top:8px}.topbar.scrolled{height:47px;transform:translateY(-2px) scale(.97);backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%)}.tools-grid{grid-template-columns:1fr}.hero{padding:20px}.avatar{width:70px;height:70px;margin-right:15px}.hero-name{font-size:25px}.top-right{display:none}.youtube-results{grid-template-columns:1fr}.youtube-player iframe{height:250px}}
+@media(max-width:450px){.status-grid{grid-template-columns:1fr 1fr}.hero-sub{font-size:9px}.avatar{width:60px;height:60px}.hero-name{font-size:21px}.watch-search{flex-direction:column}.watch-search button{padding:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="login"><div class="login-box">
+<div class="login-crown">👑</div>
+<h1>VOIDXID<span>DYTEX CROWN</span></h1>
+<p>PRIVATE DEVELOPER DASHBOARD</p>
+<input id="nickname" type="text" maxlength="20" placeholder="Masukan nama panggilan..." autocomplete="off">
+<button class="login-button" onclick="login()">ENTER SYSTEM</button>
+<div id="loginError" class="login-error"></div>
+</div></div>
+
+<div id="targetModal"><div class="target-box">
+<div class="target-icon">⚡</div><h2>INPUT YOUR TARGET</h2>
+<p id="targetDescription">ENTER TARGET TO CONTINUE</p>
+<input id="targetInput" type="text" placeholder="Enter target..." autocomplete="off">
+<div class="target-buttons"><button class="cancel" onclick="closeTarget()">CANCEL</button><button class="continue" onclick="confirmTarget()">CONTINUE</button></div>
+</div></div>
+
+<div id="processModal"><div class="process-box">
+<div class="process-icon">⚡</div><div id="processTitle" class="process-title">PROCESSING</div>
+<div id="processTarget" class="process-target">TARGET</div><div id="processText" class="process-text">Initializing...</div>
+<div class="progress-outer"><div id="progressBar" class="progress-bar"></div></div>
+<div id="percent" class="percent">0%</div>
+<div id="done" class="done">DONE ✅<small>Out By Rapp</small></div>
+<button id="closeProcess" class="close-process" onclick="closeProcess()">CLOSE</button>
+</div></div>
+
+<div id="communityModal"><div class="community-box">
+<img src="https://u.pone.rs/pvgdhqum.jpeg" alt="Community">
+<h2>VoidXID Comunity</h2><p>Private Developer Community</p>
+<div class="community-stats">
+<div class="community-stat"><b id="memberCount">1</b><span>MEMBERS</span></div>
+<div class="community-stat"><b>1</b><span>OWNER</span></div>
+<div class="community-stat"><b>ONLINE</b><span>STATUS</span></div>
+</div><button class="community-close" onclick="closeCommunity()">CLOSE</button>
+</div></div>
+
+<div id="addUserModal"><div class="add-box">
+<h2>➕ ADD USER</h2><p>Add member to VoidXID Comunity</p>
+<input id="newUser" type="text" maxlength="25" placeholder="Username..." autocomplete="off">
+<div class="add-buttons"><button class="add-cancel" onclick="closeAddUser()">CANCEL</button><button class="add-confirm" onclick="addUser()">ADD USER</button></div>
+</div></div>
+
+<div id="app">
+<aside class="sidebar">
+<div class="brand"><div class="brand-icon">👑</div><div class="brand-name">VOIDXID<small>DYTEX CROWN</small></div></div>
+<nav class="menu">
+<button class="active" onclick="changePage('home',this)"><span class="menu-icon">🏠</span><span>Home</span></button>
+<button onclick="changePage('tools',this)"><span class="menu-icon">🛠️</span><span>Tools</span></button>
+<button onclick="changePage('projects',this)"><span class="menu-icon">🚀</span><span>Projects</span></button>
+<button onclick="changePage('chat',this)"><span class="menu-icon">💬</span><span>Global Chat</span></button>
+<button onclick="changePage('watch',this)"><span class="menu-icon">🎬</span><span>Nonton Bareng</span></button>
+<button onclick="changePage('musicPage',this)"><span class="menu-icon">🎵</span><span>Music</span></button>
+<button onclick="changePage('profile',this)"><span class="menu-icon">👤</span><span>Profile</span></button>
+</nav>
+<div class="side-user"><img src="https://u.pone.rs/pvgdhqum.jpeg" alt="User avatar"><span id="sideName">User</span></div>
+</aside>
+
+<main class="content">
+<div class="topbar"><div class="path"><b>VOIDXID</b> / <span id="pageName">Dashboard</span></div>
+<div class="top-right"><span>Ping: <b id="ping">24</b> ms</span><span class="online">● ONLINE</span></div></div>
+
+<section id="home" class="page active">
+<div class="hero"><img class="avatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Avatar">
+<div><div class="welcome">Welcome Back,</div><div id="heroName" class="hero-name">User</div>
+<div class="hero-sub">Building things. Breaking limits.</div>
+<div class="badges"><div class="badge">◇ Developer</div><div class="badge online">● Online</div></div></div>
+<div class="hero-info"><div>System: <b>VOIDXID</b></div><div>Ping: <b id="ping2">24 ms</b></div><div>Status: <b class="online">Online</b></div></div>
+</div>
+<div class="section"><h2>System Status</h2><p>Everything is running smoothly.</p>
+<div class="status-grid">
+<div class="status"><div class="status-top">Website <span class="online">●</span></div><strong>Online</strong></div>
+<div class="status"><div class="status-top">API <span class="online">●</span></div><strong>Online</strong></div>
+<div class="status"><div class="status-top">Database <span class="online">●</span></div><strong>Online</strong></div>
+<div class="status"><div class="status-top">Deploy <span class="online">●</span></div><strong>Ready</strong></div>
+</div></div>
+<div class="terminal"><div class="terminal-title">› System Terminal</div><div id="logs" class="logs">[SYSTEM] Interface initialized.<br>[SYSTEM] Visual modules loaded.<br>[SYSTEM] Dashboard ready.<br>[SYSTEM] Waiting for command...</div></div>
+</section>
+
+<section id="tools" class="page"><div class="section"><h2>🛠️ Developer Tools</h2><p>Virtual command interface. Semua fitur di halaman ini hanya simulasi visual.</p></div>
+<div class="tools-grid">
+<div class="tool"><div class="tool-head"><div class="tool-icon">❄️</div><div><h3>Freeze Handphone</h3><p>Simulasi pembekuan perangkat.</p></div></div><button class="execute" onclick="startTool('Freeze Handphone')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">📡</div><div><h3>Killer WiFi LAN</h3><p>Simulasi proses jaringan LAN.</p></div></div><button class="execute" onclick="startTool('Killer WiFi LAN')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">📱</div><div><h3>Blank Android</h3><p>Simulasi layar Android blank.</p></div></div><button class="execute" onclick="startTool('Blank Android')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">⛔</div><div><h3>Banned Nomor</h3><p>Simulasi pemblokiran nomor.</p></div></div><button class="execute" onclick="startTool('Banned Nomor')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">🌐</div><div><h3>Shutdown Web</h3><p>Simulasi website shutdown.</p></div></div><button class="execute" onclick="startTool('Shutdown Web')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">🔎</div><div><h3>System Scan</h3><p>Simulasi scanning system.</p></div></div><button class="execute" onclick="startTool('System Scan')">SCAN</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">💥</div><div><h3>Target Destroy</h3><p>Simulasi target process.</p></div></div><button class="execute" onclick="startTool('Target Destroy')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">🛰️</div><div><h3>Satellite Access</h3><p>Simulasi akses satelit.</p></div></div><button class="execute" onclick="startTool('Satellite Access')">EXECUTE</button></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">🔐</div><div><h3>Force Login</h3><p>Simulasi autentikasi.</p></div></div><button class="execute" onclick="startTool('Force Login')">EXECUTE</button></div>
+</div>
+<div class="terminal"><div class="terminal-title">› Tool Terminal</div><div id="toolLogs" class="logs">[TOOLS] Waiting for command...</div></div>
+</section>
+
+<section id="projects" class="page"><div class="section"><h2>🚀 Projects</h2><p>Current development projects.</p></div>
+<div class="tools-grid">
+<div class="tool"><div class="tool-head"><div class="tool-icon">👑</div><div><h3>DYTEX CROWN</h3><p>Main dashboard system.</p></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">◇</div><div><h3>VOIDXID CORE</h3><p>Development environment.</p></div></div></div>
+<div class="tool"><div class="tool-head"><div class="tool-icon">⚡</div><div><h3>CROWN SYSTEM</h3><p>Virtual command interface.</p></div></div></div>
+</div></section>
+
+<section id="chat" class="page"><div class="section"><h2>💬 Global Chat</h2><p>VoidXID Comunity</p></div>
+<div class="chat-layout"><div class="chat-main">
+<div class="chat-header" onclick="openCommunity()"><img class="community-avatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Community avatar"><div><h3>VoidXID Comunity</h3><p>● Community Online</p></div><span style="margin-left:auto;color:#806087;font-size:18px">›</span></div>
+<div id="chatMessages" class="chat-messages"><div class="chat-date">TODAY</div>
+<div class="message"><div class="message-name">VoidXID System</div><div class="message-bubble">Welcome to VoidXID Comunity.</div><div class="message-time">SYSTEM</div></div>
+<div class="message"><div class="message-name">Rappsxyz.id</div><div class="message-bubble">Welcome everyone 👋</div><div class="message-time">OWNER</div></div>
+</div>
+<div class="chat-input"><input id="chatInput" type="text" maxlength="300" placeholder="Message VoidXID Comunity..."><button class="chat-send" onclick="sendMessage()">➤</button></div>
+</div>
+<div class="members"><div id="membersTitle" class="members-title">MEMBERS • 1</div>
+<div class="member"><img src="https://u.pone.rs/pvgdhqum.jpeg" alt="Owner avatar"><div><div class="member-name">Rappsxyz.id</div><div class="member-role">● Online</div></div><span class="owner-badge">OWNER</span></div>
+<button class="add-user" onclick="openAddUser()">➕ ADD USER</button>
+</div></div></section>
+
+<section id="watch" class="page"><div class="section"><h2>🎬 Nonton Bareng</h2><p>Cari dan tonton video YouTube bersama VoidXID.</p></div>
+<div class="watch-box"><div class="watch-search"><input id="youtubeSearch" type="text" maxlength="100" placeholder="Cari video YouTube..." autocomplete="off"><button onclick="searchYouTube()">SEARCH</button></div>
+<div id="watchStatus" class="watch-status">Masukkan judul video yang ingin dicari.</div>
+<div id="youtubePlayer" class="youtube-player"><iframe id="youtubeFrame" src="" title="YouTube Player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div id="youtubeNow" class="youtube-now">No video selected.</div></div>
+<div id="youtubeResults" class="youtube-results"></div>
+</div></section>
+
+<section id="musicPage" class="page"><div class="section"><h2>🎵 Music</h2><p>Background music controller.</p></div>
+<div class="music-box"><div class="music-head"><img class="music-cover" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Music cover"><div class="music-info"><h3>VOIDXID DYTEX CROWN</h3><p>Background Sound</p></div></div>
+<video id="backgroundMusic" loop playsinline preload="metadata" style="display:none"><source src="https://h.uguu.se/vGPOHMFg.mp4" type="video/mp4"></video>
+<div class="music-buttons"><button onclick="playMusic()">▶ PLAY</button><button onclick="pauseMusic()">⏸ PAUSE</button><button onclick="toggleMusic()">🔊 TOGGLE</button></div>
+<div id="musicStatus" class="music-status">● MUSIC OFF 🔇</div>
+</div></section>
+
+<section id="profile" class="page"><div class="section"><h2>👤 Profile</h2><p>Your dashboard identity.</p></div>
+<div class="profile-grid"><div class="profile-card"><img src="https://u.pone.rs/pvgdhqum.jpeg" alt="Profile avatar"><h2 id="profileName">User</h2><p>Developer • Online</p></div>
+<div class="info-box"><div class="info-row"><span>Nickname</span><b id="profileName2">User</b></div><div class="info-row"><span>Community</span><b>VoidXID Comunity</b></div><div class="info-row"><span>Role</span><b>Developer</b></div><div class="info-row"><span>Status</span><b class="online">Online</b></div><div class="info-row"><span>System</span><b>VOIDXID</b></div></div>
+</div></section>
+<div class="footer">👑 VOIDXID DYTEX CROWN<br><br>By : Rappsxyz Track</div>
+</main></div>
+
+<script>
+/* SCROLL */
+const topbar=document.querySelector(".topbar");
+let ticking=false;
+function updateTopbar(){
+ const scrollY=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+ topbar.classList.toggle("scrolled",scrollY>12);ticking=false;
+}
+window.addEventListener("scroll",function(){if(!ticking){window.requestAnimationFrame(updateTopbar);ticking=true;}},{passive:true});
+updateTopbar();
+
+/* LOGIN */
+function login(){
+ const input=document.getElementById("nickname"),name=input.value.trim(),error=document.getElementById("loginError");
+ if(!name){error.textContent="Masukan nama panggilan terlebih dahulu.";return;}
+ document.getElementById("login").style.display="none";
+ document.getElementById("app").style.display="block";
+ ["heroName","profileName","profileName2","sideName"].forEach(id=>document.getElementById(id).textContent=name);
+ addLog("User "+name+" entered dashboard.");
+}
+document.getElementById("nickname").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
+
+/* NAVIGATION */
+function changePage(id,button){
+ document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".menu button").forEach(btn=>btn.classList.remove("active"));
+ button.classList.add("active");
+ const names={home:"Dashboard",tools:"Developer Tools",projects:"Projects",chat:"Global Chat",watch:"Nonton Bareng",musicPage:"Music",profile:"Profile"};
+ document.getElementById("pageName").textContent=names[id];
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* LOGS */
+function addLog(message){const logs=document.getElementById("logs");logs.innerHTML+="<br>[VOIDXID] "+escapeHTML(message);logs.scrollTop=logs.scrollHeight;}
+function toolLog(message){const logs=document.getElementById("toolLogs");logs.innerHTML+="<br>[TOOLS] "+escapeHTML(message);logs.scrollTop=logs.scrollHeight;}
+
+/* VISUAL TOOL SIMULATIONS ONLY */
+let currentTool="";
+function startTool(tool){
+ currentTool=tool;
+ const modal=document.getElementById("targetModal"),input=document.getElementById("targetInput"),description=document.getElementById("targetDescription");
+ const descriptions={"Banned Nomor":"INPUT PHONE NUMBER (DEMO ONLY)","Killer WiFi LAN":"INPUT NETWORK LABEL (DEMO ONLY)","Freeze Handphone":"INPUT DEVICE LABEL (DEMO ONLY)","Blank Android":"INPUT DEVICE LABEL (DEMO ONLY)","Shutdown Web":"INPUT WEBSITE LABEL (DEMO ONLY)","System Scan":"INPUT SYSTEM LABEL (DEMO ONLY)","Target Destroy":"INPUT DEMO LABEL","Satellite Access":"INPUT DEMO LABEL","Force Login":"INPUT DEMO USERNAME"};
+ description.textContent=descriptions[tool]||"INPUT DEMO LABEL";
+ input.value="";input.placeholder="Enter demo label...";input.style.borderColor="#4a2054";modal.style.display="flex";
+ setTimeout(()=>input.focus(),100);
+}
+function closeTarget(){document.getElementById("targetModal").style.display="none";}
+function confirmTarget(){
+ const input=document.getElementById("targetInput"),target=input.value.trim();
+ if(!target){input.placeholder="LABEL REQUIRED";input.style.borderColor="#ff45d5";return;}
+ closeTarget();runProcess(currentTool,target);
+}
+let processTimer=null;
+function runProcess(tool,target){
+ const modal=document.getElementById("processModal"),title=document.getElementById("processTitle"),targetText=document.getElementById("processTarget"),text=document.getElementById("processText"),bar=document.getElementById("progressBar"),percent=document.getElementById("percent"),done=document.getElementById("done"),close=document.getElementById("closeProcess");
+ modal.style.display="flex";title.textContent=tool+" — DEMO";targetText.textContent="LABEL: "+target;text.textContent="Initializing visual demo...";bar.style.width="0%";percent.textContent="0%";done.style.display="none";close.style.display="none";
+ toolLog("Started visual demo: "+tool+" → "+target);
+ if(processTimer)clearInterval(processTimer);
+ let progress=0;
+ const messages=["Initializing demo...","Loading visual modules...","Analyzing sample label...","Processing simulation...","Running virtual operation...","Checking demo result...","Finalizing...","Demo completed."];
+ processTimer=setInterval(()=>{
+  progress=Math.min(100,progress+Math.floor(Math.random()*7)+4);
+  bar.style.width=progress+"%";percent.textContent=progress+"%";
+  text.textContent=messages[Math.min(Math.floor(progress/14),messages.length-1)];
+  if(progress>=100){clearInterval(processTimer);processTimer=null;text.textContent="Visual simulation completed. No external action was performed.";done.style.display="block";close.style.display="block";toolLog("Demo complete.");}
+ },500);
+}
+function closeProcess(){document.getElementById("processModal").style.display="none";if(processTimer){clearInterval(processTimer);processTimer=null;}}
+
+/* DISPLAY PING — RANDOM UI INDICATOR, NOT A NETWORK MEASUREMENT */
+setInterval(()=>{const ping=Math.floor(Math.random()*30)+15;document.getElementById("ping").textContent=ping;document.getElementById("ping2").textContent=ping+" ms";},1500);
+
+/* MUSIC */
+const music=document.getElementById("backgroundMusic"),musicStatus=document.getElementById("musicStatus");
+function playMusic(){music.play().then(()=>{musicStatus.textContent="● MUSIC ON 🔊";}).catch(()=>{musicStatus.textContent="● AUDIO ERROR";});}
+function pauseMusic(){music.pause();musicStatus.textContent="● MUSIC OFF 🔇";}
+function toggleMusic(){if(music.paused)playMusic();else pauseMusic();}
+
+/* LOCAL DEMO CHAT — MESSAGES ARE NOT SHARED BETWEEN VISITORS */
+function sendMessage(){
+ const input=document.getElementById("chatInput"),messageText=input.value.trim();
+ if(!messageText)return;
+ const messages=document.getElementById("chatMessages"),message=document.createElement("div");
+ message.className="message own";
+ message.innerHTML='<div class="message-name">Rappsxyz.id</div><div class="message-bubble">'+escapeHTML(messageText)+'</div><div class="message-time">LOCAL • NOW</div>';
+ messages.appendChild(message);input.value="";messages.scrollTop=messages.scrollHeight;
+}
+document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
+
+/* COMMUNITY PROFILE */
+function openCommunity(){document.getElementById("communityModal").style.display="flex";}
+function closeCommunity(){document.getElementById("communityModal").style.display="none";}
+
+/* LOCAL DEMO MEMBERS — NOT SAVED TO A DATABASE */
+function openAddUser(){document.getElementById("addUserModal").style.display="flex";setTimeout(()=>document.getElementById("newUser").focus(),100);}
+function closeAddUser(){document.getElementById("addUserModal").style.display="none";}
+function addUser(){
+ const input=document.getElementById("newUser"),name=input.value.trim();if(!name)return;
+ const members=document.querySelector(".members"),member=document.createElement("div");member.className="member";
+ member.innerHTML='<img src="https://u.pone.rs/pvgdhqum.jpeg" alt="Member avatar"><div><div class="member-name">'+escapeHTML(name)+'</div><div class="member-role">● Local demo</div></div>';
+ members.insertBefore(member,members.querySelector(".add-user"));updateMemberCount();closeAddUser();input.value="";
+}
+function updateMemberCount(){
+ const total=document.querySelectorAll(".members .member").length;
+ document.getElementById("memberCount").textContent=total;
+ document.getElementById("membersTitle").textContent="MEMBERS • "+total;
+}
+
+/* YOUTUBE SEARCH */
+const YOUTUBE_API_KEY="AIzaSyChIs8S76D8aRI9cVSlfOWeGZhzu1cQNnw";
+const YOUTUBE_SEARCH_API="https://www.googleapis.com/youtube/v3/search";
+async function searchYouTube(){
+ const input=document.getElementById("youtubeSearch"),query=input.value.trim(),status=document.getElementById("watchStatus"),results=document.getElementById("youtubeResults");
+ if(!query){status.textContent="Masukkan kata pencarian terlebih dahulu.";return;}
+ if(!YOUTUBE_API_KEY){status.textContent="API KEY YOUTUBE BELUM DIISI.";results.innerHTML='<div class="youtube-error">Isi YOUTUBE_API_KEY di bagian JavaScript terlebih dahulu.</div>';return;}
+ status.textContent="Mencari video YouTube...";results.innerHTML="";
+ const url=YOUTUBE_SEARCH_API+"?part=snippet&q="+encodeURIComponent(query)+"&type=video&maxResults=12&key="+encodeURIComponent(YOUTUBE_API_KEY);
+ try{
+  const response=await fetch(url),data=await response.json();
+  if(!response.ok||data.error)throw new Error(data.error&&data.error.message?data.error.message:"Request YouTube gagal.");
+  if(!data.items||!data.items.length){status.textContent="Tidak ada video ditemukan.";return;}
+  status.textContent="Menampilkan "+data.items.length+" hasil untuk: "+query;
+  data.items.forEach(item=>{
+   const videoId=item.id.videoId,title=item.snippet.title,channel=item.snippet.channelTitle;
+   const thumbnail=item.snippet.thumbnails&&item.snippet.thumbnails.high?item.snippet.thumbnails.high.url:item.snippet.thumbnails.default.url;
+   const card=document.createElement("div");card.className="youtube-card";
+   card.innerHTML='<img class="youtube-thumb" src="'+escapeHTML(thumbnail)+'" alt="YouTube thumbnail"><div class="youtube-card-body"><div class="youtube-title">'+escapeHTML(title)+'</div><div class="youtube-channel">'+escapeHTML(channel)+'</div></div>';
+   card.addEventListener("click",()=>playYouTube(videoId,title));results.appendChild(card);
+  });
+ }catch(error){console.error(error);status.textContent="Gagal mengambil hasil YouTube.";results.innerHTML='<div class="youtube-error">ERROR: '+escapeHTML(error.message)+'</div>';}
+}
+function playYouTube(videoId,title){
+ const player=document.getElementById("youtubePlayer"),frame=document.getElementById("youtubeFrame"),now=document.getElementById("youtubeNow");
+ frame.src="https://www.youtube.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1";
+ now.textContent="▶ NOW PLAYING • "+title;player.style.display="block";player.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("youtubeSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchYouTube();});
+
+/* SAFE TEXT OUTPUT */
+function escapeHTML(value){const div=document.createElement("div");div.textContent=String(value);return div.innerHTML;}
+</script>
+</body>
+</html>
