@@ -272,10 +272,11 @@ export default {
         }
         const room = findRoom(data, code);
         if (!room) return json({ error: "Room tidak ditemukan." }, 404);
-        if (pruneRoom(room) || room.closedAt) {
+        const roomChanged = pruneRoom(room);
+        if (roomChanged) {
           await mutate(env, db => { const target = findRoom(db, code); if (target) pruneRoom(target); });
-          return json({ error: "Room sudah ditutup karena semua anggota keluar atau offline." }, 410);
         }
+        if (room.closedAt) return json({ error: "Room sudah ditutup karena semua anggota keluar atau offline." }, 410);
         return json({ ok: true, room: roomSnapshot(room) });
       }
 
