@@ -1,13 +1,13 @@
 # Rappsxyz Digital Universe
 
-Website personal all-in-one untuk profil, portfolio, tools, kalender, dashboard lokal, direktori API, dan informasi kolaborasi.
+Website personal all-in-one untuk profil, portfolio, tools, kalender, dashboard, direktori API, dan komunitas chat + YouTube watch party.
 
 ## Tech stack
-- HTML5
-- CSS3 (responsive layout, dark-first theme, reduced-motion support)
-- Vanilla JavaScript
-- Lucide icons (CDN)
-- Browser Local Storage untuk agenda, task, dan preferensi tema
+- HTML5, CSS3, Vanilla JavaScript
+- Lucide icons
+- Browser Local Storage untuk agenda dan task pribadi
+- Supabase Auth, PostgreSQL, Row Level Security, Realtime untuk Community
+- YouTube IFrame Player API untuk video watch party
 
 ## Struktur project
 ```
@@ -17,13 +17,20 @@ RappsMD/
 ├── calendar.html
 ├── dashboard.html
 ├── api.html
+├── community.html
+├── supabase-schema.sql
+├── SUPABASE_SETUP.md
 ├── assets/
-│   ├── css/style.css
+│   ├── css/
+│   │   ├── style.css
+│   │   └── community.css
 │   └── js/
 │       ├── app.js
 │       ├── tools.js
 │       ├── calendar.js
-│       └── dashboard.js
+│       ├── dashboard.js
+│       ├── community.js
+│       └── supabase-config.js
 └── README.md
 ```
 
@@ -33,38 +40,46 @@ RappsMD/
    git clone https://github.com/rappsxyz/RappsMD.git
    cd RappsMD
    ```
-2. Buka `index.html` di browser, atau jalankan static server:
+2. Jalankan static server (direkomendasikan):
    ```bash
    python -m http.server 8000
    ```
-3. Kunjungi `http://localhost:8000`.
-
-Tidak membutuhkan Node.js, build step, database, atau API key.
+3. Buka `http://localhost:8000`.
 
 ## Halaman & fitur
-- **Home:** profil singkat, project, layanan, tautan kontak.
-- **Tools:** kalkulator ekspresi matematika sederhana, penghitung karakter/kata/baris, konversi huruf, dan tautan Testimoni Maker.
-- **Calendar:** navigasi bulan, pilih tanggal, tambah/hapus agenda.
-- **Dashboard:** task list, status selesai, ringkasan, dan hapus task selesai.
-- **API:** direktori kategori. Tidak menampilkan endpoint palsu; API publik ditambahkan setelah tersedia dan diuji.
-- **Theme:** tombol tema gelap/terang, preferensi tersimpan di browser.
+- **Home:** profil, project, layanan, dan kontak.
+- **Tools:** kalkulator, penghitung teks, konversi huruf, dan Testimoni Maker.
+- **Calendar:** kalender dan agenda lokal.
+- **Dashboard:** task manager lokal.
+- **API:** direktori kategori tanpa endpoint palsu.
+- **Community:** register/login, profil user, public chat, public/private rooms, undangan private room, online presence, dan YouTube watch party dengan sinkronisasi kontrol host.
 
-## Penyimpanan & privasi
-Agenda, task, dan preferensi tema disimpan di `localStorage` pada browser/perangkat yang digunakan. Data tidak tersinkronisasi antarperangkat dan tidak dikirim ke server. Menghapus data situs/browser dapat menghapus data lokal tersebut.
+## Menyiapkan Community
+Community membutuhkan project Supabase sendiri. Ikuti panduan lengkap di [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
 
-Form kontak belum terhubung ke backend. Gunakan tautan Telegram pada halaman utama untuk menghubungi pemilik situs.
+Ringkasnya:
+1. Buat project Supabase.
+2. Jalankan `supabase-schema.sql` melalui SQL Editor.
+3. Isi Project URL dan anon/publishable key di `assets/js/supabase-config.js`.
+4. Atur Site URL dan Redirect URLs di Supabase Auth sesuai alamat GitHub Pages.
+5. Setelah akun pertama dibuat, jadikan akun pemilik sebagai admin melalui SQL sesuai panduan.
+
+**Jangan pernah memasukkan service_role key, database password, atau secret server ke file frontend.** Browser hanya menggunakan anon/publishable key dengan RLS aktif.
+
+## Database & privasi
+- Password ditangani Supabase Auth, bukan disimpan di tabel profil.
+- Row Level Security membatasi akses data.
+- Pesan hanya dapat dibaca dan dikirim oleh anggota room.
+- Hanya host/pemilik room yang dapat mengubah status pemutaran nobar.
+- Agenda dan task personal tetap disimpan di localStorage perangkat.
+- Video YouTube diputar melalui YouTube IFrame Player; ketersediaan embed mengikuti aturan YouTube.
 
 ## Deploy ke GitHub Pages
-1. Buka repository **Settings → Pages**.
-2. Pada **Build and deployment**, pilih **Deploy from a branch**.
-3. Pilih branch `main` dan folder `/ (root)`, lalu Save.
-4. Tunggu proses deployment selesai. URL Pages akan ditampilkan di halaman Settings → Pages.
-
-## Kustomisasi
-- Warna, layout, komponen, dan breakpoint: `assets/css/style.css`.
-- Navigasi, tema, animasi reveal, dan clipboard: `assets/js/app.js`.
-- Fitur masing-masing halaman berada pada file JavaScript terpisah.
-- Edit konten dan tautan langsung di file HTML terkait.
+1. Repository → **Settings → Pages**.
+2. Pilih **Deploy from a branch**.
+3. Branch `main`, folder `/ (root)`, lalu **Save**.
+4. Tunggu deployment selesai. Gunakan URL yang ditampilkan GitHub Pages.
+5. Masukkan URL tersebut sebagai Site URL dan Redirect URL di Supabase Auth.
 
 ## Catatan
-Website ini merupakan static site. Login sungguhan, sinkronisasi cloud, pengiriman form ke server, dan API backend memerlukan layanan server terpisah.
+File website dan SQL sudah ada di repository, tetapi koneksi database belum aktif sampai project Supabase milik pengelola dikonfigurasi. Tidak ada kredensial Supabase yang ditanamkan ke repository.
