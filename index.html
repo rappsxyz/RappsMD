@@ -1515,8 +1515,8 @@ window.addEventListener("resize",()=>{
 (function(){
  const player=document.getElementById("youtubePlayer");
  const results=document.getElementById("youtubeResults");
- const chatMain=document.querySelector("#chat .chat-main");
- if(!player||!results||!chatMain)return;
+ const roomChat=document.querySelector("#watchStage .room-chat");
+ if(!player||!results||!roomChat)return;
 
  // Related search content lives in a drawer instead of the Nobar page.
  const drawer=document.createElement("aside");
@@ -1563,7 +1563,7 @@ window.addEventListener("resize",()=>{
    };
  }
 
- // Cinema view: 3/4 video, 1/4 existing Global Chat.
+ // Cinema view: 3/4 video, 1/4 obrolan dari room aktif.
  const cinema=document.createElement("div");
  cinema.id="cinemaMode";
  const chatPanel=document.createElement("aside");
@@ -1578,8 +1578,8 @@ window.addEventListener("resize",()=>{
  cinema.append(exit,chatPanel);
  document.body.appendChild(cinema);
 
- const chatParent=chatMain.parentNode;
- const chatNext=chatMain.nextSibling;
+ const chatParent=roomChat.parentNode;
+ const chatNext=roomChat.nextSibling;
  let active=false,orientationBefore=null;
 
  async function enterCinema(){
@@ -1587,9 +1587,10 @@ window.addEventListener("resize",()=>{
    active=true;
    setDrawer(false);
    cinema.insertBefore(player,chatPanel);
-   chatPanel.appendChild(chatMain);
+   chatPanel.appendChild(roomChat);
    cinema.classList.add("active");
    document.body.style.overflow="hidden";
+   resizeCinemaPlayer();
    try{
      if(!document.fullscreenElement&&cinema.requestFullscreen)await cinema.requestFullscreen();
    }catch(error){console.info("Fullscreen tidak tersedia:",error);}
@@ -1607,7 +1608,8 @@ window.addEventListener("resize",()=>{
    cinema.classList.remove("active");
    document.body.style.overflow="";
    if(playerParent&&player.parentNode!==playerParent)playerParent.insertBefore(player,playerNext);
-   if(chatParent)chatParent.insertBefore(chatMain,chatNext);
+   if(chatParent)chatParent.insertBefore(roomChat,chatNext);
+   if(ytPlayer&&ytPlayer.setSize)ytPlayer.setSize(640,390);
    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(error){}
    try{if(document.fullscreenElement)await document.exitFullscreen();}catch(error){}
  }
@@ -1617,6 +1619,15 @@ window.addEventListener("resize",()=>{
    if(active&&!document.fullscreenElement)exitCinema();
  });
 
+ function resizeCinemaPlayer(){
+   if(!active||!ytPlayer||!ytPlayer.setSize)return;
+   requestAnimationFrame(()=>{
+     const rect=player.getBoundingClientRect();
+     if(rect.width>0&&rect.height>0)ytPlayer.setSize(Math.floor(rect.width),Math.floor(rect.height-42-48));
+   });
+ }
+ window.addEventListener("resize",resizeCinemaPlayer);
+ document.addEventListener("fullscreenchange",()=>{if(active)setTimeout(resizeCinemaPlayer,120);});
  const head=player.querySelector(".floating-player-head");
  if(head&&!head.querySelector("#cinemaButton")){
    const button=document.createElement("button");
@@ -1626,6 +1637,16 @@ window.addEventListener("resize",()=>{
    button.addEventListener("click",enterCinema);
    head.appendChild(button);
  }
+
+ // Tombol video terkait hanya tersedia ketika stream room benar-benar aktif.
+ edge.style.display="none";
+ function syncRelatedButton(){
+   const live=Boolean(window.activeRoom&&window.activeRoom.videoId&&player.style.display!=="none");
+   edge.style.display=live?"block":"none";
+   if(!live)setDrawer(false);
+ }
+ setInterval(syncRelatedButton,700);
+ syncRelatedButton();
 
  // Restore the player to its original location after cinema mode.
  const originalLeave=window.leaveWatchRoom;
@@ -1638,6 +1659,37 @@ window.addEventListener("resize",()=>{
  }
 })();
 </script>
+
+
+<style id="nobar-room-chat-fixed-layout">
+/* Global chat: tinggi tetap, pesan lama bergulir di dalam panel. */
+#chat .chat-layout{height:550px;min-height:0;align-items:stretch}
+#chat .chat-main{height:550px;min-height:0;max-height:550px;overflow:hidden}
+#chat .chat-main .chat-messages{height:0;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain}
+#chat .chat-main .chat-input{flex:0 0 auto}
+#chat .members{height:550px;min-height:0;overflow-y:auto}
+/* Cinema: video dan chat room berbagi ruang tanpa mengubah chat global. */
+#cinemaMode #cinemaChatPanel .room-chat{display:flex;flex:1 1 auto;flex-direction:column;width:100%;height:100%;min-height:0;margin:0;border:0;border-radius:0;background:transparent}
+#cinemaMode #cinemaChatPanel .room-chat-head{flex:0 0 auto;padding:10px}
+#cinemaMode #cinemaChatPanel .room-chat-messages{height:auto;min-height:0;flex:1 1 auto;overflow-y:auto;padding:10px}
+#cinemaMode #cinemaChatPanel .room-chat-form{flex:0 0 auto;padding:9px}
+#cinemaMode #cinemaChatPanel .room-chat-form input{min-width:0}
+#cinemaMode #youtubePlayer .youtube-frame-wrap{min-height:0}
+#cinemaMode #youtubePlayer #youtubeFrame,
+#cinemaMode #youtubePlayer #youtubeFrame iframe{width:100%!important;height:100%!important;min-height:0!important}
+@media(max-width:700px) and (orientation:landscape){
+ #cinemaMode #cinemaChatPanel .room-chat-head{padding:6px}
+ #cinemaMode #cinemaChatPanel .room-chat-messages{padding:6px}
+ #cinemaMode #cinemaChatPanel .room-chat-form{gap:4px;padding:5px}
+ #cinemaMode #cinemaChatPanel .room-chat-form input{padding:7px;font-size:10px}
+ #cinemaMode #cinemaChatPanel .room-chat-form button{padding:7px;font-size:9px}
+}
+@media(max-width:700px){
+ #chat .chat-layout{height:500px}
+ #chat .chat-main{height:500px;max-height:500px}
+ #chat .members{height:500px}
+}
+</style>
 
 </body>
 </html>
