@@ -217,6 +217,22 @@ body::before{z-index:0;background:repeating-linear-gradient(135deg,transparent 0
 @media(max-width:700px){.sidebar{background:#f3efe6}.menu button{border-radius:2px}.side-user{background:#e7e1d7;border:1px solid #171717;border-radius:2px}}
 
 </style>
+<style>
+.manga-section{margin-top:22px;padding:18px;background:rgba(8,8,8,.88);border:1px solid #ffffff30;border-radius:4px;box-shadow:6px 6px 0 #000}
+.manga-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.manga-kicker{font:700 8px monospace;letter-spacing:3px;color:#aaa}
+.manga-heading h2{margin-top:5px;color:#fff;font-size:22px;letter-spacing:1px}
+.manga-heading p{margin-top:5px;color:#999;font-size:10px}
+.manga-stamp{padding:7px 9px;border:1px solid #777;color:#ddd;font:10px monospace;transform:rotate(-5deg)}
+.manga-gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.manga-card{position:relative;display:block;min-height:150px;aspect-ratio:1.15;overflow:hidden;background:#171717;border:2px solid #eee;box-shadow:4px 4px 0 #000;transition:transform .25s ease}
+.manga-card:first-child{aspect-ratio:1.15}
+.manga-card img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12);transition:transform .4s ease}
+.manga-card:hover{transform:translateY(-4px) rotate(-1deg)}
+.manga-card:hover img{transform:scale(1.06)}
+.manga-caption{position:absolute;left:0;right:0;bottom:0;padding:9px 8px;background:linear-gradient(transparent,#000e);color:#fff;font:700 8px monospace;letter-spacing:1px}
+@media(max-width:560px){.manga-section{padding:13px}.manga-gallery{grid-template-columns:1fr 1fr}.manga-card:first-child{grid-column:1/-1;aspect-ratio:16/9}.manga-card{min-height:125px}}
+</style>
 </head>
 <body>
 <div id="login"><div class="login-box">
@@ -286,6 +302,14 @@ body::before{z-index:0;background:repeating-linear-gradient(135deg,transparent 0
 <div class="badges"><div class="badge">◇ Developer</div><div class="badge online">● Online</div></div></div>
 <div class="hero-info"><div>System: <b>VOIDXID</b></div><div>Ping: <b id="ping2">24 ms</b></div><div>Status: <b class="online">Online</b></div></div>
 </div>
+<section class="manga-section">
+  <div class="manga-heading"><div><span class="manga-kicker">INK / PANEL COLLECTION</span><h2>Manga Gallery</h2><p>Black & white frames • curated visual mood</p></div><span class="manga-stamp">VOL. 01</span></div>
+  <div class="manga-gallery">
+    <a class="manga-card manga-wide" href="https://cdn.wallpapersafari.com/62/57/W3k9mK.png" target="_blank" rel="noopener"><img src="https://cdn.wallpapersafari.com/62/57/W3k9mK.png" alt="Black and white manga portrait"><span class="manga-caption">01 / INK PORTRAIT</span></a>
+    <a class="manga-card" href="https://images.wallpapersden.com/image/download/satoru-gojo-manga-jujutsu-kaisen_bmZmZ2iUmZqaraWkpJRmZ21lrWZlZ2k.jpg" target="_blank" rel="noopener"><img src="https://images.wallpapersden.com/image/download/satoru-gojo-manga-jujutsu-kaisen_bmZmZ2iUmZqaraWkpJRmZ21lrWZlZ2k.jpg" alt="Monochrome manga character portrait"><span class="manga-caption">02 / MONOCHROME</span></a>
+    <a class="manga-card" href="https://cdn.sweezy-wallpapers.com/wallpapers/4f3bacd0-769e-42f6-a373-0a48e7d3f558/my-hero-academia-deku-black-and-white-manga-desktop-wallpaper.jpg" target="_blank" rel="noopener"><img src="https://cdn.sweezy-wallpapers.com/wallpapers/4f3bacd0-769e-42f6-a373-0a48e7d3f558/my-hero-academia-deku-black-and-white-manga-desktop-wallpaper.jpg" alt="Black and white manga illustration"><span class="manga-caption">03 / PANEL STUDY</span></a>
+  </div>
+</section>
 <div class="section"><h2>System Status</h2><p>Everything is running smoothly.</p>
 <div class="status-grid">
 <div class="status"><div class="status-top">Website <span class="online">●</span></div><strong>Online</strong></div>
@@ -428,8 +452,8 @@ setInterval(()=>{const ping=Math.floor(Math.random()*30)+15;document.getElementB
 
 /* MUSIC */
 const music=document.getElementById("backgroundMusic"),musicStatus=document.getElementById("musicStatus");
-function playMusic(){music.play().then(()=>{musicStatus.textContent="● MUSIC ON <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/></svg>";}).catch(()=>{musicStatus.textContent="● AUDIO ERROR";});}
-function pauseMusic(){music.pause();musicStatus.textContent="● MUSIC OFF <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM16 9l5 6m0-6-5 6"/></svg>";}
+function playMusic(){music.play().then(()=>{musicStatus.textContent="● MUSIC ON";}).catch(()=>{musicStatus.textContent="● AUDIO ERROR";});}
+function pauseMusic(){music.pause();musicStatus.textContent="● MUSIC OFF";}
 function toggleMusic(){if(music.paused)playMusic();else pauseMusic();}
 
 /* LOCAL DEMO CHAT — MESSAGES ARE NOT SHARED BETWEEN VISITORS */
