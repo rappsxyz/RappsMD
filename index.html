@@ -1475,12 +1475,12 @@ window.addEventListener("resize",()=>{
 #relatedBackdrop.visible{opacity:1;pointer-events:auto}
 #cinemaMode{display:none}
 #cinemaMode.active{display:flex;position:fixed;inset:0;z-index:100002;width:100vw;height:100vh;height:100dvh;background:#050505;overflow:hidden}
-#cinemaMode #youtubePlayer{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:75%!important;height:100%!important;max-height:none!important;flex:3 1 0!important;display:flex!important;flex-direction:column;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#cinemaMode #youtubePlayer{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:82%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;flex:0 0 82%!important;display:flex!important;flex-direction:column;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #cinemaMode #youtubePlayer .floating-player-head{height:42px;flex:0 0 42px;padding:0 12px;gap:8px}
 #cinemaMode #youtubePlayer .youtube-frame-wrap{flex:1 1 auto;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto}
 #cinemaMode #youtubePlayer #youtubeFrame,#cinemaMode #youtubePlayer #youtubeFrame iframe{width:100%;height:100%;min-height:0}
 #cinemaMode #youtubePlayer .youtube-now{flex:0 0 auto;padding:10px 12px}
-#cinemaMode #cinemaChatPanel{position:relative;display:flex;flex-direction:column;flex:1 1 0;width:25%;min-width:230px;height:100%;padding:10px;background:#101522;border-left:1px solid #343b58;overflow:hidden}
+#cinemaMode #cinemaChatPanel{position:relative;display:flex;flex-direction:column;flex:0 0 18%;width:18%;min-width:0;height:100%;padding:10px;background:#101522;border-left:1px solid #343b58;overflow:hidden}
 #cinemaMode #cinemaChatPanel .chat-main{display:flex!important;flex:1;flex-direction:column;width:100%;height:100%;min-height:0!important;border:0;border-radius:0;background:transparent}
 #cinemaMode #cinemaChatPanel .chat-header{flex:0 0 auto;padding:10px}
 #cinemaMode #cinemaChatPanel .chat-header h3{font-size:12px}
@@ -1490,8 +1490,8 @@ window.addEventListener("resize",()=>{
 #cinemaExit{position:absolute;z-index:20;right:10px;top:52px;padding:8px 11px;background:#252b40;color:#fff;border:1px solid #ffffff40;border-radius:8px;font-size:10px}
 #cinemaButton{white-space:nowrap}
 @media(max-width:700px) and (orientation:landscape){
- #cinemaMode #youtubePlayer{width:75%!important}
- #cinemaMode #cinemaChatPanel{min-width:0;width:25%;padding:5px}
+ #cinemaMode #youtubePlayer{width:82%!important;flex-basis:82%!important}
+ #cinemaMode #cinemaChatPanel{min-width:0;width:18%;flex-basis:18%;padding:5px}
  #cinemaMode #cinemaChatPanel .chat-header{gap:6px;padding:6px}
  #cinemaMode #cinemaChatPanel .community-avatar{width:27px;height:27px}
  #cinemaMode #cinemaChatPanel .chat-header h3{font-size:9px}
@@ -1507,8 +1507,8 @@ window.addEventListener("resize",()=>{
 }
 @media(orientation:portrait){
  #cinemaMode.active{flex-direction:column}
- #cinemaMode #youtubePlayer{width:100%!important;height:65%!important;flex:0 0 65%!important}
- #cinemaMode #cinemaChatPanel{width:100%;height:35%;min-width:0;flex:1 1 35%;border-left:0;border-top:1px solid #343b58}
+ #cinemaMode #youtubePlayer{width:100%!important;height:62%!important;flex:0 0 62%!important}
+ #cinemaMode #cinemaChatPanel{width:100%;height:38%;min-width:0;flex:1 1 38%;border-left:0;border-top:1px solid #343b58}
 }
 </style>
 <script id="nobar-related-cinema-script">
@@ -1590,7 +1590,7 @@ window.addEventListener("resize",()=>{
    chatPanel.appendChild(roomChat);
    cinema.classList.add("active");
    document.body.style.overflow="hidden";
-   resizeCinemaPlayer();
+   // Pindahkan player dulu, lalu ukur ulang setelah browser selesai mengubah orientasi/layout.
    try{
      if(!document.fullscreenElement&&cinema.requestFullscreen)await cinema.requestFullscreen();
    }catch(error){console.info("Fullscreen tidak tersedia:",error);}
@@ -1600,6 +1600,11 @@ window.addEventListener("resize",()=>{
        await screen.orientation.lock("landscape");
      }
    }catch(error){console.info("Kunci landscape tidak didukung browser:",error);}
+   setTimeout(resizeCinemaPlayer,180);
+   setTimeout(resizeCinemaPlayer,650);
+   if(ytPlayer&&ytPlayer.playVideo&&typeof activeRoom!=="undefined"&&activeRoom&&activeRoom.videoId){
+     try{ytPlayer.playVideo();}catch(error){}
+   }
  }
 
  async function exitCinema(){
@@ -1615,19 +1620,25 @@ window.addEventListener("resize",()=>{
  }
 
  exit.addEventListener("click",exitCinema);
- document.addEventListener("fullscreenchange",()=>{
-   if(active&&!document.fullscreenElement)exitCinema();
- });
+ // Jangan otomatis menutup mode layar lebar saat Android mengganti orientasi
+ // atau browser kehilangan fullscreen sementara. Tombol KELUAR tetap mengontrolnya.
 
  function resizeCinemaPlayer(){
-   if(!active||!ytPlayer||!ytPlayer.setSize)return;
+   if(!active)return;
    requestAnimationFrame(()=>{
-     const rect=player.getBoundingClientRect();
-     if(rect.width>0&&rect.height>0)ytPlayer.setSize(Math.floor(rect.width),Math.floor(rect.height-42-48));
+     const frameWrap=player.querySelector(".youtube-frame-wrap");
+     if(!frameWrap)return;
+     const rect=frameWrap.getBoundingClientRect();
+     if(rect.width<80||rect.height<60)return;
+     const width=Math.floor(rect.width),height=Math.floor(rect.height);
+     const frame=document.getElementById("youtubeFrame");
+     if(frame){frame.style.width=width+"px";frame.style.height=height+"px";}
+     if(ytPlayer&&ytPlayer.setSize)ytPlayer.setSize(width,height);
    });
  }
  window.addEventListener("resize",resizeCinemaPlayer);
- document.addEventListener("fullscreenchange",()=>{if(active)setTimeout(resizeCinemaPlayer,120);});
+ window.addEventListener("orientationchange",()=>setTimeout(resizeCinemaPlayer,250));
+ document.addEventListener("fullscreenchange",()=>{if(active)setTimeout(resizeCinemaPlayer,180);});
  const head=player.querySelector(".floating-player-head");
  if(head&&!head.querySelector("#cinemaButton")){
    const button=document.createElement("button");
@@ -1692,3 +1703,27 @@ window.addEventListener("resize",()=>{
 
 </body>
 </html>
+
+<style id="nobar-landscape-player-fix">
+/* Landscape: prioritaskan area video, tetapi chat room tetap terlihat. */
+@media(max-width:900px) and (orientation:landscape){
+ #cinemaMode.active{display:flex!important;flex-direction:row!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important}
+ #cinemaMode #youtubePlayer{width:82%!important;flex:0 0 82%!important;height:100%!important;min-height:0!important}
+ #cinemaMode #cinemaChatPanel{width:18%!important;flex:0 0 18%!important;min-width:0!important;height:100%!important;min-height:0!important;padding:4px!important}
+ #cinemaMode #youtubePlayer .floating-player-head{height:34px;flex-basis:34px;padding:0 7px;font-size:9px}
+ #cinemaMode #youtubePlayer .youtube-frame-wrap{display:block!important;flex:1 1 0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+ #cinemaMode #youtubePlayer #youtubeFrame,
+ #cinemaMode #youtubePlayer #youtubeFrame iframe{display:block!important;width:100%!important;height:100%!important;min-height:0!important}
+ #cinemaMode #youtubePlayer .youtube-now{padding:5px 8px;font-size:9px}
+ #cinemaMode #cinemaChatPanel .room-chat{min-width:0!important}
+ #cinemaMode #cinemaChatPanel .room-chat-head{padding:5px;font-size:9px}
+ #cinemaMode #cinemaChatPanel .room-chat-head strong{font-size:9px}
+ #cinemaMode #cinemaChatPanel .room-chat-head span{font-size:7px}
+ #cinemaMode #cinemaChatPanel .room-chat-messages{padding:5px;gap:6px}
+ #cinemaMode #cinemaChatPanel .room-chat-message{max-width:98%}
+ #cinemaMode #cinemaChatPanel .room-chat-bubble{padding:5px 7px;font-size:8px}
+ #cinemaMode #cinemaChatPanel .room-chat-form{padding:4px;gap:3px}
+ #cinemaMode #cinemaChatPanel .room-chat-form input{padding:6px;font-size:9px}
+ #cinemaMode #cinemaChatPanel .room-chat-form button{padding:6px;font-size:8px}
+}
+</style>
