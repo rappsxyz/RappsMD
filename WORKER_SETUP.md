@@ -38,7 +38,7 @@ Di Settings → Variables and Secrets, tambahkan:
 - `APP_SECRET` = string acak pribadi minimal 32 karakter.
 - `ADMIN_USERNAME` = username admin yang akan dibuat saat registrasi pertama (contoh: `rappsxyz`).
 
-Simpan perubahan dan deploy ulang Worker jika diminta.
+Simpan perubahan dan deploy ulang Worker jika diminta. Daftarkan akun dengan username yang sama persis seperti `ADMIN_USERNAME` agar mendapat role admin; akun lain otomatis menjadi member.
 
 Pastikan username yang dipilih pada `ADMIN_USERNAME` sama persis dengan username akun admin saat registrasi. Pendaftaran lain otomatis menjadi member.\n\n## 3. Hubungkan website
 1. Buka `assets/js/api-config.js` di repository `RappsMD`.
