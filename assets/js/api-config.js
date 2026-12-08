@@ -1,0 +1,1 @@
+window.RAPPSMD_API = { baseUrl: "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev" };
