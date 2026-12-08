@@ -51,9 +51,11 @@ export async function handleMessage(sock, msg, db, config) {
 
   const groupMeta = isGroup ? await sock.groupMetadata(jid).catch(() => null) : null;
   const participants = groupMeta?.participants || [];
-  const senderIsAdmin = participants.some((p) => p.id === senderJid && (p.admin === "admin" || p.admin === "superadmin"));
-  const botJid = sock.user?.id?.split(":")[0] + "@s.whatsapp.net";
-  const botIsAdmin = participants.some((p) => p.id === botJid && (p.admin === "admin" || p.admin === "superadmin"));
+  const botNumber = sock.user?.id?.split(":")[0].split("@")[0];
+  const botJid = botNumber ? botNumber + "@s.whatsapp.net" : "";
+  const sameJid = (a, b) => (a || "").split(":")[0] === (b || "").split(":")[0];
+  const senderIsAdmin = participants.some((p) => sameJid(p.id, senderJid) && (p.admin === "admin" || p.admin === "superadmin"));
+  const botIsAdmin = participants.some((p) => sameJid(p.id, botJid) && (p.admin === "admin" || p.admin === "superadmin"));
 
   if (isGroup) {
     const settings = db.group(jid);
