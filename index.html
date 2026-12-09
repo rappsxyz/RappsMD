@@ -751,10 +751,26 @@ body{background-attachment:scroll!important}
 
 <section id="privateChat" class="page">
  <div class="section chat-section-head"><div class="chat-title-copy"><h2>Chat Pribadi</h2><p>Pesan langsung dengan anggota komunitas.</p></div></div>
- <div id="privateChatPanel" class="private-chat-panel">
-  <div class="private-chat-sidebar"><div class="private-chat-title"><b>Pesan pribadi</b><button type="button" id="friendRequestOpen">＋ Teman</button></div>
-   <div class="friend-request-box"><input id="friendUsernameInput" maxlength="24" placeholder="Username teman"><button type="button" id="friendRequestSend">Kirim permintaan</button></div>
-   <div id="privateContactList" class="feature-list"><div class="feature-empty">Memuat daftar teman...</div></div>
+ <div id="privateChatPanel" class="private-chat-panel private-chat-redesign">
+  <div class="private-social-top">
+   <div class="private-add-card">
+    <div class="private-add-heading"><b>Tambah Teman</b><span class="material-symbols-outlined">person_add</span></div>
+    <div class="friend-request-box"><input id="friendUsernameInput" maxlength="24" placeholder="Username teman"><button type="button" id="friendRequestSend">Kirim permintaan</button></div>
+   </div>
+   <div class="private-friends-card">
+    <div class="private-strip-heading"><b>Daftar Teman</b><span id="privateFriendCount">0 teman</span></div>
+    <div id="privateFriendStrip" class="private-friend-strip"><div class="feature-empty">Memuat daftar teman...</div></div>
+   </div>
+   <div class="private-requests-card">
+    <button type="button" id="friendRequestOpen" class="private-requests-trigger">
+     <span class="material-symbols-outlined">forum</span><b>Permintaan</b><span id="privateIncomingBadge" class="private-request-badge">0</span>
+    </button>
+    <div id="privateIncomingRequests" class="private-incoming-requests" hidden></div>
+   </div>
+   <div class="private-members-card">
+    <div class="private-strip-heading"><b>Anggota Komunitas</b><span>Tambah teman baru</span></div>
+    <div id="privateContactList" class="feature-list"><div class="feature-empty">Memuat anggota...</div></div>
+   </div>
   </div>
   <div class="private-chat-main"><div id="privateChatHeader" class="private-chat-header">Pilih teman untuk memulai chat pribadi.</div><div id="privateMessages" class="private-messages"></div>
    <form id="privateMessageForm" class="private-message-form"><input id="privateMessageInput" maxlength="1000" placeholder="Tulis pesan pribadi..." autocomplete="off"><button type="submit">Kirim</button></form>
@@ -1862,27 +1878,41 @@ function showFeatureError(id,message){const el=document.getElementById(id);if(el
 async function loadPrivateChat(){
  if(!currentUsername)return;
  const list=document.getElementById("privateContactList");
+ const strip=document.getElementById("privateFriendStrip");
+ const requests=document.getElementById("privateIncomingRequests");
  try{
   const data=await featureRequest("/api/private?username="+encodeURIComponent(currentUsername));
-  list.innerHTML="";
-  const title=document.createElement("div");title.className="private-list-heading";title.textContent="PERMINTAAN MASUK";list.append(title);
-  if((data.incoming||[]).length){
-   data.incoming.forEach(req=>{
-    const row=document.createElement("div");row.className="private-contact-row";
+  const contacts=data.contacts||[],incoming=data.incoming||[],members=data.members||[];
+  document.getElementById("privateFriendCount").textContent=contacts.length+" teman";
+  document.getElementById("privateIncomingBadge").textContent=String(incoming.length);
+  strip.innerHTML="";
+  if(contacts.length){
+   contacts.forEach(contact=>{
+    const button=document.createElement("button");button.type="button";
+    button.className="private-friend-bubble"+(selectedPrivateUser.toLowerCase()===contact.username.toLowerCase()?" active":"");
+    button.title=(contact.displayName||contact.username)+" · @"+contact.username;
+    const avatar=document.createElement("span");avatar.className="private-friend-avatar";
+    avatar.textContent=(contact.displayName||contact.username||"?").trim().charAt(0).toUpperCase();
+    const name=document.createElement("small");name.textContent=contact.displayName||contact.username;
+    button.append(avatar,name);button.onclick=()=>openPrivateConversation(contact.username,false);strip.append(button);
+   });
+  }else{
+   const empty=document.createElement("div");empty.className="feature-empty private-strip-empty";empty.textContent="Belum ada teman. Tambahkan teman lewat kolom di atas.";strip.append(empty);
+  }
+  requests.innerHTML="";
+  if(incoming.length){
+   incoming.forEach(req=>{
+    const row=document.createElement("div");row.className="private-incoming-row";
     const label=document.createElement("span");label.textContent="@"+req.from;
     const accept=document.createElement("button");accept.type="button";accept.textContent="Terima";
     accept.onclick=async()=>{accept.disabled=true;try{await featureRequest("/api/private",{username:currentUsername,target:req.from,action:"accept"});await loadPrivateChat();}catch(e){alert(e.message);accept.disabled=false;}};
-    row.append(label,accept);list.append(row);
+    row.append(label,accept);requests.append(row);
    });
-  }else{const none=document.createElement("div");none.className="feature-empty";none.textContent="Tidak ada permintaan masuk.";list.append(none);}
-  const friendsTitle=document.createElement("div");friendsTitle.className="private-list-heading";friendsTitle.textContent="TEMAN ("+(data.contacts||[]).length+")";list.append(friendsTitle);
-  (data.contacts||[]).forEach(contact=>{
-   const row=document.createElement("button");row.type="button";row.className="private-contact"+(selectedPrivateUser.toLowerCase()===contact.username.toLowerCase()?" active":"");
-   row.textContent=(contact.displayName||contact.username)+" · @"+contact.username;row.onclick=()=>openPrivateConversation(contact.username,false);list.append(row);
-  });
-  if(!(data.contacts||[]).length){const none=document.createElement("div");none.className="feature-empty";none.textContent="Belum ada teman. Tambahkan anggota di bawah.";list.append(none);}
-  const membersTitle=document.createElement("div");membersTitle.className="private-list-heading";membersTitle.textContent="ANGGOTA KOMUNITAS";list.append(membersTitle);
-  (data.members||[]).forEach(member=>{
+  }else{
+   const empty=document.createElement("div");empty.className="feature-empty";empty.textContent="Tidak ada permintaan masuk.";requests.append(empty);
+  }
+  list.innerHTML="";
+  members.forEach(member=>{
    if(member.isFriend)return;
    const row=document.createElement("div");row.className="private-contact-row";
    const label=document.createElement("span");label.textContent=(member.displayName||member.username)+" · @"+member.username;
@@ -1891,8 +1921,11 @@ async function loadPrivateChat(){
    action.onclick=async()=>{action.disabled=true;try{await featureRequest("/api/private",{username:currentUsername,target:member.username,action:"request"});action.textContent="Terkirim";}catch(e){action.disabled=false;alert(e.message);}};
    row.append(label,action);list.append(row);
   });
+  if(!list.children.length){const none=document.createElement("div");none.className="feature-empty";none.textContent="Belum ada anggota lain.";list.append(none);}
   if(selectedPrivateUser)await openPrivateConversation(selectedPrivateUser,false);
- }catch(error){list.innerHTML="";const err=document.createElement("div");err.className="feature-error";err.textContent="Gagal memuat chat: "+error.message;list.append(err);}
+ }catch(error){
+  strip.innerHTML="";const err=document.createElement("div");err.className="feature-error";err.textContent="Gagal memuat chat: "+error.message;strip.append(err);
+ }
 }
 async function sendFriendRequest(){
  const input=document.getElementById("friendUsernameInput"),target=input.value.trim();if(!target)return;
@@ -1930,7 +1963,7 @@ async function readStoryMedia(file){
  return {mediaData,mediaType:file.type};
 }
 document.getElementById("friendRequestOpen")?.addEventListener("click",()=>{
- const box=document.querySelector(".friend-request-box");if(box)box.classList.toggle("is-open");
+ const box=document.getElementById("privateIncomingRequests");if(box)box.hidden=!box.hidden;
 });
 document.getElementById("friendRequestSend")?.addEventListener("click",sendFriendRequest);
 document.getElementById("privateMessageForm")?.addEventListener("submit",sendPrivateMessage);
@@ -3027,4 +3060,52 @@ html body #app .rapps-icon-shell .material-symbols-outlined.rapps-symbol,
 #app .page .room-subtitle{
  color:#626b7b!important;opacity:1!important;
 }
+</style>
+
+<style id="rapps-private-chat-social-layout">
+.private-chat-redesign{display:flex!important;flex-direction:column!important;gap:14px!important;min-height:0!important}
+.private-social-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.private-add-card,.private-friends-card,.private-requests-card,.private-members-card{
+ min-width:0;padding:15px;border-radius:20px;background:rgba(255,255,255,.94);
+ border:1px solid rgba(125,135,155,.16);box-shadow:0 7px 22px rgba(35,45,70,.07)
+}
+.private-add-card{grid-column:1/-1}
+.private-add-heading,.private-strip-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;color:#202638}
+.private-add-heading .material-symbols-outlined{font-size:21px;color:#2878e8}
+.private-add-card .friend-request-box{display:flex;gap:8px;margin:0}
+.private-add-card .friend-request-box input{flex:1;min-width:0;height:48px;border:1px solid #cbd3df;border-radius:14px;padding:0 14px;background:#fff;color:#202638;font:inherit}
+.private-add-card .friend-request-box button{flex:none;border:0;border-radius:13px;padding:0 15px;background:#1877f2;color:#fff;font-weight:700;font-size:12px}
+.private-friends-card{grid-column:1/2;overflow:hidden}
+.private-strip-heading b{font-size:15px;color:#202638}
+.private-strip-heading span{font-size:11px;color:#778196}
+.private-friend-strip{display:flex;gap:13px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.private-friend-bubble{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;padding:3px;color:#344054;cursor:pointer;scroll-snap-align:start;min-width:0}
+.private-friend-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#dceaff,#b9cdf8);border:2px solid #fff;box-shadow:0 0 0 2px #8a72dc,0 5px 12px rgba(60,80,140,.16);font-size:20px;font-weight:800;color:#344b79;transition:.2s}
+.private-friend-bubble.active .private-friend-avatar{box-shadow:0 0 0 3px #1877f2,0 0 14px rgba(24,119,242,.28);transform:translateY(-2px)}
+.private-friend-bubble small{display:block;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#475467}
+.private-strip-empty{min-width:100%;padding:12px 6px;text-align:left}
+.private-requests-card{display:flex;align-items:stretch;padding:0;overflow:visible}
+.private-requests-trigger{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:105px;min-height:112px;padding:12px;border:1px solid #273142;border-radius:17px;background:#fff;color:#17202b;font-weight:700}
+.private-requests-trigger .material-symbols-outlined{font-size:34px;color:#17202b}
+.private-request-badge{position:absolute;top:7px;right:7px;min-width:23px;height:23px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:#1649ed;color:#fff;font-size:12px}
+.private-incoming-requests{position:absolute;z-index:8;right:18px;top:100%;width:min(280px,calc(100vw - 44px));margin-top:8px;padding:12px;border:1px solid #dce2eb;border-radius:15px;background:#fff;box-shadow:0 12px 30px rgba(20,30,50,.18)}
+.private-incoming-requests[hidden]{display:none}
+.private-incoming-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #edf0f5;color:#263244;font-size:13px}
+.private-incoming-row button,.private-contact-row button{border:0;border-radius:9px;background:#1877f2;color:#fff;padding:7px 11px;font-weight:700}
+.private-members-card{grid-column:1/-1}
+.private-members-card .feature-list{max-height:210px;overflow:auto}
+.private-chat-main{width:100%;min-width:0}
+.private-chat-header{color:#263244!important}
+.private-messages{min-height:190px}
+@media(max-width:520px){
+ .private-social-top{grid-template-columns:minmax(0,1fr) 92px;gap:9px}
+ .private-add-card{grid-column:1/-1}
+ .private-friends-card{grid-column:1/2;padding:12px 10px}
+ .private-requests-trigger{min-width:0;width:100%;min-height:105px;padding:8px}
+ .private-requests-trigger b{font-size:11px}
+ .private-add-card .friend-request-box button{padding:0 10px;font-size:11px}
+ .private-friend-bubble{flex-basis:61px}
+ .private-friend-avatar{width:49px;height:49px}
+}
+@media(min-width:701px){.private-chat-redesign .private-chat-main{max-width:none}}
 </style>
