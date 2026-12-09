@@ -2732,3 +2732,76 @@ html,body,#app,#app button,#app input,#app textarea,#app select,
  font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
 }
 </style>
+
+
+<style id="rapps-official-icon-system">
+/* Official Lucide SVG icons: consistent sizing and alignment, never emoji glyphs. */
+.rapps-heading-icon,.rapps-action-icon,.rapps-meta-icon{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ color:currentColor;vertical-align:-.16em;
+}
+.rapps-heading-icon{width:1.08em;height:1.08em;margin-right:.48em;opacity:.9}
+.rapps-action-icon{width:16px;height:16px;margin-right:7px}
+.rapps-meta-icon{width:14px;height:14px;margin-right:6px}
+.rapps-heading-icon svg,.rapps-action-icon svg,.rapps-meta-icon svg{
+ width:100%;height:100%;stroke:currentColor;stroke-width:1.9;
+}
+#app .page .section h2 .rapps-heading-icon{color:#b96cff}
+#app .page button .rapps-action-icon{color:inherit}
+</style>
+<script id="rapps-official-icons-enhancement">
+(function(){
+ function addIcon(element,name,kind){
+  if(!element||element.querySelector(".rapps-heading-icon,.rapps-action-icon,.rapps-meta-icon"))return;
+  if(element.querySelector("svg"))return;
+  const icon=document.createElement("i");
+  icon.setAttribute("data-lucide",name);
+  icon.className=kind;
+  icon.setAttribute("aria-hidden","true");
+  element.insertBefore(icon,element.firstChild);
+ }
+ function applyIcons(){
+  const headingIcons=[
+   ["Manga Gallery","images"],["System Status","activity"],["Projects","folder-kanban"],
+   ["Story","camera"],["Global Chat","messages-square"],["Chat Pribadi","message-circle"],
+   ["Nonton Bareng","clapperboard"],["Music","music-2"],["User","user-round"],
+   ["PERSONAL PROFILE","user-round"],["DEVELOPER CUSTOMIZATION","code-2"],
+   ["ALL ROOMS","layers"],["BUAT ROOM","video"],["MASUK DENGAN KODE","key-round"]
+  ];
+  document.querySelectorAll("#app h2,#app h3,#app h4").forEach(el=>{
+   const label=(el.textContent||"").trim().replace(/\\s+/g," ");
+   const found=headingIcons.find(([text])=>label.toLowerCase()===text.toLowerCase());
+   if(found)addIcon(el,found[1],"rapps-heading-icon");
+  });
+  const buttonIcons=[
+   ["ENTER SYSTEM","log-in"],["＋ Buat story","plus"],["Bagikan story","send"],
+   ["♙ MEMBERS 0 ⌄","users"],["＋ Teman","user-plus"],["Kirim permintaan","user-plus"],
+   ["Kirim","send"],["REFRESH","refresh-cw"],["＋ BUAT ROOM","video"],
+   ["GABUNG ROOM","log-in"],["SUARA OFF","volume-x"],["KELUAR ROOM","log-out"],
+   ["PLAY / PAUSE","play"],["MINIMIZE","minimize-2"],["VOTE SKIP","skip-forward"],
+   ["SEARCH","search"],["KIRIM","send"],["▶ PLAY","play"],["⏸ PAUSE","pause"],
+   ["TOGGLE","repeat"],["SALIN TAG","copy"],["SIMPAN DISPLAY NAME","save"],
+   ["SIMPAN TAMPILAN DEVELOPER","save"],["TUTUP ✕","x"]
+  ];
+  document.querySelectorAll("#app button").forEach(el=>{
+   const label=(el.textContent||"").trim().replace(/\\s+/g," ");
+   const found=buttonIcons.find(([text])=>label===text);
+   if(found)addIcon(el,found[1],"rapps-action-icon");
+  });
+  const labelIcons=[
+   ["Pilih foto / video","image"],["GANTI FOTO PROFIL","image"],
+   ["DISPLAY NAME","user-round"],["WARNA BORDER","palette"],["WARNA CENTANG","badge-check"]
+  ];
+  document.querySelectorAll("#app label").forEach(el=>{
+   const label=(el.textContent||"").trim().replace(/\\s+/g," ");
+   const found=labelIcons.find(([text])=>label===text);
+   if(found)addIcon(el,found[1],"rapps-meta-icon");
+  });
+  if(window.refreshLucideIcons)window.refreshLucideIcons(document);
+  else if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",applyIcons,{once:true});
+ else applyIcons();
+ window.addEventListener("load",applyIcons,{once:true});
+})();
+</script>
