@@ -668,18 +668,18 @@ body{background-attachment:scroll!important}
 
 
 <div id="app">
-<nav class="bottom-nav" aria-label="Navigasi utama">
-<button class="active" onclick="changePage('home',this)"><span><i data-lucide="house"></i></span><small>Home</small></button>
-<button onclick="changePage('projects',this)"><span><i data-lucide="layers"></i></span><small>Projects</small></button>
-<button onclick="changePage('chat',this)"><span><i data-lucide="messages-square"></i></span><small>Chat</small></button>
-<button onclick="changePage('watch',this)"><span><i data-lucide="clapperboard"></i></span><small>Nobar</small></button>
-<button onclick="changePage('musicPage',this)"><span><i data-lucide="music-2"></i></span><small>Music</small></button>
-<button onclick="changePage('profile',this)"><span><i data-lucide="user-round"></i></span><small>Profile</small></button>
+<nav class="bottom-nav" id="mainBottomNav" aria-label="Navigasi utama">
+<button class="active" data-page="home" onclick="changePage('home',this)"><span><i data-lucide="house"></i></span><small>Beranda</small></button>
+<button data-page="chat" onclick="changePage('chat',this)"><span><i data-lucide="messages-square"></i></span><small>Chat</small></button>
+<button data-page="groups" onclick="changePage('groups',this)"><span><i data-lucide="users"></i></span><small>Group Chat</small></button>
+<button data-page="stories" onclick="changePage('stories',this)"><span><i data-lucide="circle-plus"></i></span><small>Story</small></button>
+<button data-page="watch" onclick="changePage('watch',this)"><span><i data-lucide="clapperboard"></i></span><small>Nobar</small></button>
 </nav>
 
 <main class="content">
 <div class="topbar"><div class="path"><b>NOBAR INDO</b> / <span id="pageName">Dashboard</span></div>
-<div class="top-right"><span>Ping: <b id="ping">24</b> ms</span><span class="online">● ONLINE</span></div></div>
+<div class="top-right"><span class="top-ping">Ping: <b id="ping">24</b> ms</span><span class="online">● ONLINE</span><button id="profileMenuBtn" class="profile-menu-trigger" type="button" aria-label="Buka menu profil">⋯</button><div id="profileMenu" class="profile-menu"><button type="button" onclick="openProfilePage()">Profil saya</button><button type="button" onclick="logoutRapps()">Keluar akun</button></div></div></div>
+<div id="announcementBanner" class="announcement-banner" hidden><span class="announcement-dot"></span><div><b>Pengumuman</b><p id="announcementText"></p></div><button type="button" id="closeAnnouncement" aria-label="Tutup pengumuman">×</button></div>
 
 <section id="home" class="page active">
 <div class="hero"><video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="https://files.catbox.moe/4bgawn.mp4" type="video/mp4"></video><div class="hero-video-shade"></div><img id="heroAvatar" class="avatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Avatar">
@@ -715,11 +715,54 @@ body{background-attachment:scroll!important}
 <div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/></svg></div><div><h3>CROWN SYSTEM</h3><p>Virtual command interface.</p></div></div></div>
 </div></section>
 
+
+<section id="groups" class="page">
+ <div class="section feature-heading"><div><h2>Group Chat</h2><p>Ruang obrolan komunitas dan teman.</p></div><button class="soft-action" type="button" id="groupCreateOpen">＋ Buat grup</button></div>
+ <div class="feature-grid">
+  <div class="feature-panel">
+   <div class="feature-panel-head"><div><b>Grup saya</b><small>Daftar grup yang bisa kamu lihat</small></div><span class="soft-count" id="groupCount">0</span></div>
+   <div id="groupList" class="feature-list"><div class="feature-empty">Grup akan muncul di sini setelah backend Worker diperbarui.</div></div>
+  </div>
+  <div class="feature-panel">
+   <div class="feature-panel-head"><div><b>Detail grup</b><small>Profil, anggota, dan admin grup</small></div></div>
+   <div id="groupDetail" class="feature-empty">Pilih grup untuk melihat detail dan daftar anggotanya.</div>
+  </div>
+ </div>
+ <div id="groupCreatePanel" class="feature-panel feature-form" hidden>
+  <b>Buat grup baru</b><input id="groupNameInput" maxlength="40" placeholder="Nama grup">
+  <textarea id="groupDescriptionInput" maxlength="180" placeholder="Deskripsi grup (opsional)"></textarea>
+  <button class="soft-action" type="button" id="groupCreateSave">Simpan grup</button><p class="feature-note">Pembuatan dan penyimpanan grup menunggu endpoint Worker.</p>
+ </div>
+</section>
+
+<section id="stories" class="page">
+ <div class="section feature-heading"><div><h2>Story</h2><p>Bagikan kabar singkat berupa teks, foto, atau video.</p></div><button class="soft-action" type="button" id="storyCreateOpen">＋ Buat story</button></div>
+ <div class="story-composer feature-panel" id="storyComposer" hidden>
+  <b>Buat story</b><textarea id="storyTextInput" maxlength="500" placeholder="Tulis sesuatu..."></textarea>
+  <div class="story-upload-row"><label class="soft-upload" for="storyMediaInput">Pilih foto / video</label><input id="storyMediaInput" type="file" accept="image/*,video/*" hidden><span id="storyMediaName">Belum ada media</span></div>
+  <div class="story-preview" id="storyPreview">Preview story</div>
+  <button class="soft-action" type="button" id="storyPublish">Bagikan story</button>
+  <p class="feature-note">Story akan tersimpan setelah API Worker dan penyimpanan media disambungkan.</p>
+ </div>
+ <div class="story-strip" id="storyStrip"><div class="feature-empty">Story komunitas akan tampil di sini setelah backend diperbarui.</div></div>
+ <div class="feature-panel"><div class="feature-panel-head"><div><b>Story terbaru</b><small>Story aktif ditampilkan selama 24 jam</small></div></div><div id="storyFeed" class="feature-list"><div class="feature-empty">Belum ada story yang dimuat.</div></div></div>
+</section>
+
 <section id="chat" class="page"><div class="section chat-section-head"><div class="chat-title-copy"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg> Global Chat</h2><p>Obrolan komunitas secara real-time.</p></div><button type="button" id="membersToggle" class="members-toggle" aria-expanded="false" aria-controls="globalMembers"><span>♙</span> <b>MEMBERS</b> <small id="membersCountBadge">0</small> <span class="members-chevron">⌄</span></button><aside class="members" id="globalMembers"><div id="membersTitle" class="members-title">MEMBERS • 0</div><div id="memberList"></div></aside></div>
 <div class="chat-layout"><div class="chat-main">
 <div class="chat-header"><img class="community-avatar" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Community avatar"><div><h3>RappsMD Community</h3><p id="chatConnection">● CONNECTING...</p></div></div>
 <div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-date">GLOBAL CHAT</div><div class="chat-system-note">Memuat pesan...</div></div>
 <div class="chat-input"><input id="chatInput" type="text" maxlength="500" placeholder="Tulis pesan..." autocomplete="off"><button class="chat-send" id="chatSend" onclick="sendMessage()" aria-label="Kirim pesan"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button></div>
+</div>
+<div class="chat-mode-tabs"><button type="button" class="active" data-chat-mode="global">Global Chat</button><button type="button" data-chat-mode="private">Chat Pribadi</button></div>
+<div id="privateChatPanel" class="private-chat-panel" hidden>
+ <div class="private-chat-sidebar"><div class="private-chat-title"><b>Pesan pribadi</b><button type="button" id="friendRequestOpen">＋ Teman</button></div>
+  <div class="friend-request-box"><input id="friendUsernameInput" maxlength="24" placeholder="Username teman"><button type="button" id="friendRequestSend">Kirim permintaan</button></div>
+  <div id="privateContactList" class="feature-list"><div class="feature-empty">Daftar teman akan dimuat dari Worker.</div></div>
+ </div>
+ <div class="private-chat-main"><div id="privateChatHeader" class="private-chat-header">Pilih teman untuk memulai chat pribadi.</div><div id="privateMessages" class="private-messages"></div>
+  <form id="privateMessageForm" class="private-message-form"><input id="privateMessageInput" maxlength="1000" placeholder="Tulis pesan pribadi..." autocomplete="off"><button type="submit">Kirim</button></form>
+ </div>
 </div>
 </div></section>
 
@@ -741,7 +784,7 @@ body{background-attachment:scroll!important}
 <div class="room-chat"><div class="room-chat-head"><strong><i data-lucide="messages-square" class="inline-icon"></i> OBROLAN ROOM</strong><span id="roomChatStatus">Terhubung ke room</span></div><div id="roomChatMessages" class="room-chat-messages"><div class="room-chat-empty">Belum ada obrolan. Sapa anggota room!</div></div><form class="room-chat-form" onsubmit="sendRoomChat(event)"><input id="roomChatInput" maxlength="500" autocomplete="off" placeholder="Tulis pesan ke anggota room..."><button type="submit">KIRIM</button></form></div>
 </div><div id="roomToast" class="room-toast" role="status"></div></section>
 
-<section id="musicPage" class="page"><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Music</h2><p>Background music controller.</p></div>
+<section id="musicPage" class="page" hidden><div class="section"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Music</h2><p>Background music controller.</p></div>
 <div class="music-box"><div class="music-head"><img class="music-cover" src="https://u.pone.rs/pvgdhqum.jpeg" alt="Music cover"><div class="music-info"><h3>NOBAR INDO</h3><p>Background Sound</p></div></div>
 <video id="backgroundMusic" loop playsinline preload="metadata" style="display:none"><source src="https://h.uguu.se/vGPOHMFg.mp4" type="video/mp4"></video>
 <div class="music-buttons"><button onclick="playMusic()">▶ PLAY</button><button onclick="pauseMusic()">⏸ PAUSE</button><button onclick="toggleMusic()"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/></svg> TOGGLE</button></div>
@@ -1699,6 +1742,160 @@ window.addEventListener("resize",()=>{
  #chat .members{height:500px}
 }
 </style>
+
+
+<style id="rapps-neumorphism-refresh">
+:root{--soft-bg:#e9edf4;--soft-surface:#edf1f8;--soft-ink:#263044;--soft-muted:#7b8497;--soft-accent:#7665d8;--soft-line:#d7deea}
+body{background:linear-gradient(145deg,#e8edf5,#f5f7fb)!important;color:var(--soft-ink)!important;font-family:'DM Sans',system-ui,sans-serif!important}
+body::before{display:none!important}
+#login{background:linear-gradient(145deg,#e8edf5,#f5f7fb)!important}
+.login-box,.topbar,.hero,.status,.tool,.chat-main,.members,.watch-box,.profile-card,.profile-settings,.feature-panel,.room-chat,.room-action-card{
+ background:var(--soft-surface)!important;color:var(--soft-ink)!important;border:1px solid #fff!important;border-radius:20px!important;
+ box-shadow:8px 8px 18px #cbd2df,-8px -8px 18px #fff!important;
+}
+.login-box{border:0!important;box-shadow:12px 12px 24px #cbd2df,-12px -12px 24px #fff!important}
+.login-box h1,.hero-name,.section h2,.tool h3,.chat-header h3,.profile-identity h2,.feature-panel b{color:#283248!important;text-shadow:none!important}
+.login-box p,.section>p,.hero-sub,.welcome,.tool p,.feature-note,.feature-panel small{color:var(--soft-muted)!important}
+.login-box input,.chat-input input,.watch-search input,.profile-form-row input,.profile-form-row select,.feature-panel input,.feature-panel textarea,.private-message-form input,.friend-request-box input{
+ background:#edf1f8!important;color:#263044!important;border:1px solid #fff!important;border-radius:12px!important;
+ box-shadow:inset 4px 4px 8px #d1d8e4,inset -4px -4px 8px #fff!important;
+}
+.login-button,.chat-send,.watch-search button,.room-action-card button,.execute,.profile-save,.soft-action,.private-message-form button,.friend-request-box button{
+ background:linear-gradient(145deg,#8576e8,#6554c5)!important;color:#fff!important;border:0!important;border-radius:12px!important;
+ box-shadow:4px 4px 9px #cbd2df,-3px -3px 8px #fff!important;
+}
+.content{padding-bottom:112px!important}
+.topbar{border:0!important;box-shadow:5px 5px 12px #cbd2df,-5px -5px 12px #fff!important}
+.top-right{align-items:center;gap:12px;color:#657087!important}
+.path,.path b{color:#39445b!important}
+.online{color:#269b75!important}
+.hero{border:0!important;box-shadow:8px 8px 18px #cbd2df,-8px -8px 18px #fff!important}
+.hero-info{background:#e8edf5!important;border:0!important;border-radius:14px!important;box-shadow:inset 4px 4px 8px #d1d8e4,inset -4px -4px 8px #fff!important;color:#657087!important}
+.hero-info b,.status strong,.info-row b,.member-name{color:#29354b!important}
+.badge,.profile-chip{background:#e4e8f7!important;color:#6554c5!important;border:1px solid #d5d9ef!important}
+.bottom-nav{background:#edf1f8!important;border:1px solid #fff!important;border-radius:20px!important;box-shadow:7px 7px 16px #cbd2df,-7px -7px 16px #fff!important}
+.bottom-nav button{color:#778198!important}
+.bottom-nav button.active{background:#7665d8!important;color:#fff!important;border:0!important;box-shadow:inset 2px 2px 5px #5546aa,inset -2px -2px 5px #9d91f0!important}
+.chat-main,.members{border:0!important}
+.chat-header,.chat-input{border-color:#d8deea!important}
+.message-bubble{background:#e7ebf3!important;color:#33405a!important;border:0!important;box-shadow:3px 3px 7px #cbd2df,-3px -3px 7px #fff!important}
+.message.own .message-bubble{background:#dedcf8!important}
+.member-role{color:#279875!important}
+.profile-card,.profile-settings{background:var(--soft-surface)!important;border:0!important;box-shadow:8px 8px 18px #cbd2df,-8px -8px 18px #fff!important}
+.profile-avatar-frame img{border-color:#edf1f8!important}
+.announcement-banner{display:flex;align-items:center;gap:11px;margin:0 0 14px;padding:12px 15px;border-radius:14px;background:#fff1cf;color:#6d5318;box-shadow:4px 4px 9px #cbd2df,-3px -3px 8px #fff}
+.announcement-banner[hidden]{display:none}
+.announcement-banner p{margin-top:3px;font-size:12px}
+.announcement-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#e0a62d}
+.announcement-banner button{margin-left:auto;border:0;background:transparent;color:inherit;font-size:22px}
+.profile-menu-trigger{width:34px;height:34px;border:0;border-radius:11px;background:#edf1f8;color:#5c6680;font-size:24px;line-height:1;box-shadow:4px 4px 8px #cbd2df,-4px -4px 8px #fff}
+.profile-menu{display:none;position:absolute;right:0;top:42px;z-index:10020;min-width:160px;padding:7px;background:#edf1f8;border-radius:13px;box-shadow:8px 8px 18px #cbd2df,-8px -8px 18px #fff}
+.profile-menu.open{display:block}
+.profile-menu button{display:block;width:100%;padding:10px;border:0;border-radius:9px;background:transparent;color:#34405a;text-align:left}
+.profile-menu button:hover{background:#e0e5f0}
+.top-right{position:relative}
+.bottom-nav{grid-template-columns:repeat(5,1fr)!important}
+.feature-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.soft-action{padding:10px 14px;font-weight:700;cursor:pointer}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.feature-panel{padding:17px;margin-top:14px;min-width:0}
+.feature-panel-head,.private-chat-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.feature-panel-head b,.private-chat-title b{font-size:14px}
+.feature-panel-head small{display:block;margin-top:4px}
+.soft-count{padding:5px 9px;border-radius:99px;background:#e0e5f0;color:#6554c5;font-size:11px}
+.feature-empty{padding:18px;text-align:center;color:#7b8497;font-size:12px}
+.feature-list{display:flex;flex-direction:column;gap:9px}
+.feature-note{font-size:11px;line-height:1.5;margin-top:9px}
+.feature-form input,.feature-form textarea,.story-composer textarea{width:100%;padding:12px;margin:8px 0;resize:vertical}
+.story-upload-row{display:flex;align-items:center;gap:10px;margin:8px 0;color:#7b8497;font-size:11px}
+.soft-upload{padding:9px 12px;border-radius:10px;background:#e4e8f7;color:#6554c5;font-weight:700}
+.story-preview{min-height:90px;display:grid;place-items:center;margin:10px 0;padding:15px;border-radius:14px;background:#e4e8f1;color:#788197;text-align:center;overflow:hidden}
+.story-preview img,.story-preview video{max-width:100%;max-height:260px;border-radius:10px}
+.story-strip{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 15px}
+.story-bubble{flex:0 0 82px;text-align:center;font-size:10px;color:#59647b}
+.story-bubble img{width:66px;height:66px;object-fit:cover;border-radius:50%;padding:3px;border:3px solid #8374df;box-shadow:4px 4px 9px #cbd2df,-3px -3px 8px #fff}
+.chat-mode-tabs{display:flex;gap:8px;margin:12px 0}
+.chat-mode-tabs button{padding:9px 13px;border:0;border-radius:11px;background:#e7ebf3;color:#68738a;font-weight:700}
+.chat-mode-tabs button.active{background:#7665d8;color:#fff}
+.private-chat-panel{display:grid;grid-template-columns:minmax(180px, .8fr) minmax(0,1.5fr);gap:12px;min-height:440px}
+.private-chat-sidebar,.private-chat-main{min-width:0;padding:14px;border-radius:18px;background:#edf1f8;box-shadow:inset 3px 3px 7px #d1d8e4,inset -3px -3px 7px #fff}
+.friend-request-box{display:flex;gap:6px;margin-bottom:12px}
+.friend-request-box input,.private-message-form input{min-width:0;flex:1;padding:10px}
+.friend-request-box button,.private-message-form button{padding:9px 11px;font-size:11px}
+.private-chat-header{padding:8px 4px 12px;border-bottom:1px solid #d7deea;font-weight:700;color:#34405a}
+.private-messages{height:320px;overflow:auto;padding:12px}
+.private-message-form{display:flex;gap:8px}
+@media(max-width:700px){.feature-grid,.private-chat-panel{grid-template-columns:1fr}.private-chat-panel{min-height:0}.private-chat-sidebar{max-height:220px;overflow:auto}.private-messages{height:230px}.top-ping{display:none}.feature-heading{align-items:flex-start}.bottom-nav{bottom:8px;width:calc(100% - 16px)}}
+</style>
+<script id="rapps-navigation-and-feature-shell">
+(function(){
+ const pageIds=["home","chat","groups","stories","watch"];
+ const pageNames={home:"Beranda",chat:"Chat",groups:"Group Chat",stories:"Story",watch:"Nobar",profile:"Profil"};
+ const nav=document.getElementById("mainBottomNav");
+ const menu=document.getElementById("profileMenu");
+ const menuButton=document.getElementById("profileMenuBtn");
+ function setPage(id,save=true){
+  if(!pageIds.includes(id)&&id!=="profile")id="home";
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+  if(nav)nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  const label=document.getElementById("pageName");if(label)label.textContent=pageNames[id]||"Beranda";
+  if(save)localStorage.setItem("rappsmd_last_page",id);
+  if(menu)menu.classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="watch"&&typeof loadAvailableRooms==="function")loadAvailableRooms();
+  if(id==="chat"&&typeof refreshChat==="function")refreshChat();
+ }
+ window.changePage=function(id,button){setPage(id);};
+ window.openProfilePage=function(){setPage("profile");};
+ window.logoutRapps=function(){localStorage.removeItem("rappsmd_username");localStorage.removeItem("rappsmd_last_page");location.reload();};
+ if(menuButton)menuButton.addEventListener("click",e=>{e.stopPropagation();menu.classList.toggle("open");});
+ document.addEventListener("click",e=>{if(menu&&!menu.contains(e.target)&&e.target!==menuButton)menu.classList.remove("open");});
+ const closeNotice=document.getElementById("closeAnnouncement");
+ if(closeNotice)closeNotice.addEventListener("click",()=>document.getElementById("announcementBanner").hidden=true);
+ document.querySelectorAll("[data-chat-mode]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-chat-mode]").forEach(b=>b.classList.toggle("active",b===btn));
+  const privateMode=btn.dataset.chatMode==="private";
+  const layout=document.querySelector("#chat .chat-layout");
+  const panel=document.getElementById("privateChatPanel");
+  if(layout)layout.hidden=privateMode;
+  if(panel)panel.hidden=!privateMode;
+ }));
+ const createGroup=document.getElementById("groupCreateOpen");
+ if(createGroup)createGroup.addEventListener("click",()=>document.getElementById("groupCreatePanel").hidden=false);
+ const storyOpen=document.getElementById("storyCreateOpen");
+ if(storyOpen)storyOpen.addEventListener("click",()=>document.getElementById("storyComposer").hidden=false);
+ const mediaInput=document.getElementById("storyMediaInput");
+ if(mediaInput)mediaInput.addEventListener("change",()=>{
+  const file=mediaInput.files&&mediaInput.files[0];if(!file)return;
+  document.getElementById("storyMediaName").textContent=file.name;
+  const preview=document.getElementById("storyPreview");preview.innerHTML="";
+  if(file.type.startsWith("image/")){const img=document.createElement("img");img.src=URL.createObjectURL(file);preview.appendChild(img);}
+  else if(file.type.startsWith("video/")){const video=document.createElement("video");video.src=URL.createObjectURL(file);video.controls=true;preview.appendChild(video);}
+  else preview.textContent="Format media tidak didukung.";
+ });
+ const storyPublish=document.getElementById("storyPublish");
+ if(storyPublish)storyPublish.addEventListener("click",()=>alert("Tampilan Story sudah siap. Worker dan penyimpanan media perlu diperbarui sebelum story bisa dibagikan ke semua anggota."));
+ const groupSave=document.getElementById("groupCreateSave");
+ if(groupSave)groupSave.addEventListener("click",()=>alert("Tampilan Group Chat sudah siap. Worker perlu endpoint grup sebelum grup bisa dibuat dan disimpan."));
+ const friendSend=document.getElementById("friendRequestSend");
+ if(friendSend)friendSend.addEventListener("click",()=>alert("Tampilan permintaan teman sudah siap. Worker perlu endpoint pertemanan dan autentikasi sebelum chat pribadi aktif."));
+ const privateForm=document.getElementById("privateMessageForm");
+ if(privateForm)privateForm.addEventListener("submit",e=>{e.preventDefault();alert("Chat pribadi menunggu endpoint Worker dan sistem autentikasi akun.");});
+ let restore=()=>{const saved=localStorage.getItem("rappsmd_last_page");if(saved)setPage(saved,false);};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restore,{once:true});else restore();
+ let touchX=0,touchY=0;
+ document.addEventListener("touchstart",e=>{if(!e.touches.length)return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;},{passive:true});
+ document.addEventListener("touchend",e=>{
+  if(!e.changedTouches.length)return;
+  const target=e.target;if(target.closest("input,textarea,button,video,.chat-messages,.private-messages,.room-chat-messages,.related-drawer"))return;
+  const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+  if(Math.abs(dx)<85||Math.abs(dx)<Math.abs(dy)*1.25)return;
+  const current=document.querySelector(".page.active");if(!current)return;
+  const index=pageIds.indexOf(current.id);if(index<0)return;
+  const next=dx<0?index+1:index-1;if(pageIds[next])setPage(pageIds[next]);
+ },{passive:true});
+})();
+</script>
 
 </body>
 </html>
