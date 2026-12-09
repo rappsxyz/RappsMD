@@ -2805,3 +2805,136 @@ html,body,#app,#app button,#app input,#app textarea,#app select,
  window.addEventListener("load",applyIcons,{once:true});
 })();
 </script>
+
+
+<!-- Google Material Symbols Outlined: official icon font -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0">
+<style id="rapps-material-symbols-theme">
+.material-symbols-outlined.rapps-symbol{
+ font-family:'Material Symbols Outlined'!important;
+ font-weight:normal!important;font-style:normal!important;
+ font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;
+ display:inline-flex;align-items:center;justify-content:center;
+ white-space:nowrap;direction:ltr;font-feature-settings:'liga';
+ -webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;
+ flex:none;vertical-align:middle;
+}
+.rapps-icon-shell{
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+ padding:2px;border-radius:9px;margin-right:7px;vertical-align:middle;
+ background:linear-gradient(120deg,#1877f2,#8b5cf6,#ec4899,#00c6ff,#1877f2);
+ background-size:300% 300%;animation:rappsRainbowBorder 5s linear infinite;
+ box-shadow:0 0 9px rgba(139,92,246,.16);
+}
+.rapps-icon-shell .rapps-symbol{
+ width:24px;height:24px;border-radius:7px;background:#fff;color:#555;
+}
+.rapps-heading-icon-shell{padding:2px;border-radius:8px;margin-right:8px}
+.rapps-heading-icon-shell .rapps-symbol{width:27px;height:27px;font-size:22px}
+.rapps-action-icon-shell{padding:2px;border-radius:7px}
+.rapps-action-icon-shell .rapps-symbol{width:20px;height:20px;font-size:18px}
+.rapps-label-icon-shell{padding:1px;border-radius:6px}
+.rapps-label-icon-shell .rapps-symbol{width:17px;height:17px;font-size:15px}
+@keyframes rappsRainbowBorder{
+ 0%{background-position:0% 50%;filter:hue-rotate(0deg)}
+ 50%{background-position:100% 50%;filter:hue-rotate(35deg)}
+ 100%{background-position:0% 50%;filter:hue-rotate(0deg)}
+}
+.rapps-symbol.is-bell{animation:rappsBell 1.8s ease-in-out infinite;transform-origin:50% 15%}
+.rapps-symbol.is-heart{color:#ef4444!important;animation:rappsHeart 1.15s ease-in-out infinite}
+.rapps-symbol.is-spin{animation:rappsSpin 2s linear infinite}
+.rapps-symbol.is-bolt{color:#f5b301!important;animation:rappsGlow 1.4s ease-in-out infinite}
+.rapps-symbol.is-coin{color:#d69e00!important;animation:rappsCoin 2.2s ease-in-out infinite}
+.rapps-icon-shell:hover .rapps-symbol{transform:translateY(-2px) scale(1.08)}
+@keyframes rappsBell{0%,100%{transform:rotate(0)}15%{transform:rotate(13deg)}30%{transform:rotate(-11deg)}45%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}}
+@keyframes rappsHeart{0%,100%{transform:scale(1)}30%{transform:scale(1.22)}}
+@keyframes rappsSpin{to{transform:rotate(360deg)}}
+@keyframes rappsGlow{0%,100%{opacity:1;filter:drop-shadow(0 0 0 transparent)}50%{opacity:.65;filter:drop-shadow(0 0 5px #f5b301)}}
+@keyframes rappsCoin{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}
+#app .bottom-nav button .rapps-icon-shell{margin:0 auto 3px;padding:2px;border-radius:10px}
+#app .bottom-nav button .rapps-symbol{width:27px;height:27px;font-size:24px;background:rgba(255,255,255,.94)}
+#app .bottom-nav button.active .rapps-icon-shell{box-shadow:0 0 12px rgba(24,119,242,.3)}
+#app button .rapps-icon-shell{transition:transform .2s ease}
+@media(prefers-reduced-motion:reduce){
+ .rapps-icon-shell,.rapps-symbol{animation:none!important}
+}
+</style>
+<script id="rapps-material-symbols-apply">
+(function(){
+ const navMap={home:"home",chat:"chat_bubble",privateChat:"forum",stories:"menu_book",watch:"movie",profile:"person"};
+ const headings=[
+  ["Manga Gallery","collections"],["System Status","monitor_heart"],["Projects","folder_open"],
+  ["Story","menu_book"],["Global Chat","chat_bubble"],["Chat Pribadi","forum"],
+  ["Nonton Bareng","movie"],["Music","music_note"],["User","person"],
+  ["PERSONAL PROFILE","account_circle"],["DEVELOPER CUSTOMIZATION","code"],
+  ["ALL ROOMS","video_library"],["BUAT ROOM","videocam"],["MASUK DENGAN KODE","vpn_key"]
+ ];
+ const buttons=[
+  ["ENTER SYSTEM","login"],["＋ Buat story","add_circle"],["Bagikan story","send"],
+  ["♙ MEMBERS 0 ⌄","groups"],["＋ Teman","person_add"],["Kirim permintaan","person_add"],
+  ["Kirim","send"],["REFRESH","refresh"],["＋ BUAT ROOM","movie"],
+  ["GABUNG ROOM","login"],["SUARA OFF","volume_off"],["KELUAR ROOM","logout"],
+  ["PLAY / PAUSE","play_circle"],["MINIMIZE","remove"],["VOTE SKIP","skip_next"],
+  ["SEARCH","search"],["KIRIM","send"],["▶ PLAY","play_arrow"],["⏸ PAUSE","pause"],
+  ["TOGGLE","autorenew"],["SALIN TAG","content_copy"],["SIMPAN DISPLAY NAME","save"],
+  ["SIMPAN TAMPILAN DEVELOPER","save"],["TUTUP ✕","close"]
+ ];
+ const labels=[
+  ["Pilih foto / video","image"],["GANTI FOTO PROFIL","photo_camera"],
+  ["DISPLAY NAME","badge"],["WARNA BORDER","palette"],["WARNA CENTANG","verified"]
+ ];
+ function makeIcon(name,kind){
+  const shell=document.createElement("span");
+  shell.className="rapps-icon-shell "+kind;
+  shell.setAttribute("aria-hidden","true");
+  const icon=document.createElement("span");
+  icon.className="material-symbols-outlined rapps-symbol";
+  icon.textContent=name;
+  if(name==="notifications")icon.classList.add("is-bell");
+  if(name==="favorite")icon.classList.add("is-heart");
+  if(name==="refresh"||name==="autorenew")icon.classList.add("is-spin");
+  if(name==="bolt")icon.classList.add("is-bolt");
+  if(name==="monetization_on")icon.classList.add("is-coin");
+  shell.appendChild(icon);return shell;
+ }
+ function clean(el){
+  el.querySelectorAll(".rapps-heading-icon,.rapps-action-icon,.rapps-meta-icon,svg.lucide-icon").forEach(n=>n.remove());
+ }
+ function prepend(el,name,kind){
+  if(!el||el.querySelector(".rapps-icon-shell"))return;
+  clean(el);el.insertBefore(makeIcon(name,kind),el.firstChild);
+ }
+ function apply(){
+  document.querySelectorAll("#app .bottom-nav button[data-page]").forEach(el=>{
+   const name=navMap[el.getAttribute("data-page")];if(!name)return;
+   const target=el.querySelector("span");
+   if(target){clean(target);target.textContent="";target.appendChild(makeIcon(name,"rapps-heading-icon-shell"));}
+  });
+  document.querySelectorAll("#app h2,#app h3,#app h4").forEach(el=>{
+   const label=(el.textContent||"").trim().replace(/\s+/g," ");
+   const found=headings.find(x=>x[0].toLowerCase()===label.toLowerCase());
+   if(found)prepend(el,found[1],"rapps-heading-icon-shell");
+  });
+  document.querySelectorAll("#app button").forEach(el=>{
+   if(el.closest(".bottom-nav"))return;
+   const label=(el.textContent||"").trim().replace(/\s+/g," ");
+   const found=buttons.find(x=>x[0]===label);
+   if(found)prepend(el,found[1],"rapps-action-icon-shell");
+  });
+  document.querySelectorAll("#app label").forEach(el=>{
+   const label=(el.textContent||"").trim().replace(/\s+/g," ");
+   const found=labels.find(x=>x[0]===label);
+   if(found)prepend(el,found[1],"rapps-label-icon-shell");
+  });
+  document.querySelectorAll("#app .status-top").forEach(el=>{
+   if(el.querySelector(".rapps-icon-shell"))return;
+   const label=(el.textContent||"").trim().toLowerCase();
+   const name=label.startsWith("website")?"language":label.startsWith("api")?"api":label.startsWith("database")?"database":label.startsWith("deploy")?"cloud_upload":"check_circle";
+   const status=el.querySelector(".online");if(status)status.replaceWith(makeIcon(name,"rapps-label-icon-shell"));
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});
+ else apply();
+ window.addEventListener("load",apply,{once:true});
+})();
+</script>
