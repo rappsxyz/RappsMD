@@ -2964,3 +2964,67 @@ html body #app .rapps-icon-shell .material-symbols-outlined.rapps-symbol,
 #app .bottom-nav .rapps-icon-shell{font-size:0!important}
 #app .bottom-nav .rapps-icon-shell .rapps-symbol{font-size:24px!important}
 </style>
+
+<style id="rapps-selected-state-contrast-fix">
+/* Navigation: readable in both idle and selected states. */
+#app .bottom-nav button,
+#app .bottom-nav button small{
+ color:#5b6475!important;
+ opacity:1!important;
+}
+#app .bottom-nav button .rapps-icon-shell .rapps-symbol{
+ color:#354052!important;
+ background:#fff!important;
+ opacity:1!important;
+}
+#app .bottom-nav button.active,
+#app .bottom-nav button.active small{
+ color:#174ea6!important;
+ opacity:1!important;
+}
+#app .bottom-nav button.active .rapps-icon-shell{
+ background:linear-gradient(135deg,#1877f2,#8b5cf6,#00b8d9)!important;
+ box-shadow:0 3px 12px rgba(24,119,242,.28)!important;
+}
+#app .bottom-nav button.active .rapps-icon-shell .rapps-symbol{
+ color:#1769d2!important;
+ background:#fff!important;
+}
+/* Headings and their icon tiles must not inherit white button text styles. */
+#app .page h2 .rapps-icon-shell,
+#app .page h3 .rapps-icon-shell,
+#app .page h4 .rapps-icon-shell{
+ color:#263449!important;
+}
+#app .page h2 .rapps-icon-shell .rapps-symbol,
+#app .page h3 .rapps-icon-shell .rapps-symbol,
+#app .page h4 .rapps-icon-shell .rapps-symbol{
+ color:#263449!important;background:#fff!important;
+}
+#app .page .section h2,
+#app .page .feature-heading h2,
+#app .page .room-section h2,
+#app .page .room-list-heading{
+ color:#202536!important;opacity:1!important;
+}
+#app .page .section h2 *,
+#app .page .feature-heading h2 *,
+#app .page .room-section h2 *{
+ opacity:1!important;
+}
+/* Action icons stay legible on dark and colored action buttons. */
+#app .page button .rapps-icon-shell .rapps-symbol{
+ color:#263449!important;background:#fff!important;
+ opacity:1!important;
+}
+#app .page button:is(.soft-action,.room-refresh,.refresh-button,.room-action-primary) .rapps-icon-shell .rapps-symbol{
+ color:#263449!important;background:#fff!important;
+}
+/* Keep room section copy at normal dark contrast. */
+#app .page .feature-heading p,
+#app .page .room-section p,
+#app .page .room-description,
+#app .page .room-subtitle{
+ color:#626b7b!important;opacity:1!important;
+}
+</style>
