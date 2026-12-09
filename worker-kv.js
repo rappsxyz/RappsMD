@@ -35,7 +35,7 @@ async function readLegacyGitHubDatabase(env) {
   if (res.status === 404) return { users: [], messages: [], rooms: [] };
   if (!res.ok) throw new Error("GitHub read failed: " + res.status + " " + await res.text());
   const file = await res.json();
-  const raw = atob(file.content.replace(/\\n/g, ""));
+  const raw = atob(file.content.replace(/\n/g, ""));
   const bytes = Uint8Array.from(raw, c => c.charCodeAt(0));
   const data = JSON.parse(new TextDecoder().decode(bytes));
   data.users = data.users || [];
