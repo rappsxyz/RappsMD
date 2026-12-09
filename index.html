@@ -1841,3 +1841,9 @@ window.addEventListener("resize",()=>{
  #chat{height:calc(100dvh - 165px)!important;min-height:350px!important}
 }
 </style>
+
+<style id="nobar-global-chat-page-visibility-fix">
+/* Jangan biarkan aturan layout memaksa Global Chat tampil di halaman lain. */
+#chat:not(.active){display:none!important}
+#chat.active{display:flex!important}
+</style>
