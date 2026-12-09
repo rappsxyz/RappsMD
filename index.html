@@ -731,10 +731,10 @@ body{background-attachment:scroll!important}
  <div class="section feature-heading"><div><h2>Story</h2><p>Bagikan kabar singkat berupa teks, foto, atau video.</p></div><button class="soft-action" type="button" id="storyCreateOpen">＋ Buat story</button></div>
  <div class="story-composer feature-panel" id="storyComposer" hidden>
   <b>Buat story</b><textarea id="storyTextInput" maxlength="500" placeholder="Tulis sesuatu..."></textarea>
-  <div class="story-upload-row"><label class="soft-upload" for="storyMediaInput">Pilih foto / video</label><input id="storyMediaInput" type="file" accept="image/*,video/*" hidden><span id="storyMediaName">Belum ada media</span></div>
+  <div class="story-upload-row"><label class="soft-upload" for="storyMediaInput">Pilih foto / video</label><input id="storyMediaInput" type="file" accept="image/jpeg,image/png,image/webp,video/mp4" hidden><span id="storyMediaName">Belum ada media</span></div>
   <div class="story-preview" id="storyPreview">Preview story</div>
   <button class="soft-action" type="button" id="storyPublish">Bagikan story</button>
-  <p class="feature-note">Story tersimpan di database komunitas dan otomatis hilang setelah 24 jam. Media maksimal sekitar 180 KB.</p>
+  <p class="feature-note">Story tersimpan di database komunitas dan otomatis hilang setelah 24 jam. Media maksimal 28 KB untuk penyimpanan langsung di database JSON.</p>
  </div>
  <div class="story-strip" id="storyStrip"><div class="feature-empty">Memuat story...</div></div>
  <div class="feature-panel"><div class="feature-panel-head"><div><b>Story terbaru</b><small>Story aktif ditampilkan selama 24 jam</small></div></div><div id="storyFeed" class="feature-list"><div class="feature-empty">Memuat story...</div></div></div>
