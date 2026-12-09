@@ -2566,3 +2566,76 @@ body,#app,.content,.page,.page.active{
  #app .page .manga-card{border-radius:12px!important}
 }
 </style>
+
+
+<style id="rapps-cupertino-typography-motion">
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* Crisp modern typography */
+html,body,#app,button,input,textarea,select{
+ font-family:'Manrope',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif!important;
+ font-optical-sizing:auto;font-synthesis:none;
+}
+h1,h2,h3,h4,h5,h6,.brand-name,.hero-name,.path,.section h2,
+#pageName,.bottom-nav small{
+ font-family:'Plus Jakarta Sans','Manrope',-apple-system,sans-serif!important;
+ letter-spacing:-.035em!important;
+}
+body{letter-spacing:-.012em}
+p,small,label,input,textarea,button{font-kerning:normal}
+#app .page :is(h1,h2,h3,h4){font-weight:750!important}
+#app .page :is(p,.hero-sub,.welcome,.section>p){line-height:1.65}
+
+/* Smooth horizontal page entrance */
+.page{will-change:transform,opacity;backface-visibility:hidden}
+.page.active{
+ animation:cupertinoSlideIn .48s cubic-bezier(.22,1,.36,1)!important;
+}
+@keyframes cupertinoSlideIn{
+ from{opacity:0;transform:translate3d(22px,0,0);filter:blur(2px)}
+ to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+}
+#app .page :is(.hero,.status,.tool,.profile-card,.music-box,.feature-panel,
+.room-action-card,.manga-card,.info-box,.profile-settings,.watch-box){
+ transition:transform .32s cubic-bezier(.22,1,.36,1),
+ box-shadow .32s ease,border-color .25s ease,background-color .25s ease!important;
+}
+#app .page :is(.tool,.profile-card,.room-action-card,.feature-panel,.manga-card):active{
+ transform:scale(.985)!important;
+}
+#app .page button,.bottom-nav button,.profile-menu button{
+ transition:transform .22s cubic-bezier(.22,1,.36,1),
+ background-color .22s ease,color .22s ease,box-shadow .22s ease,
+ border-color .22s ease!important;
+ -webkit-tap-highlight-color:transparent;
+}
+#app .page button:active,.bottom-nav button:active{
+ transform:scale(.96)!important;
+}
+#app .page :is(input,textarea,select){
+ transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease!important;
+}
+#app .page :is(input,textarea,select):focus{
+ outline:none!important;border-color:#007aff!important;
+ box-shadow:0 0 0 3px rgba(0,122,255,.13)!important;
+}
+#app .page .bottom-nav button.active{
+ transition:all .3s cubic-bezier(.22,1,.36,1)!important;
+}
+#app .page .bottom-nav button.active>span{
+ animation:cupertinoIconPop .34s cubic-bezier(.22,1,.36,1);
+}
+@keyframes cupertinoIconPop{
+ 0%{transform:scale(.82)}65%{transform:scale(1.12)}100%{transform:scale(1)}
+}
+#app .page a{transition:color .2s ease,opacity .2s ease}
+#app .page :is(.chat-main .message-bubble,.private-message,.story-card){
+ animation:cupertinoSoftIn .3s ease both;
+}
+@keyframes cupertinoSoftIn{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
