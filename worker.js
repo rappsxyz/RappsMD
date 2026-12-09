@@ -274,9 +274,18 @@ export default {
           const user = (data.users || []).find(u => String(u.username).toLowerCase() === other);
           return { username: user ? user.username : other, displayName: user && user.displayName || (user ? user.username : other) };
         });
-        const incoming = (data.friendRequests || []).filter(item => item.to.toLowerCase() === key && item.status === "pending");
-        const outgoing = (data.friendRequests || []).filter(item => item.from.toLowerCase() === key && item.status === "pending");
-        return json({ ok: true, contacts, incoming, outgoing });
+        const incoming = (data.friendRequests || []).filter(item => String(item.to).toLowerCase() === key && item.status === "pending");
+        const outgoing = (data.friendRequests || []).filter(item => String(item.from).toLowerCase() === key && item.status === "pending");
+        const pendingTargets = outgoing.map(item => String(item.to).toLowerCase());
+        const members = (data.users || [])
+          .filter(user => String(user.username).toLowerCase() !== key)
+          .map(user => ({
+            username: user.username,
+            displayName: user.displayName || user.username,
+            isFriend: (data.friendships || []).some(item => Array.isArray(item.users) && item.users.map(String).map(name => name.toLowerCase()).includes(key) && item.users.map(String).map(name => name.toLowerCase()).includes(String(user.username).toLowerCase())),
+            requestSent: pendingTargets.includes(String(user.username).toLowerCase())
+          }));
+        return json({ ok: true, contacts, incoming, outgoing, members });
       }
       if (url.pathname === "/api/private/messages" && request.method === "GET") {
         const username = cleanUsername(url.searchParams.get("username"));
