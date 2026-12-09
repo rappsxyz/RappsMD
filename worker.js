@@ -320,7 +320,7 @@ export default {
             const message = typeof body.text === "string" ? body.text.trim() : "";
             if (!message || message.length > 1000) throw new Error("MESSAGE_INVALID");
             const item = { from: sender.username, to: recipient.username, text: message, createdAt: new Date().toISOString() };
-            db.privateMessages.push(item); db.privateMessages = db.privateMessages.slice(-1000); return item;
+            db.privateMessages.push(item); db.privateMessages = db.privateMessages.slice(-200); return item;
           }
           throw new Error("ACTION_INVALID");
         });
@@ -343,7 +343,7 @@ export default {
           if (!db.users.some(u => String(u.username).toLowerCase() === username.toLowerCase())) throw new Error("USER_NOT_FOUND");
           db.stories = (db.stories || []).filter(item => new Date(item.expiresAt).getTime() > Date.now());
           const story = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), username, text, mediaData, mediaType, createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 86400000).toISOString() };
-          db.stories.push(story); db.stories = db.stories.slice(-100); return story;
+          db.stories.push(story); db.stories = db.stories.slice(-12); return story;
         });
         return json({ ok: true, story: result.result });
       }
