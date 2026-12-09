@@ -1803,3 +1803,41 @@ window.addEventListener("resize",()=>{
  #chat .chat-main{height:100%;min-height:0!important;border-radius:0 0 15px 15px}
 }
 </style>
+
+<style id="nobar-global-chat-height-fix">
+/* FIX: section diberi HEIGHT nyata agar flex dapat mengisi ruang sampai bawah. */
+#chat{
+ box-sizing:border-box;
+ height:calc(100dvh - 210px)!important;
+ min-height:480px!important;
+ max-height:none!important;
+ display:flex!important;
+ flex-direction:column!important;
+}
+#chat .chat-section-head{flex:0 0 auto;margin-top:0!important}
+#chat .chat-layout{
+ display:flex!important;
+ flex-direction:column!important;
+ flex:1 1 0!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ margin-top:12px!important;
+}
+#chat .chat-main{
+ display:flex!important;
+ flex:1 1 0!important;
+ height:100%!important;
+ min-height:0!important;
+ max-height:none!important;
+}
+#chat .chat-main .chat-messages{flex:1 1 0!important;height:auto!important;min-height:0!important;overflow-y:auto}
+@media(max-width:700px){
+ #chat{height:calc(100dvh - 205px)!important;min-height:420px!important}
+ #chat .chat-layout{width:calc(100% + 24px);margin-left:-12px!important}
+ #chat .chat-main{border-radius:0 0 15px 15px}
+}
+@media(max-height:700px){
+ #chat{height:calc(100dvh - 165px)!important;min-height:350px!important}
+}
+</style>
