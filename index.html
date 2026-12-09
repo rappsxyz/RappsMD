@@ -636,6 +636,17 @@ body{background-attachment:scroll!important}
 @media(max-width:450px){.profile-options-grid{grid-template-columns:1fr}.profile-settings{padding:15px}.profile-identity h2{font-size:20px}.profile-avatar-frame{width:120px;height:120px;margin-top:-60px}.profile-cover{height:100px}}
 .message-avatar.rainbow-border,.member img.rainbow-border{filter:drop-shadow(0 0 2px #ff4545) drop-shadow(0 0 3px #38aaff) drop-shadow(0 0 4px #ff55b5)}
 </style>
+<style>
+.private-list-heading{font-size:10px;font-weight:800;letter-spacing:1px;color:#5d6880;padding:12px 5px 6px}
+.private-contact-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 8px;border-radius:10px;background:#fff;color:#1c2432;margin:5px 0;font-size:12px}
+.private-contact-row span{min-width:0;overflow-wrap:anywhere}
+.private-contact-row button,.private-contact{border:0;border-radius:9px;padding:8px 10px;background:#202b43;color:#fff;font-size:11px;flex-shrink:0}
+.private-contact{display:block;width:100%;text-align:left;background:#fff;color:#1c2432;margin:5px 0;padding:11px}
+.private-contact.active{background:#dfe8ff;outline:1px solid #8da9e8}
+.private-contact-row button:disabled{opacity:.55}
+.feature-error{padding:12px;color:#b42318;background:#fff0ee;border-radius:10px;font-size:12px;overflow-wrap:anywhere}
+.friend-request-box{display:none}.friend-request-box.is-open{display:flex}
+</style>
 </head>
 <body>
 <div id="login"><div class="login-box">
@@ -833,6 +844,7 @@ function applyLogin(name){
  ["heroName","profileName","profileName2","sideName"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=name;});
  addLog("User "+name+" entered dashboard.");
  startChatPolling();
+ if(typeof loadPrivateChat==="function")loadPrivateChat();
 }
 function login(){
  const input=document.getElementById("nickname"),name=input.value.trim(),error=document.getElementById("loginError");
@@ -855,6 +867,8 @@ function changePage(id,button){
  button.classList.add("active");
  const names={home:"Dashboard",projects:"Projects",chat:"Global Chat",watch:"Nonton Bareng",musicPage:"Music",profile:"Profile"};
  document.getElementById("pageName").textContent=names[id];
+ if(id==="privateChat"&&typeof loadPrivateChat==="function")loadPrivateChat();
+ if(id==="stories"&&typeof loadStories==="function")loadStories();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1845,23 +1859,38 @@ async function featureRequest(path,body){
 function showFeatureError(id,message){const el=document.getElementById(id);if(el)el.textContent=message;}
 async function loadPrivateChat(){
  if(!currentUsername)return;
+ const list=document.getElementById("privateContactList");
  try{
-  const data=await featureRequest("/api/private?username="+encodeURIComponent(currentUsername)),list=document.getElementById("privateContactList");
+  const data=await featureRequest("/api/private?username="+encodeURIComponent(currentUsername));
   list.innerHTML="";
-  (data.incoming||[]).forEach(req=>{
-   const row=document.createElement("div");row.className="feature-list-item";
-   const label=document.createElement("span");label.textContent="@"+req.from+" mengirim permintaan";
-   const accept=document.createElement("button");accept.type="button";accept.textContent="Terima";
-   accept.onclick=async()=>{try{await featureRequest("/api/private",{username:currentUsername,target:req.from,action:"accept"});loadPrivateChat();}catch(e){alert(e.message);}};
-   row.append(label,accept);list.append(row);
-  });
+  const title=document.createElement("div");title.className="private-list-heading";title.textContent="PERMINTAAN MASUK";list.append(title);
+  if((data.incoming||[]).length){
+   data.incoming.forEach(req=>{
+    const row=document.createElement("div");row.className="private-contact-row";
+    const label=document.createElement("span");label.textContent="@"+req.from;
+    const accept=document.createElement("button");accept.type="button";accept.textContent="Terima";
+    accept.onclick=async()=>{accept.disabled=true;try{await featureRequest("/api/private",{username:currentUsername,target:req.from,action:"accept"});await loadPrivateChat();}catch(e){alert(e.message);accept.disabled=false;}};
+    row.append(label,accept);list.append(row);
+   });
+  }else{const none=document.createElement("div");none.className="feature-empty";none.textContent="Tidak ada permintaan masuk.";list.append(none);}
+  const friendsTitle=document.createElement("div");friendsTitle.className="private-list-heading";friendsTitle.textContent="TEMAN ("+(data.contacts||[]).length+")";list.append(friendsTitle);
   (data.contacts||[]).forEach(contact=>{
    const row=document.createElement("button");row.type="button";row.className="private-contact"+(selectedPrivateUser.toLowerCase()===contact.username.toLowerCase()?" active":"");
-   row.textContent=(contact.displayName||contact.username)+" · @"+contact.username;row.onclick=()=>openPrivateConversation(contact.username);list.append(row);
+   row.textContent=(contact.displayName||contact.username)+" · @"+contact.username;row.onclick=()=>openPrivateConversation(contact.username,false);list.append(row);
   });
-  if(!list.children.length){const empty=document.createElement("div");empty.className="feature-empty";empty.textContent=(data.outgoing||[]).length?"Permintaan teman terkirim. Menunggu diterima.":"Belum ada teman. Cari username anggota untuk memulai.";list.append(empty);}
+  if(!(data.contacts||[]).length){const none=document.createElement("div");none.className="feature-empty";none.textContent="Belum ada teman. Tambahkan anggota di bawah.";list.append(none);}
+  const membersTitle=document.createElement("div");membersTitle.className="private-list-heading";membersTitle.textContent="ANGGOTA KOMUNITAS";list.append(membersTitle);
+  (data.members||[]).forEach(member=>{
+   if(member.isFriend)return;
+   const row=document.createElement("div");row.className="private-contact-row";
+   const label=document.createElement("span");label.textContent=(member.displayName||member.username)+" · @"+member.username;
+   const action=document.createElement("button");action.type="button";action.textContent=member.requestSent?"Terkirim":"Tambah";
+   action.disabled=!!member.requestSent;
+   action.onclick=async()=>{action.disabled=true;try{await featureRequest("/api/private",{username:currentUsername,target:member.username,action:"request"});action.textContent="Terkirim";}catch(e){action.disabled=false;alert(e.message);}};
+   row.append(label,action);list.append(row);
+  });
   if(selectedPrivateUser)await openPrivateConversation(selectedPrivateUser,false);
- }catch(error){showFeatureError("privateContactList",error.message);}
+ }catch(error){list.innerHTML="";const err=document.createElement("div");err.className="feature-error";err.textContent="Gagal memuat chat: "+error.message;list.append(err);}
 }
 async function sendFriendRequest(){
  const input=document.getElementById("friendUsernameInput"),target=input.value.trim();if(!target)return;
@@ -1898,6 +1927,22 @@ async function readStoryMedia(file){
  const mediaData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Gagal membaca media."));reader.readAsDataURL(file);});
  return {mediaData,mediaType:file.type};
 }
+document.getElementById("friendRequestOpen")?.addEventListener("click",()=>{
+ const box=document.querySelector(".friend-request-box");if(box)box.classList.toggle("is-open");
+});
+document.getElementById("friendRequestSend")?.addEventListener("click",sendFriendRequest);
+document.getElementById("privateMessageForm")?.addEventListener("submit",sendPrivateMessage);
+document.getElementById("storyCreateOpen")?.addEventListener("click",()=>{
+ const composer=document.getElementById("storyComposer");composer.hidden=!composer.hidden;
+});
+document.getElementById("storyPublish")?.addEventListener("click",publishStory);
+document.getElementById("storyMediaInput")?.addEventListener("change",event=>{
+ const file=event.target.files[0],label=document.getElementById("storyMediaName"),preview=document.getElementById("storyPreview");
+ label.textContent=file?file.name:"Belum ada media";
+ if(file&&file.type.startsWith("image/")){const reader=new FileReader();reader.onload=()=>{preview.innerHTML="";const image=document.createElement("img");image.src=reader.result;image.alt="Preview story";image.style.maxWidth="100%";image.style.maxHeight="220px";preview.append(image);};reader.readAsDataURL(file);}
+ else if(file){preview.textContent="Video dipilih: "+file.name;}
+ else preview.textContent="Preview story";
+});
 async function publishStory(){
  const button=document.getElementById("storyPublish"),text=document.getElementById("storyTextInput").value.trim(),file=document.getElementById("storyMediaInput").files[0];
  try{
