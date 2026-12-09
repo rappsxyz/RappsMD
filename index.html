@@ -685,6 +685,7 @@ body{background-attachment:scroll!important}
 <button data-page="privateChat" onclick="changePage('privateChat',this)"><span><i data-lucide="message-circle"></i></span><small>Chat</small></button>
 <button data-page="stories" onclick="changePage('stories',this)"><span><i data-lucide="circle-plus"></i></span><small>Story</small></button>
 <button data-page="watch" onclick="changePage('watch',this)"><span><i data-lucide="clapperboard"></i></span><small>Nobar</small></button>
+<button data-page="profile" onclick="changePage('profile',this)"><span><i data-lucide="user-round"></i></span><small>Profil</small></button>
 </nav>
 
 <main class="content">
@@ -818,23 +819,6 @@ body{background-attachment:scroll!important}
    <button class="profile-save" type="button" onclick="saveDeveloperStyle()">SIMPAN TAMPILAN DEVELOPER</button>
   </div>
  </div>
-</div>
-<div class="profile-settings personal-appearance" id="personalAppearance">
- <h3>PERSONAL APPEARANCE</h3>
- <p class="profile-settings-sub">Pengaturan ini hanya berlaku di perangkat dan akun lu sendiri. Tidak mengubah tampilan pengguna lain.</p>
- <div class="profile-form-row">
-  <label for="personalColorTheme">WARNA BACKGROUND</label>
-  <select id="personalColorTheme">
-   <option value="purple">Ungu</option><option value="blue">Biru</option><option value="cyan">Cyan</option><option value="green">Hijau</option><option value="red">Merah</option><option value="pink">Pink</option><option value="orange">Oranye</option><option value="mono">Monokrom</option>
-  </select>
- </div>
- <div class="profile-form-row">
-  <label for="personalDisplayMode">MODE TAMPILAN</label>
-  <select id="personalDisplayMode"><option value="dark">Gelap</option><option value="light">Terang</option></select>
- </div>
- <div class="personal-theme-preview" id="personalThemePreview"><span></span><span></span><span></span><b>Preview tampilan pribadi</b></div>
- <button class="profile-save" id="personalAppearanceReset" type="button">RESET TAMPILAN</button>
- <div class="avatar-hint" id="personalAppearanceStatus" aria-live="polite">Pilihan tersimpan otomatis hanya di browser ini.</div>
 </div>
 </section>
 <div class="footer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg> NOBAR INDO<br><br>By : Rappsxyz Track</div>
@@ -2350,107 +2334,62 @@ window.addEventListener("load",function(){
 #chat.active{display:flex!important}
 </style>
 
-<style id="rapps-personal-appearance">
-#personalAppearance{margin-top:16px}
-#personalAppearance select{font:inherit}
-.personal-theme-preview{display:flex;align-items:center;gap:8px;margin-top:16px;padding:14px;border:1px solid var(--personal-accent,#9b4dff);border-radius:13px;background:var(--personal-surface,#171020);color:var(--personal-text,#f7f1ff);font-size:10px}
-.personal-theme-preview span{width:15px;height:15px;border-radius:50%;background:var(--swatch);border:1px solid #ffffff55}
-.personal-theme-preview b{margin-left:5px;color:inherit!important}
-#app{--personal-accent:#9b4dff;--personal-surface:#171020;--personal-text:#f7f1ff}
-#app .page .section h2,#app .page .hero-name,#app .page .tool h3,#app .page .status strong{
- -webkit-text-stroke:.45px currentColor;text-shadow:0 1px 2px #0005,0 0 1px currentColor;
-}
-#app .page .status-top,#app .page .terminal-title,#app .page .path,
-#app .page .section>p,#app .page .welcome,#app .page .hero-sub{
- -webkit-text-stroke:.25px currentColor;text-shadow:0 1px 1px #0004;
-}
-#app[data-personal-color="blue"]{--personal-accent:#3988ff}
-#app[data-personal-color="cyan"]{--personal-accent:#00b9c9}
-#app[data-personal-color="green"]{--personal-accent:#20ad75}
-#app[data-personal-color="red"]{--personal-accent:#e34c5b}
-#app[data-personal-color="pink"]{--personal-accent:#e65ba8}
-#app[data-personal-color="orange"]{--personal-accent:#e58a32}
-#app[data-personal-color="mono"]{--personal-accent:#9299a8}
-#app[data-personal-mode="dark"]{background:transparent;color:#f4eff8}
-#app[data-personal-mode="dark"] .content{background:transparent}
-#app[data-personal-mode="dark"] .status,#app[data-personal-mode="dark"] .tool,
-#app[data-personal-mode="dark"] .music-box,#app[data-personal-mode="dark"] .profile-settings,
-#app[data-personal-mode="dark"] .profile-card,#app[data-personal-mode="dark"] .terminal,
-#app[data-personal-mode="dark"] .chat-main,#app[data-personal-mode="dark"] .members,
-#app[data-personal-mode="dark"] .private-chat-sidebar,#app[data-personal-mode="dark"] .private-chat-main{
- background:color-mix(in srgb,var(--personal-accent) 8%,#100b18)!important;
- border-color:color-mix(in srgb,var(--personal-accent) 36%,transparent)!important;
-}
-#app[data-personal-mode="light"]{background:#f2f4f8;color:#20283a}
-#app[data-personal-mode="light"] .content{background:transparent}
-#app[data-personal-mode="light"] .status,#app[data-personal-mode="light"] .tool,
-#app[data-personal-mode="light"] .music-box,#app[data-personal-mode="light"] .profile-settings,
-#app[data-personal-mode="light"] .profile-card,#app[data-personal-mode="light"] .terminal,
-#app[data-personal-mode="light"] .chat-main,#app[data-personal-mode="light"] .members,
-#app[data-personal-mode="light"] .private-chat-sidebar,#app[data-personal-mode="light"] .private-chat-main{
- background:#fff!important;border-color:#d8deea!important;box-shadow:0 8px 24px #24324a12!important;
-}
-#app[data-personal-mode="light"] .page h1,#app[data-personal-mode="light"] .page h2,
-#app[data-personal-mode="light"] .page h3,#app[data-personal-mode="light"] .page h4,
-#app[data-personal-mode="light"] .page p,#app[data-personal-mode="light"] .page label,
-#app[data-personal-mode="light"] .page strong,#app[data-personal-mode="light"] .page small,
-#app[data-personal-mode="light"] .page b,#app[data-personal-mode="light"] .page .status-top,
-#app[data-personal-mode="light"] .page .terminal-title,#app[data-personal-mode="light"] .page .logs,
-#app[data-personal-mode="light"] .page .member-name,#app[data-personal-mode="light"] .page .message-bubble{
- color:#20283a!important;text-shadow:none!important;-webkit-text-stroke:0!important;
-}
-#app[data-personal-mode="light"] .page .hero{background:linear-gradient(100deg,#fff,#e8edf7)!important;border-color:#d8deea}
-#app[data-personal-mode="light"] .page .topbar,#app[data-personal-mode="light"] .sidebar{
- background:rgba(255,255,255,.94)!important;border-color:#d8deea!important;
-}
-#app[data-personal-mode="light"] .page .path,#app[data-personal-mode="light"] .page .path b,
-#app[data-personal-mode="light"] .page .top-right{color:#34415a!important}
-#app[data-personal-mode="light"] .page input,#app[data-personal-mode="light"] .page textarea,
-#app[data-personal-mode="light"] .page select{background:#fff!important;color:#20283a!important;border-color:#cbd3e1!important}
-#app[data-personal-mode="light"] .page .chat-input,#app[data-personal-mode="light"] .page .chat-messages,
-#app[data-personal-mode="light"] .page .chat-header{background:#fff!important}
-#app[data-personal-mode="light"] .page .chat-main .message-bubble{background:#eef1f7!important;color:#20283a!important}
-#app[data-personal-mode="light"] .page .chat-main .message.own .message-bubble{background:color-mix(in srgb,var(--personal-accent) 16%,white)!important}
-#app[data-personal-mode="light"] .page .profile-chip,#app[data-personal-mode="light"] .page .badge{background:color-mix(in srgb,var(--personal-accent) 12%,white)!important;color:#30384a!important}
-#app[data-personal-mode="light"] .page .execute,#app[data-personal-mode="light"] .page .profile-save,
-#app[data-personal-mode="light"] .page .chat-send{background:var(--personal-accent)!important;color:#fff!important}
-#app[data-personal-mode="light"] .page .execute *,#app[data-personal-mode="light"] .page .profile-save *,
-#app[data-personal-mode="light"] .page .chat-send *{color:#fff!important}
-</style>
-<script id="rapps-personal-appearance-init">
-(function(){
- const app=document.getElementById("app");
- const color=document.getElementById("personalColorTheme");
- const mode=document.getElementById("personalDisplayMode");
- const preview=document.getElementById("personalThemePreview");
- const status=document.getElementById("personalAppearanceStatus");
- const key="rappsmd_personal_appearance";
- if(!app||!color||!mode)return;
- const colors=["purple","blue","cyan","green","red","pink","orange","mono"];
- function apply(save){
-  const c=colors.includes(color.value)?color.value:"purple",m=mode.value==="light"?"light":"dark";
-  app.dataset.personalColor=c;app.dataset.personalMode=m;
-  const accent=getComputedStyle(app).getPropertyValue("--personal-accent").trim()||"#9b4dff";
-  document.documentElement.style.setProperty("--personal-accent",accent);
-  if(preview){preview.style.setProperty("--personal-accent",accent);preview.style.setProperty("--personal-surface",m==="light"?"#fff":"#171020");preview.style.setProperty("--personal-text",m==="light"?"#20283a":"#f7f1ff");}
-  if(save){try{localStorage.setItem(key,JSON.stringify({color:c,mode:m}));if(status)status.textContent="Tampilan pribadi berhasil disimpan.";}catch(e){if(status)status.textContent="Browser tidak mengizinkan penyimpanan lokal.";}}
- }
- try{const saved=JSON.parse(localStorage.getItem(key)||"{}");if(colors.includes(saved.color))color.value=saved.color;if(saved.mode==="light"||saved.mode==="dark")mode.value=saved.mode;}catch(e){}
- apply(false);color.addEventListener("change",()=>apply(true));mode.addEventListener("change",()=>apply(true));
- const reset=document.getElementById("personalAppearanceReset");
- if(reset)reset.addEventListener("click",()=>{color.value="purple";mode.value="dark";apply(true);});
-})();
-</script>
 
-<style id="rapps-personal-background-palette">
-body:has(#app[data-personal-mode="dark"]){background-attachment:fixed!important;background-size:cover!important}
-body:has(#app[data-personal-mode="dark"][data-personal-color="purple"]){background-image:radial-gradient(ellipse at top,#32104b 0%,#100819 48%,#07050c 100%)!important;background-color:#07050c!important}
-body:has(#app[data-personal-mode="dark"][data-personal-color="blue"]){background-image:radial-gradient(ellipse at top,#102b55 0%,#0a1428 50%,#050914 100%)!important;background-color:#050914!important}
-body:has(#app[data-personal-mode="dark"][data-personal-color="cyan"]){background-image:radial-gradient(ellipse at top,#06434a 0%,#0a2026 50%,#050d12 100%)!important;background-color:#050d12!important}
-body:has(#app[data-personal-mode="dark"][data-personal-color="green"]){background-image:radial-gradient(ellipse at top,#10432f 0%,#0b2018 50%,#050d09 100%)!important;background-color:#050d09!important}
-body:has(#app[data-personal-mode="dark"][data-personal-color="red"]){background-image:radial-gradient(ellipse at top,#501a27 0%,#241017 50%,#0c070a 100%)!important;background-color:#0c070a!important}
-body:has(#app[data-personal-mode="dark"][data-personal-color="pink"]){background-image:radial-gradient(ellipse at top,#4a173d 0%,#241020 50%,#0c070d 100%)!important;background-color:#0c070d!important}
-body:has(#app[data-personal-mode="dark"][data-personal-color="orange"]){background-image:radial-gradient(ellipse at top,#563016 0%,#26180e 50%,#0c0906 100%)!important;background-color:#0c0906!important}
-body:has(#app[data-personal-mode="dark"][data-personal-color="mono"]){background-image:radial-gradient(ellipse at top,#343943 0%,#181b22 50%,#08090c 100%)!important;background-color:#08090c!important}
-body:has(#app[data-personal-mode="light"]){background:#edf1f7!important;background-image:linear-gradient(145deg,#f8faff,#e7ecf5)!important;background-attachment:fixed!important}
+
+
+
+
+<style id="rapps-cupertino-reset">
+:root{--ios-blue:#007aff;--ios-bg:#f2f2f7;--ios-card:#fff;--ios-label:#111114;--ios-secondary:#62626a;--ios-separator:#dedee3;--ios-shadow:0 5px 18px rgba(20,24,35,.055);color-scheme:light}
+html,body{background:#f2f2f7!important;background-image:none!important;color:#111114!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.012em}
+body::before,.hero-video-bg,.hero-video-shade{display:none!important}
+#app{min-height:100vh;background:#f2f2f7!important;color:#111114!important}
+#login{background:linear-gradient(180deg,#f7f7fa,#e9eaf0)!important}
+.login-box{background:rgba(255,255,255,.96)!important;color:#111114!important;border:1px solid #fff!important;border-radius:28px!important;box-shadow:0 20px 55px #1419281f!important}
+.login-crown{color:#007aff!important;text-shadow:none!important}.login-box h1,.login-box h1 span{color:#111114!important}.login-box p{color:#62626a!important}
+.login-box input{background:#f2f2f7!important;color:#111114!important;border:1px solid #d5d5dc!important;border-radius:13px!important}
+.login-button{background:#007aff!important;color:#fff!important;border:0!important;border-radius:14px!important}
+.sidebar{display:none!important}
+.content{margin:0 auto!important;width:100%!important;max-width:1280px!important;padding:18px 22px 116px!important}
+.topbar{position:sticky!important;top:7px!important;height:54px!important;padding:0 16px!important;margin:0 0 18px!important;background:rgba(250,250,252,.86)!important;border:1px solid #fff!important;border-radius:17px!important;color:#111114!important;box-shadow:0 4px 18px #1418230e!important;backdrop-filter:blur(24px) saturate(180%)!important}
+.topbar::after{display:none!important}.path,.path b{color:#111114!important}.top-right{color:#62626a!important;gap:10px!important}.top-right .online{color:#248a4b!important}
+.profile-menu-trigger{background:#e8e8ed!important;color:#202027!important;border:0!important;border-radius:50%!important}
+.profile-menu{background:#fff!important;border:1px solid #dedee3!important;border-radius:14px!important;box-shadow:0 12px 35px #0002!important}.profile-menu button{color:#17171b!important}
+.page.active{animation:iosPageIn .22s ease-out!important}@keyframes iosPageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{min-height:195px!important;padding:22px!important;border:0!important;border-radius:24px!important;background:linear-gradient(135deg,#fff,#e8edf6)!important;box-shadow:0 5px 18px #1418230e!important;color:#111114!important}
+.avatar{border:3px solid #fff!important;box-shadow:0 3px 14px #0002!important}.welcome,.hero-sub{color:#62626a!important}.hero-name{color:#111114!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+.badge{background:#e8f1ff!important;border:0!important;color:#075fca!important}.hero-info{background:#ffffffb8!important;border:1px solid #fff!important;color:#45454d!important}.hero-info b{color:#111114!important}
+.section h2,.section h3,.tool h3,.music-info h3,.profile-settings h3,.chat-header h3,.room-chat-head strong,.members-title{color:#111114!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+.section>p,.tool p,.music-info p,.profile-settings-sub{color:#62626a!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+.status,.tool,.music-box,.profile-box,.info-box,.profile-card,.profile-settings,.terminal,.chat-main,.members,.watch-box,.room-chat,.private-chat-sidebar,.private-chat-main,.feature-panel,.story-composer,.room-action-card,.room-info{background:#fff!important;color:#111114!important;border:1px solid #dedee3!important;border-radius:18px!important;box-shadow:0 5px 18px #1418230e!important}
+.status,.tool{padding:17px!important}.status-top,.status strong,.terminal-title,.logs,.tool h3,.tool p,.profile-identity h2,.profile-role-line,.info-row,.info-row b,.member-name,.member-role,.message-name,.message-handle,.chat-header h3,.members-title,.private-chat-header{color:#111114!important;text-shadow:none!important}
+.status-top,.profile-role-line,.member-role,.message-time,.chat-date{color:#62626a!important}
+.terminal{background:#f7f7fa!important}.logs{color:#303039!important}.tool-icon{background:#edf4ff!important;border:0!important;color:#007aff!important;border-radius:14px!important}
+.execute,.profile-save,.chat-send,.watch-search button,.room-action-card button,.room-controls button,.add-user,.friend-request-box button,.private-message-form button,.story-composer button,.feature-panel button{background:#007aff!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:650!important}
+.music-buttons button,.profile-tag-action button,.members-toggle{background:#edf4ff!important;color:#075fca!important;border:0!important;border-radius:11px!important}
+.profile-cover{background:linear-gradient(135deg,#dce9ff,#f2f5fa)!important;border:0!important}.profile-avatar-frame img{border-color:#fff!important}
+.profile-identity h2{color:#111114!important}.profile-handle,.profile-handle-pill{color:#62626a!important}.profile-chip{background:#edf4ff!important;border:0!important;color:#075fca!important}.profile-chip.verified{color:#0877df!important}
+.profile-form-row label{color:#34343b!important}
+.profile-form-row input,.profile-form-row select,.chat-input input,.watch-search input,.room-action-card input,.feature-panel input,.feature-panel textarea,.story-composer input,.story-composer textarea,.private-chat-panel input,.private-message-form input{background:#f2f2f7!important;color:#111114!important;border:1px solid #d8d8df!important;border-radius:12px!important}
+input::placeholder,textarea::placeholder{color:#777780!important;opacity:1!important}.info-row{border-bottom:1px solid #dedee3!important}.developer-settings{background:#f6f7fb!important;border:1px solid #dedee3!important}.developer-settings h4,.developer-settings p,.profile-tag-action span{color:#24242a!important}
+.chat-main{overflow:hidden!important}.chat-header,.chat-input,.chat-messages,.members{background:#fff!important}.chat-header{border-bottom:1px solid #dedee3!important}.chat-input{border-top:1px solid #dedee3!important}.chat-header h3{color:#111114!important}.chat-header p{color:#248a4b!important}
+.chat-main .message-bubble{background:#f0f0f5!important;color:#17171b!important;border:0!important;border-radius:16px!important}.chat-main .message.own .message-bubble{background:#dcecff!important;color:#102d50!important}.chat-main .message-name,.chat-main .message.own .message-name{color:#3b4657!important}
+.members-title{background:#fff!important;border-bottom:1px solid #dedee3!important}.member{border-bottom:1px solid #f0f0f3!important}.owner-badge{color:#075fca!important;border-color:#b9d6ff!important}
+#chat .members-toggle{background:#edf4ff!important;color:#075fca!important}#chat #globalMembers{background:#fff!important;border:1px solid #dedee3!important;box-shadow:0 14px 35px #0002!important}#chat #globalMembers .members-title{background:#fff!important}
+.room-action-card p,.room-info p{color:#55555e!important}.youtube-player,.youtube-frame-wrap{background:#000!important}
+.bottom-nav{position:fixed!important;z-index:9990!important;left:50%!important;bottom:9px!important;transform:translateX(-50%)!important;width:min(620px,calc(100% - 22px))!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:2px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(250,250,252,.88)!important;border:1px solid #fff!important;border-radius:21px!important;box-shadow:0 8px 30px #14182329!important;backdrop-filter:blur(28px) saturate(190%)!important}
+.bottom-nav button{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:6px 1px!important;border:0!important;border-radius:13px!important;background:transparent!important;color:#74747d!important}
+.bottom-nav button>span{font-size:19px!important;line-height:1!important}.bottom-nav button>span svg{width:20px;height:20px;stroke:currentColor}.bottom-nav button small{font-size:9px!important;font-weight:550!important;letter-spacing:0!important;white-space:nowrap!important;color:inherit!important}.bottom-nav button.active{background:#e7f1ff!important;color:#007aff!important}
+#profile.active,#privateChat.active{display:block!important}#privateChat .private-chat-panel{display:grid!important}
+#app .page *{text-shadow:none}#app .page :is(h1,h2,h3,h4,p,span,label,strong,b,small){-webkit-text-stroke:0!important}
+#cinemaMode,#cinemaMode *{color:#fff}
+@media(max-width:700px){
+ .content{padding:10px 12px calc(112px + env(safe-area-inset-bottom))!important}.topbar{top:5px!important;margin-bottom:14px!important}.top-right{gap:8px!important}.top-ping{display:none!important}
+ .hero{min-height:0!important;padding:18px!important;gap:10px!important;border-radius:21px!important}.avatar{width:72px!important;height:72px!important;margin-right:2px!important;flex:none}.hero-name{font-size:25px!important}.hero-info{display:none!important}
+ .status-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.tools-grid{grid-template-columns:1fr!important}.profile-grid{grid-template-columns:minmax(0,1fr)!important}
+ .chat-layout{grid-template-columns:1fr!important}#chat{height:calc(100dvh - 190px)!important;min-height:390px!important}#chat .chat-layout{width:calc(100% + 24px)!important;margin-left:-12px!important}
+ #privateChat .private-chat-panel{grid-template-columns:1fr!important}#privateChat .private-chat-sidebar{max-height:210px!important;overflow:auto!important}#privateChat .private-messages{height:230px!important}
+ .watch-room-panel{grid-template-columns:1fr!important}.bottom-nav{width:calc(100% - 16px)!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;padding:6px 4px!important;gap:0!important}.bottom-nav button small{font-size:8px!important}
+}
+@media(max-width:370px){.bottom-nav button small{font-size:7px!important}.bottom-nav button>span svg{width:18px;height:18px}}
 </style>
