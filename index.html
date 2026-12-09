@@ -670,8 +670,7 @@ body{background-attachment:scroll!important}
 <div id="app">
 <nav class="bottom-nav" id="mainBottomNav" aria-label="Navigasi utama">
 <button class="active" data-page="home" onclick="changePage('home',this)"><span><i data-lucide="house"></i></span><small>Beranda</small></button>
-<button data-page="chat" onclick="changePage('chat',this)"><span><i data-lucide="messages-square"></i></span><small>Chat</small></button>
-<button data-page="groups" onclick="changePage('groups',this)"><span><i data-lucide="users"></i></span><small>Group Chat</small></button>
+<button data-page="chat" onclick="changePage('chat',this)"><span><i data-lucide="messages-square"></i></span><small>Global Chat</small></button>
 <button data-page="stories" onclick="changePage('stories',this)"><span><i data-lucide="circle-plus"></i></span><small>Story</small></button>
 <button data-page="watch" onclick="changePage('watch',this)"><span><i data-lucide="clapperboard"></i></span><small>Nobar</small></button>
 </nav>
@@ -715,25 +714,6 @@ body{background-attachment:scroll!important}
 <div class="tool"><div class="tool-head"><div class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/></svg></div><div><h3>CROWN SYSTEM</h3><p>Virtual command interface.</p></div></div></div>
 </div></section>
 
-
-<section id="groups" class="page">
- <div class="section feature-heading"><div><h2>Group Chat</h2><p>Ruang obrolan komunitas dan teman.</p></div><button class="soft-action" type="button" id="groupCreateOpen">＋ Buat grup</button></div>
- <div class="feature-grid">
-  <div class="feature-panel">
-   <div class="feature-panel-head"><div><b>Grup saya</b><small>Daftar grup yang bisa kamu lihat</small></div><span class="soft-count" id="groupCount">0</span></div>
-   <div id="groupList" class="feature-list"><div class="feature-empty">Grup akan muncul di sini setelah backend Worker diperbarui.</div></div>
-  </div>
-  <div class="feature-panel">
-   <div class="feature-panel-head"><div><b>Detail grup</b><small>Profil, anggota, dan admin grup</small></div></div>
-   <div id="groupDetail" class="feature-empty">Pilih grup untuk melihat detail dan daftar anggotanya.</div>
-  </div>
- </div>
- <div id="groupCreatePanel" class="feature-panel feature-form" hidden>
-  <b>Buat grup baru</b><input id="groupNameInput" maxlength="40" placeholder="Nama grup">
-  <textarea id="groupDescriptionInput" maxlength="180" placeholder="Deskripsi grup (opsional)"></textarea>
-  <button class="soft-action" type="button" id="groupCreateSave">Simpan grup</button><p class="feature-note">Pembuatan dan penyimpanan grup menunggu endpoint Worker.</p>
- </div>
-</section>
 
 <section id="stories" class="page">
  <div class="section feature-heading"><div><h2>Story</h2><p>Bagikan kabar singkat berupa teks, foto, atau video.</p></div><button class="soft-action" type="button" id="storyCreateOpen">＋ Buat story</button></div>
@@ -1853,8 +1833,8 @@ body::before{display:none!important}
 </style>
 <script id="rapps-navigation-and-feature-shell">
 (function(){
- const pageIds=["home","chat","groups","stories","watch"];
- const pageNames={home:"Beranda",chat:"Chat",groups:"Group Chat",stories:"Story",watch:"Nobar",profile:"Profil"};
+ const pageIds=["home","chat","stories","watch"];
+ const pageNames={home:"Beranda",chat:"Global Chat",stories:"Story",watch:"Nobar",profile:"Profil"};
  const nav=document.getElementById("mainBottomNav");
  const menu=document.getElementById("profileMenu");
  const menuButton=document.getElementById("profileMenuBtn");
