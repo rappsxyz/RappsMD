@@ -3109,3 +3109,67 @@ html body #app .rapps-icon-shell .material-symbols-outlined.rapps-symbol,
 }
 @media(min-width:701px){.private-chat-redesign .private-chat-main{max-width:none}}
 </style>
+
+<style id="rapps-card-stroke-and-symbol-fix">
+/* Material Symbols: apply the actual icon font even to manually-authored spans. */
+#app .material-symbols-outlined,
+#app span.material-symbols-outlined,
+#app .private-requests-trigger .material-symbols-outlined{
+ font-family:"Material Symbols Outlined"!important;
+ font-weight:normal!important;font-style:normal!important;
+ font-feature-settings:"liga"!important;-webkit-font-feature-settings:"liga"!important;
+ letter-spacing:normal!important;text-transform:none!important;font-variant:normal!important;
+ font-feature-settings:"liga" 1!important;
+}
+/* Slightly reduce oversized controls in the private-chat header area. */
+#app .private-add-heading .material-symbols-outlined{font-size:18px!important}
+#app .private-requests-trigger{min-width:88px!important;min-height:94px!important;padding:8px!important;gap:5px!important}
+#app .private-requests-trigger .material-symbols-outlined{font-size:25px!important;line-height:1!important}
+#app .private-request-badge{min-width:20px!important;height:20px!important;font-size:11px!important}
+#app .private-add-card .friend-request-box button{font-size:11px!important;padding-left:11px!important;padding-right:11px!important}
+#app .private-friend-avatar{width:48px!important;height:48px!important;font-size:18px!important}
+#app .private-friend-bubble{flex-basis:58px!important}
+@media(max-width:520px){
+ #app .private-requests-trigger{min-width:0!important;width:100%!important;min-height:92px!important}
+}
+/* Plain dark outlines belong to the outer cards/panels, not their contents. */
+#app .page .section,
+#app .page .feature-panel,
+#app .page .manga-card,
+#app .page .manga-gallery,
+#app .page .manga-section,
+#app .page .music-box,
+#app .page .process-box,
+#app .page .profile-card,
+#app .page .profile-settings,
+#app .page .profile-options-grid,
+#app .page .status-grid,
+#app .page .status-top,
+#app .page .available-rooms,
+#app .page .room-action-card,
+#app .page .room-chat,
+#app .page .room-controls,
+#app .page .room-host-tools,
+#app .page .room-live-controls,
+#app .page .room-lobby-actions,
+#app .page .watch-box,
+#app .page .youtube-card-body,
+#app .page .chat-layout,
+#app .page .chat-main,
+#app .page .private-add-card,
+#app .page .private-friends-card,
+#app .page .private-requests-card,
+#app .page .private-members-card,
+#app .page .private-chat-main{
+ border:1px solid #242424!important;
+ box-shadow:none!important;
+}
+/* Do not outline inner controls, avatars, badges, or message bubbles with the card rule. */
+#app .page .private-add-card input,
+#app .page .private-add-card button,
+#app .page .private-requests-trigger,
+#app .page .private-incoming-requests,
+#app .page .private-friend-avatar{
+ box-shadow:initial;
+}
+</style>
