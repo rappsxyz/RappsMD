@@ -1967,6 +1967,93 @@ window.addEventListener("load",function(){
 </script>
 
 </body>
+
+<style id="rapps-final-contrast-repair">
+/* Contrast repair: keep dark cards readable while preserving dark text on light neumorphic panels. */
+#app .page .hero,#app .page .status,#app .page .terminal,#app .page .tool,
+#app .page .music-box,#app .page .profile-box,#app .page .info-box,
+#app .page .profile-card,#app .page .profile-settings,#app .page .developer-settings,
+#app .page .chat-main,#app .page .members,#app .page .watch-box,
+#app .page .youtube-player,#app .page .room-chat,#app .page .room-lobby,
+#app .page .room-action-card,#app .page .room-info,
+#app .page .story-card,#app .page .story-composer,#app .page .feature-card,
+#app .page .feature-panel,#app .page .feature-form,
+#app .page .private-chat-panel .private-chat-header {
+  color:#f2eafa!important;
+}
+#app .page .hero h1,#app .page .hero h2,#app .page .hero h3,
+#app .page .status strong,#app .page .tool h3,
+#app .page .music-box h2,#app .page .music-box h3,
+#app .page .profile-card h2,#app .page .profile-settings h3,
+#app .page .developer-settings h4,#app .page .chat-main h3,
+#app .page .members-title,#app .page .room-chat-head strong,
+#app .page .room-lobby-head strong,#app .page .room-action-card h3,
+#app .page .story-card h3,#app .page .story-composer h3,
+#app .page .feature-card h3,#app .page .feature-panel h3 {
+  color:#fff!important;
+}
+#app .page .hero p,#app .page .status-top,#app .page .terminal-title,
+#app .page .tool p,#app .page .music-box p,#app .page .profile-card p,
+#app .page .profile-settings p,#app .page .developer-settings p,
+#app .page .chat-main p,#app .page .members p,
+#app .page .room-chat-head span,#app .page .room-info,
+#app .page .room-action-card p,#app .page .story-card p,
+#app .page .story-composer p,#app .page .feature-card p,
+#app .page .feature-panel p {
+  color:#c9bbd2!important;
+}
+#app .page .chat-main .message-bubble,
+#app .page .chat-main .message-bubble *,
+#app .page .room-chat .room-chat-bubble,
+#app .page .room-chat .room-chat-bubble * {
+  color:#f3eafa!important;
+}
+#app .page .chat-main .message-time,
+#app .page .chat-main .message-handle,
+#app .page .chat-main .chat-date,
+#app .page .room-chat .room-chat-time {
+  color:#b9a9c4!important;
+}
+#app .page .chat-main input,#app .page .chat-main textarea,
+#app .page .room-chat input,#app .page .room-chat textarea,
+#app .page .watch-box input {
+  color:#fff!important;background:#08030d!important;
+}
+#app .page .chat-main input::placeholder,
+#app .page .room-chat input::placeholder,
+#app .page .watch-box input::placeholder {color:#b8a9c1!important;opacity:1!important}
+#app .page .chat-main svg,#app .page .members svg,
+#app .page .room-chat svg,#app .page .tool svg,
+#app .page .status svg,#app .page .music-box svg,
+#app .page .profile-settings svg {
+  color:#e8d7f2!important;stroke:#e8d7f2!important;opacity:1!important;visibility:visible!important;
+}
+#app .page button:not(.bottom-nav button):not(.chat-send):not(.login-button) {
+  opacity:1!important;
+}
+#app .page .soft-upload,#app .page .story-upload-row,
+#app .page .story-bubble,#app .page .chat-mode-tabs button {
+  color:#34405a!important;
+}
+#app .page .story-preview,#app .page .private-chat-sidebar,
+#app .page .private-chat-main,#app .page .private-chat-header {
+  color:#263044!important;
+}
+#app .page .story-preview *,#app .page .private-chat-sidebar *,
+#app .page .private-chat-main * {color:#263044!important}
+#app .page .story-preview button,#app .page .private-chat-panel button {
+  color:#fff!important;
+}
+#app .page .section h2,#app .page .section>p,
+#app .page .feature-heading h2,#app .page .feature-heading p {
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+#app .bottom-nav button{min-width:0;white-space:nowrap}
+#app .bottom-nav button span,#app .bottom-nav button .nav-label,
+#app .bottom-nav button .label{display:inline!important;visibility:visible!important;opacity:1!important}
+#app .bottom-nav button svg{flex:0 0 20px!important;display:block!important}
+</style>
+
 </html>
 
 <style id="nobar-landscape-player-fix">
