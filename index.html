@@ -871,7 +871,7 @@ function changePage(id,button){
  document.getElementById("pageName").textContent=names[id];
  if(id==="privateChat"&&typeof loadPrivateChat==="function")loadPrivateChat();
  if(id==="stories"&&typeof loadStories==="function")loadStories();
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({top:0,left:0,behavior:"auto"});
 }
 
 /* LOGS */
@@ -2652,5 +2652,54 @@ html,body,#app,#app button,#app input,#app textarea,#app select,
 }
 #app .page :is(input,textarea,select)::placeholder{
  font-family:'Luckiest Guy',sans-serif!important;
+}
+</style>
+
+
+<style id="rapps-font-hierarchy-mobile-stability">
+/* Typography hierarchy: display headings are playful, utility text stays readable. */
+#app .page :is(h1,h2,h3,.hero-name,.section h2,.manga-heading h2,.login-box h1),
+#app .topbar .path b{
+ font-family:'Luckiest Guy',cursive!important;
+ font-weight:400!important;letter-spacing:.025em!important;
+}
+html,body,#app,#app :is(p,span,small,label,strong,b,a,li,button,input,textarea,select),
+#app .page :is(.hero-sub,.welcome,.section>p,.info-row,.status-top,.status,
+.tool p,.music-info p,.profile-settings-sub,.feature-note,.member-name,
+.member-role,.manga-caption,.bottom-nav small),#app .topbar,#app .bottom-nav{
+ font-family:'Manrope',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif!important;
+ font-weight:500!important;letter-spacing:normal!important;
+}
+#app .page :is(.section h2,.hero-name,.manga-heading h2){line-height:1.18!important}
+#app .page :is(p,small,label,.muted,.subtitle){line-height:1.5}
+
+/* Avoid page-level scale/blur compositing that can make mobile layout jump. */
+.page{will-change:opacity,transform;backface-visibility:hidden}
+.page.active{animation:rappsStableSlide .32s cubic-bezier(.2,.75,.25,1)!important}
+@keyframes rappsStableSlide{
+ from{opacity:.72;transform:translate3d(14px,0,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+.page.active .hero,.page.active .section{animation:none!important}
+html{scroll-behavior:auto!important}
+.bottom-nav{
+ position:fixed!important;left:50%!important;right:auto!important;
+ bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+ transform:translate3d(-50%,0,0)!important;
+ width:min(680px,calc(100% - 24px))!important;
+ max-width:calc(100vw - 24px)!important;
+ box-sizing:border-box!important;z-index:9990!important;
+}
+.bottom-nav button{min-width:0!important;min-height:48px!important;padding:7px 2px!important}
+.bottom-nav button small{font-size:10px!important;line-height:1.15!important;white-space:nowrap!important}
+@media(max-width:700px){
+ .content{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+ #app :is(input,textarea,select){font-size:16px!important}
+ .bottom-nav{bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;gap:2px!important;padding:7px!important}
+ .bottom-nav button>span{font-size:19px!important;line-height:1!important}
+ .bottom-nav button small{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .page.active{animation:none!important}
 }
 </style>
