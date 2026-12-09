@@ -818,7 +818,25 @@ body{background-attachment:scroll!important}
    <button class="profile-save" type="button" onclick="saveDeveloperStyle()">SIMPAN TAMPILAN DEVELOPER</button>
   </div>
  </div>
-</div></section>
+</div>
+<div class="profile-settings personal-appearance" id="personalAppearance">
+ <h3>PERSONAL APPEARANCE</h3>
+ <p class="profile-settings-sub">Pengaturan ini hanya berlaku di perangkat dan akun lu sendiri. Tidak mengubah tampilan pengguna lain.</p>
+ <div class="profile-form-row">
+  <label for="personalColorTheme">WARNA BACKGROUND</label>
+  <select id="personalColorTheme">
+   <option value="purple">Ungu</option><option value="blue">Biru</option><option value="cyan">Cyan</option><option value="green">Hijau</option><option value="red">Merah</option><option value="pink">Pink</option><option value="orange">Oranye</option><option value="mono">Monokrom</option>
+  </select>
+ </div>
+ <div class="profile-form-row">
+  <label for="personalDisplayMode">MODE TAMPILAN</label>
+  <select id="personalDisplayMode"><option value="dark">Gelap</option><option value="light">Terang</option></select>
+ </div>
+ <div class="personal-theme-preview" id="personalThemePreview"><span></span><span></span><span></span><b>Preview tampilan pribadi</b></div>
+ <button class="profile-save" id="personalAppearanceReset" type="button">RESET TAMPILAN</button>
+ <div class="avatar-hint" id="personalAppearanceStatus" aria-live="polite">Pilihan tersimpan otomatis hanya di browser ini.</div>
+</div>
+</section>
 <div class="footer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/></svg> NOBAR INDO<br><br>By : Rappsxyz Track</div>
 </main></div>
 
@@ -2331,3 +2349,95 @@ window.addEventListener("load",function(){
 #chat:not(.active){display:none!important}
 #chat.active{display:flex!important}
 </style>
+
+<style id="rapps-personal-appearance">
+#personalAppearance{margin-top:16px}
+#personalAppearance select{font:inherit}
+.personal-theme-preview{display:flex;align-items:center;gap:8px;margin-top:16px;padding:14px;border:1px solid var(--personal-accent,#9b4dff);border-radius:13px;background:var(--personal-surface,#171020);color:var(--personal-text,#f7f1ff);font-size:10px}
+.personal-theme-preview span{width:15px;height:15px;border-radius:50%;background:var(--swatch);border:1px solid #ffffff55}
+.personal-theme-preview b{margin-left:5px;color:inherit!important}
+#app{--personal-accent:#9b4dff;--personal-surface:#171020;--personal-text:#f7f1ff}
+#app .page .section h2,#app .page .hero-name,#app .page .tool h3,#app .page .status strong{
+ -webkit-text-stroke:.45px currentColor;text-shadow:0 1px 2px #0005,0 0 1px currentColor;
+}
+#app .page .status-top,#app .page .terminal-title,#app .page .path,
+#app .page .section>p,#app .page .welcome,#app .page .hero-sub{
+ -webkit-text-stroke:.25px currentColor;text-shadow:0 1px 1px #0004;
+}
+#app[data-personal-color="blue"]{--personal-accent:#3988ff}
+#app[data-personal-color="cyan"]{--personal-accent:#00b9c9}
+#app[data-personal-color="green"]{--personal-accent:#20ad75}
+#app[data-personal-color="red"]{--personal-accent:#e34c5b}
+#app[data-personal-color="pink"]{--personal-accent:#e65ba8}
+#app[data-personal-color="orange"]{--personal-accent:#e58a32}
+#app[data-personal-color="mono"]{--personal-accent:#9299a8}
+#app[data-personal-mode="dark"]{background:transparent;color:#f4eff8}
+#app[data-personal-mode="dark"] .content{background:transparent}
+#app[data-personal-mode="dark"] .status,#app[data-personal-mode="dark"] .tool,
+#app[data-personal-mode="dark"] .music-box,#app[data-personal-mode="dark"] .profile-settings,
+#app[data-personal-mode="dark"] .profile-card,#app[data-personal-mode="dark"] .terminal,
+#app[data-personal-mode="dark"] .chat-main,#app[data-personal-mode="dark"] .members,
+#app[data-personal-mode="dark"] .private-chat-sidebar,#app[data-personal-mode="dark"] .private-chat-main{
+ background:color-mix(in srgb,var(--personal-accent) 8%,#100b18)!important;
+ border-color:color-mix(in srgb,var(--personal-accent) 36%,transparent)!important;
+}
+#app[data-personal-mode="light"]{background:#f2f4f8;color:#20283a}
+#app[data-personal-mode="light"] .content{background:transparent}
+#app[data-personal-mode="light"] .status,#app[data-personal-mode="light"] .tool,
+#app[data-personal-mode="light"] .music-box,#app[data-personal-mode="light"] .profile-settings,
+#app[data-personal-mode="light"] .profile-card,#app[data-personal-mode="light"] .terminal,
+#app[data-personal-mode="light"] .chat-main,#app[data-personal-mode="light"] .members,
+#app[data-personal-mode="light"] .private-chat-sidebar,#app[data-personal-mode="light"] .private-chat-main{
+ background:#fff!important;border-color:#d8deea!important;box-shadow:0 8px 24px #24324a12!important;
+}
+#app[data-personal-mode="light"] .page h1,#app[data-personal-mode="light"] .page h2,
+#app[data-personal-mode="light"] .page h3,#app[data-personal-mode="light"] .page h4,
+#app[data-personal-mode="light"] .page p,#app[data-personal-mode="light"] .page label,
+#app[data-personal-mode="light"] .page strong,#app[data-personal-mode="light"] .page small,
+#app[data-personal-mode="light"] .page b,#app[data-personal-mode="light"] .page .status-top,
+#app[data-personal-mode="light"] .page .terminal-title,#app[data-personal-mode="light"] .page .logs,
+#app[data-personal-mode="light"] .page .member-name,#app[data-personal-mode="light"] .page .message-bubble{
+ color:#20283a!important;text-shadow:none!important;-webkit-text-stroke:0!important;
+}
+#app[data-personal-mode="light"] .page .hero{background:linear-gradient(100deg,#fff,#e8edf7)!important;border-color:#d8deea}
+#app[data-personal-mode="light"] .page .topbar,#app[data-personal-mode="light"] .sidebar{
+ background:rgba(255,255,255,.94)!important;border-color:#d8deea!important;
+}
+#app[data-personal-mode="light"] .page .path,#app[data-personal-mode="light"] .page .path b,
+#app[data-personal-mode="light"] .page .top-right{color:#34415a!important}
+#app[data-personal-mode="light"] .page input,#app[data-personal-mode="light"] .page textarea,
+#app[data-personal-mode="light"] .page select{background:#fff!important;color:#20283a!important;border-color:#cbd3e1!important}
+#app[data-personal-mode="light"] .page .chat-input,#app[data-personal-mode="light"] .page .chat-messages,
+#app[data-personal-mode="light"] .page .chat-header{background:#fff!important}
+#app[data-personal-mode="light"] .page .chat-main .message-bubble{background:#eef1f7!important;color:#20283a!important}
+#app[data-personal-mode="light"] .page .chat-main .message.own .message-bubble{background:color-mix(in srgb,var(--personal-accent) 16%,white)!important}
+#app[data-personal-mode="light"] .page .profile-chip,#app[data-personal-mode="light"] .page .badge{background:color-mix(in srgb,var(--personal-accent) 12%,white)!important;color:#30384a!important}
+#app[data-personal-mode="light"] .page .execute,#app[data-personal-mode="light"] .page .profile-save,
+#app[data-personal-mode="light"] .page .chat-send{background:var(--personal-accent)!important;color:#fff!important}
+#app[data-personal-mode="light"] .page .execute *,#app[data-personal-mode="light"] .page .profile-save *,
+#app[data-personal-mode="light"] .page .chat-send *{color:#fff!important}
+</style>
+<script id="rapps-personal-appearance-init">
+(function(){
+ const app=document.getElementById("app");
+ const color=document.getElementById("personalColorTheme");
+ const mode=document.getElementById("personalDisplayMode");
+ const preview=document.getElementById("personalThemePreview");
+ const status=document.getElementById("personalAppearanceStatus");
+ const key="rappsmd_personal_appearance";
+ if(!app||!color||!mode)return;
+ const colors=["purple","blue","cyan","green","red","pink","orange","mono"];
+ function apply(save){
+  const c=colors.includes(color.value)?color.value:"purple",m=mode.value==="light"?"light":"dark";
+  app.dataset.personalColor=c;app.dataset.personalMode=m;
+  const accent=getComputedStyle(app).getPropertyValue("--personal-accent").trim()||"#9b4dff";
+  document.documentElement.style.setProperty("--personal-accent",accent);
+  if(preview){preview.style.setProperty("--personal-accent",accent);preview.style.setProperty("--personal-surface",m==="light"?"#fff":"#171020");preview.style.setProperty("--personal-text",m==="light"?"#20283a":"#f7f1ff");}
+  if(save){try{localStorage.setItem(key,JSON.stringify({color:c,mode:m}));if(status)status.textContent="Tampilan pribadi berhasil disimpan.";}catch(e){if(status)status.textContent="Browser tidak mengizinkan penyimpanan lokal.";}}
+ }
+ try{const saved=JSON.parse(localStorage.getItem(key)||"{}");if(colors.includes(saved.color))color.value=saved.color;if(saved.mode==="light"||saved.mode==="dark")mode.value=saved.mode;}catch(e){}
+ apply(false);color.addEventListener("change",()=>apply(true));mode.addEventListener("change",()=>apply(true));
+ const reset=document.getElementById("personalAppearanceReset");
+ if(reset)reset.addEventListener("click",()=>{color.value="purple";mode.value="dark";apply(true);});
+})();
+</script>
