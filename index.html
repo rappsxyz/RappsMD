@@ -723,10 +723,10 @@ body{background-attachment:scroll!important}
   <div class="story-upload-row"><label class="soft-upload" for="storyMediaInput">Pilih foto / video</label><input id="storyMediaInput" type="file" accept="image/*,video/*" hidden><span id="storyMediaName">Belum ada media</span></div>
   <div class="story-preview" id="storyPreview">Preview story</div>
   <button class="soft-action" type="button" id="storyPublish">Bagikan story</button>
-  <p class="feature-note">Story akan tersimpan setelah API Worker dan penyimpanan media disambungkan.</p>
+  <p class="feature-note">Story tersimpan di database komunitas dan otomatis hilang setelah 24 jam. Media maksimal sekitar 180 KB.</p>
  </div>
- <div class="story-strip" id="storyStrip"><div class="feature-empty">Story komunitas akan tampil di sini setelah backend diperbarui.</div></div>
- <div class="feature-panel"><div class="feature-panel-head"><div><b>Story terbaru</b><small>Story aktif ditampilkan selama 24 jam</small></div></div><div id="storyFeed" class="feature-list"><div class="feature-empty">Belum ada story yang dimuat.</div></div></div>
+ <div class="story-strip" id="storyStrip"><div class="feature-empty">Memuat story...</div></div>
+ <div class="feature-panel"><div class="feature-panel-head"><div><b>Story terbaru</b><small>Story aktif ditampilkan selama 24 jam</small></div></div><div id="storyFeed" class="feature-list"><div class="feature-empty">Memuat story...</div></div></div>
 </section>
 
 <section id="chat" class="page"><div class="section chat-section-head"><div class="chat-title-copy"><h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg> Global Chat</h2><p>Obrolan komunitas secara real-time.</p></div><button type="button" id="membersToggle" class="members-toggle" aria-expanded="false" aria-controls="globalMembers"><span>♙</span> <b>MEMBERS</b> <small id="membersCountBadge">0</small> <span class="members-chevron">⌄</span></button><aside class="members" id="globalMembers"><div id="membersTitle" class="members-title">MEMBERS • 0</div><div id="memberList"></div></aside></div>
@@ -742,7 +742,7 @@ body{background-attachment:scroll!important}
  <div id="privateChatPanel" class="private-chat-panel">
   <div class="private-chat-sidebar"><div class="private-chat-title"><b>Pesan pribadi</b><button type="button" id="friendRequestOpen">＋ Teman</button></div>
    <div class="friend-request-box"><input id="friendUsernameInput" maxlength="24" placeholder="Username teman"><button type="button" id="friendRequestSend">Kirim permintaan</button></div>
-   <div id="privateContactList" class="feature-list"><div class="feature-empty">Daftar teman akan dimuat dari Worker.</div></div>
+   <div id="privateContactList" class="feature-list"><div class="feature-empty">Memuat daftar teman...</div></div>
   </div>
   <div class="private-chat-main"><div id="privateChatHeader" class="private-chat-header">Pilih teman untuk memulai chat pribadi.</div><div id="privateMessages" class="private-messages"></div>
    <form id="privateMessageForm" class="private-message-form"><input id="privateMessageInput" maxlength="1000" placeholder="Tulis pesan pribadi..." autocomplete="off"><button type="submit">Kirim</button></form>
@@ -1835,6 +1835,96 @@ body::before{display:none!important}
 .private-message-form{display:flex;gap:8px}
 @media(max-width:700px){.feature-grid,.private-chat-panel{grid-template-columns:1fr}.private-chat-panel{min-height:0}.private-chat-sidebar{max-height:220px;overflow:auto}.private-messages{height:230px}.top-ping{display:none}.feature-heading{align-items:flex-start}.bottom-nav{bottom:8px;width:calc(100% - 16px)}}
 </style>
+<script id="rapps-feature-database-client">
+let selectedPrivateUser="";
+async function featureRequest(path,body){
+ const options=body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"};
+ const response=await fetch(CHAT_API_URL+path,options),result=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(result.error||"Permintaan gagal.");return result;
+}
+function showFeatureError(id,message){const el=document.getElementById(id);if(el)el.textContent=message;}
+async function loadPrivateChat(){
+ if(!currentUsername)return;
+ try{
+  const data=await featureRequest("/api/private?username="+encodeURIComponent(currentUsername)),list=document.getElementById("privateContactList");
+  list.innerHTML="";
+  (data.incoming||[]).forEach(req=>{
+   const row=document.createElement("div");row.className="feature-list-item";
+   const label=document.createElement("span");label.textContent="@"+req.from+" mengirim permintaan";
+   const accept=document.createElement("button");accept.type="button";accept.textContent="Terima";
+   accept.onclick=async()=>{try{await featureRequest("/api/private",{username:currentUsername,target:req.from,action:"accept"});loadPrivateChat();}catch(e){alert(e.message);}};
+   row.append(label,accept);list.append(row);
+  });
+  (data.contacts||[]).forEach(contact=>{
+   const row=document.createElement("button");row.type="button";row.className="private-contact"+(selectedPrivateUser.toLowerCase()===contact.username.toLowerCase()?" active":"");
+   row.textContent=(contact.displayName||contact.username)+" · @"+contact.username;row.onclick=()=>openPrivateConversation(contact.username);list.append(row);
+  });
+  if(!list.children.length){const empty=document.createElement("div");empty.className="feature-empty";empty.textContent=(data.outgoing||[]).length?"Permintaan teman terkirim. Menunggu diterima.":"Belum ada teman. Cari username anggota untuk memulai.";list.append(empty);}
+  if(selectedPrivateUser)await openPrivateConversation(selectedPrivateUser,false);
+ }catch(error){showFeatureError("privateContactList",error.message);}
+}
+async function sendFriendRequest(){
+ const input=document.getElementById("friendUsernameInput"),target=input.value.trim();if(!target)return;
+ try{const result=await featureRequest("/api/private",{username:currentUsername,target,action:"request"});input.value="";alert(result.result&&result.result.accepted?"Kalian sekarang berteman.":"Permintaan teman berhasil dikirim.");await loadPrivateChat();}
+ catch(error){alert(error.message);}
+}
+async function openPrivateConversation(username,refreshList=true){
+ selectedPrivateUser=username;
+ const header=document.getElementById("privateChatHeader"),box=document.getElementById("privateMessages");
+ header.textContent="Chat dengan @"+username;box.textContent="Memuat pesan...";
+ if(refreshList)loadPrivateChat();
+ try{
+  const data=await featureRequest("/api/private/messages?username="+encodeURIComponent(currentUsername)+"&with="+encodeURIComponent(username));box.innerHTML="";
+  (data.messages||[]).forEach(item=>{
+   const row=document.createElement("div");row.className="private-message"+(item.from.toLowerCase()===currentUsername.toLowerCase()?" own":"");
+   const name=document.createElement("b");name.textContent=item.from.toLowerCase()===currentUsername.toLowerCase()?"Kamu":"@"+item.from;
+   const body=document.createElement("p");body.textContent=item.text;
+   const time=document.createElement("small");time.textContent=new Date(item.createdAt).toLocaleString("id-ID",{hour:"2-digit",minute:"2-digit"});
+   row.append(name,body,time);box.append(row);
+  });
+  if(!box.children.length)box.textContent="Belum ada pesan. Mulai percakapan!";box.scrollTop=box.scrollHeight;
+ }catch(error){box.textContent=error.message;}
+}
+async function sendPrivateMessage(event){
+ event.preventDefault();const input=document.getElementById("privateMessageInput"),text=input.value.trim();
+ if(!selectedPrivateUser||!text)return;
+ try{await featureRequest("/api/private",{username:currentUsername,target:selectedPrivateUser,action:"send",text});input.value="";await openPrivateConversation(selectedPrivateUser,false);}
+ catch(error){alert(error.message);}
+}
+async function readStoryMedia(file){
+ if(!file)return {mediaData:"",mediaType:""};
+ if(!new RegExp("^(image/(jpeg|png|webp)|video/mp4)$").test(file.type))throw new Error("Gunakan JPG, PNG, WebP, atau MP4.");
+ if(file.size>180000)throw new Error("Ukuran media maksimal 180 KB agar database JSON tetap ringan.");
+ const mediaData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Gagal membaca media."));reader.readAsDataURL(file);});
+ return {mediaData,mediaType:file.type};
+}
+async function publishStory(){
+ const button=document.getElementById("storyPublish"),text=document.getElementById("storyTextInput").value.trim(),file=document.getElementById("storyMediaInput").files[0];
+ try{
+  button.disabled=true;button.textContent="Menyimpan...";
+  const media=await readStoryMedia(file);await featureRequest("/api/stories",{username:currentUsername,text,...media});
+  document.getElementById("storyTextInput").value="";document.getElementById("storyMediaInput").value="";
+  document.getElementById("storyMediaName").textContent="Belum ada media";document.getElementById("storyPreview").textContent="Preview story";
+  document.getElementById("storyComposer").hidden=true;await loadStories();
+ }catch(error){alert(error.message);}finally{button.disabled=false;button.textContent="Bagikan story";}
+}
+function renderStoryCard(story){
+ const card=document.createElement("article");card.className="story-card";
+ const author=document.createElement("b");author.textContent="@"+story.username;card.append(author);
+ if(story.text){const copy=document.createElement("p");copy.textContent=story.text;card.append(copy);}
+ if(story.mediaData){const media=story.mediaType==="video/mp4"?document.createElement("video"):document.createElement("img");media.src=story.mediaData;if(media.tagName==="VIDEO")media.controls=true;media.className="story-media";card.append(media);}
+ const time=document.createElement("small");time.textContent=new Date(story.createdAt).toLocaleString("id-ID");card.append(time);return card;
+}
+async function loadStories(){
+ try{
+  const data=await featureRequest("/api/stories"),stories=data.stories||[];
+  const feed=document.getElementById("storyFeed"),strip=document.getElementById("storyStrip");feed.innerHTML="";strip.innerHTML="";
+  stories.slice().reverse().forEach(story=>feed.append(renderStoryCard(story)));
+  const seen=new Set();stories.slice().reverse().forEach(story=>{if(seen.has(story.username))return;seen.add(story.username);const item=renderStoryCard(story);item.classList.add("story-strip-item");strip.append(item);});
+  if(!feed.children.length)feed.textContent="Belum ada story aktif.";if(!strip.children.length)strip.textContent="Belum ada story komunitas.";
+ }catch(error){showFeatureError("storyFeed",error.message);showFeatureError("storyStrip",error.message);}
+}
+</script>
 <script id="rapps-navigation-and-feature-shell">
 (function(){
  const pageIds=["home","chat","privateChat","stories","watch"];
@@ -1852,6 +1942,8 @@ body::before{display:none!important}
   window.scrollTo({top:0,behavior:"smooth"});
   if(id==="watch"&&typeof loadAvailableRooms==="function")loadAvailableRooms();
   if(id==="chat"&&typeof refreshChat==="function")refreshChat();
+  if(id==="privateChat"&&typeof loadPrivateChat==="function")loadPrivateChat();
+  if(id==="stories"&&typeof loadStories==="function")loadStories();
  }
  window.changePage=function(id,button){setPage(id);};
  window.openProfilePage=function(){setPage("profile");};
@@ -1881,14 +1973,15 @@ body::before{display:none!important}
   else if(file.type.startsWith("video/")){const video=document.createElement("video");video.src=URL.createObjectURL(file);video.controls=true;preview.appendChild(video);}
   else preview.textContent="Format media tidak didukung.";
  });
- const storyPublish=document.getElementById("storyPublish");
- if(storyPublish)storyPublish.addEventListener("click",()=>alert("Tampilan Story sudah siap. Worker dan penyimpanan media perlu diperbarui sebelum story bisa dibagikan ke semua anggota."));
+
  const groupSave=document.getElementById("groupCreateSave");
  if(groupSave)groupSave.addEventListener("click",()=>alert("Tampilan Group Chat sudah siap. Worker perlu endpoint grup sebelum grup bisa dibuat dan disimpan."));
  const friendSend=document.getElementById("friendRequestSend");
- if(friendSend)friendSend.addEventListener("click",()=>alert("Tampilan permintaan teman sudah siap. Worker perlu endpoint pertemanan dan autentikasi sebelum chat pribadi aktif."));
+ if(friendSend)friendSend.addEventListener("click",sendFriendRequest);
  const privateForm=document.getElementById("privateMessageForm");
- if(privateForm)privateForm.addEventListener("submit",e=>{e.preventDefault();alert("Chat pribadi menunggu endpoint Worker dan sistem autentikasi akun.");});
+ if(privateForm)privateForm.addEventListener("submit",sendPrivateMessage);
+ const storyPublish=document.getElementById("storyPublish");
+ if(storyPublish)storyPublish.addEventListener("click",publishStory);
  let restore=()=>{const saved=localStorage.getItem("rappsmd_last_page");if(saved)setPage(saved,false);};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restore,{once:true});else restore();
  let touchX=0,touchY=0;
