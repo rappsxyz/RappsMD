@@ -1894,7 +1894,7 @@ async function sendPrivateMessage(event){
 async function readStoryMedia(file){
  if(!file)return {mediaData:"",mediaType:""};
  if(!new RegExp("^(image/(jpeg|png|webp)|video/mp4)$").test(file.type))throw new Error("Gunakan JPG, PNG, WebP, atau MP4.");
- if(file.size>180000)throw new Error("Ukuran media maksimal 180 KB agar database JSON tetap ringan.");
+ if(file.size>28000)throw new Error("Ukuran media maksimal 30 KB agar database JSON tetap ringan.");
  const mediaData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Gagal membaca media."));reader.readAsDataURL(file);});
  return {mediaData,mediaType:file.type};
 }
