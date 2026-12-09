@@ -335,7 +335,7 @@ body::before{display:none!important}
 @media(max-width:560px){.manga-section{padding:13px}.manga-gallery{grid-template-columns:1fr 1fr}.manga-card:first-child{grid-column:1/-1;aspect-ratio:16/9}.manga-card{min-height:125px}}
 </style>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{--text:#f1eaf5}
 body,button,input,textarea{font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 h1,h2,h3,.brand-name,.hero-name,.path{font-family:'Space Grotesk','DM Sans',sans-serif}
@@ -693,7 +693,7 @@ body{background-attachment:scroll!important}
   <div class="manga-gallery">
     <a class="manga-card manga-wide" href="https://cdn.wallpapersafari.com/62/57/W3k9mK.png" target="_blank" rel="noopener"><img src="https://cdn.wallpapersafari.com/62/57/W3k9mK.png" alt="Black and white manga portrait"><span class="manga-caption">01 / INK PORTRAIT</span></a>
     <a class="manga-card" href="https://images.wallpapersden.com/image/download/satoru-gojo-manga-jujutsu-kaisen_bmZmZ2iUmZqaraWkpJRmZ21lrWZlZ2k.jpg" target="_blank" rel="noopener"><img src="https://images.wallpapersden.com/image/download/satoru-gojo-manga-jujutsu-kaisen_bmZmZ2iUmZqaraWkpJRmZ21lrWZlZ2k.jpg" alt="Monochrome manga character portrait"><span class="manga-caption">02 / MONOCHROME</span></a>
-    <a class="manga-card" href="https://cdn.sweezy-wallpapers.com/wallpapers/4f3bacd0-769e-42f6-a373-0a48e7d3f558/my-hero-academia-deku-black-and-white-manga-desktop-wallpaper.jpg" target="_blank" rel="noopener"><img src="https://cdn.sweezy-wallpapers.com/wallpapers/4f3bacd0-769e-42f6-a373-0a48e7d3f558/my-hero-academia-deku-black-and-white-manga-desktop-wallpaper.jpg" alt="Black and white manga illustration"><span class="manga-caption">03 / PANEL STUDY</span></a>
+    <a class="manga-card" href="https://c4.wallpaperflare.com/wallpaper/457/759/my-hero-academia-vigilante-deku-black-and-white-manga-art-wallpaper-preview.jpg" target="_blank" rel="noopener"><img src="https://c4.wallpaperflare.com/wallpaper/457/759/my-hero-academia-vigilante-deku-black-and-white-manga-art-wallpaper-preview.jpg" alt="Black and white manga illustration"><span class="manga-caption">03 / PANEL STUDY</span></a>
   </div>
 </section>
 <div class="section"><h2>System Status</h2><p>Everything is running smoothly.</p>
@@ -1153,7 +1153,31 @@ function startChatPolling(){if(chatPollTimer)clearInterval(chatPollTimer);regist
 /* SOUND NOTIFICATIONS — user enables once; browsers require a tap first */
 let noticeSoundEnabled=false,noticeAudioContext=null;
 let globalChatInitialized=false,lastGlobalMessageKey="",roomChatInitialized=false,lastRoomMessageKey="";
-function refreshLucideIcons(root=document){if(window.lucide&&window.lucide.createIcons){window.lucide.createIcons({root,attrs:{class:"lucide-icon","stroke-width":2}});}}
+function refreshLucideIcons(root=document){
+ const iconPaths={
+  "house":'<path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/>',
+  "messages-square":'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8z"/><path d="M8 10h8M8 14h5"/>',
+  "users":'<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  "circle-plus":'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  "clapperboard":'<path d="M4 4h16v16H4z"/><path d="m4 8 16-4M4 14l16-4M8 4l3 4M16 4l3 4"/>',
+  "refresh-cw":'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/>',
+  "bell-off":'<path d="M10.6 5.2A6 6 0 0 1 18 11v4l2 2H8"/><path d="M4 4l16 16M6 17H4l2-2v-4a6 6 0 0 1 1-3.3M10 21h4"/>',
+  "user-round":'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  "badge-check":'<path d="M12 3 14.2 5l3-.1.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.1L12 22l-2.2-2-3 .1-.9-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.9-2.9 3 .1z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/>',
+  "crown":'<path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Z"/><path d="M4 20h16"/>',
+  "bell":'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>'
+ };
+ if(window.lucide&&window.lucide.createIcons){window.lucide.createIcons({root,attrs:{class:"lucide-icon","stroke-width":2}});return;}
+ (root||document).querySelectorAll("[data-lucide]").forEach(node=>{
+  const name=node.getAttribute("data-lucide"),paths=iconPaths[name];if(!paths)return;
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width","24");svg.setAttribute("height","24");
+  svg.setAttribute("class","lucide-icon inline-icon");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
+  svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","2");
+  svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.innerHTML=paths;
+  node.replaceWith(svg);
+ });
+}
 function toggleNoticeSound(){
  noticeSoundEnabled=!noticeSoundEnabled;
  const button=document.getElementById("noticeSoundButton");
@@ -1895,6 +1919,27 @@ body::before{display:none!important}
   const next=dx<0?index+1:index-1;if(pageIds[next])setPage(pageIds[next]);
  },{passive:true});
 })();
+</script>
+
+
+<style id="rapps-visibility-font-icon-repair">
+/* Typography: loadable display font + readable system fallback. */
+html,body,#app,button,input,textarea,select{font-family:'DM Sans','Space Grotesk',Arial,sans-serif!important}
+h1,h2,h3,h4,h5,h6,.brand-name,.hero-name,.path,.section h2{font-family:'Barlow Condensed','Space Grotesk',Arial,sans-serif!important;font-weight:800!important}
+#app .page,#app .page *{text-rendering:optimizeLegibility}
+#app .page .manga-heading h2,#app .page .manga-heading p,#app .page .manga-kicker{color:#fff!important}
+#app .page .manga-caption{color:#fff!important}
+#app .page .manga-card{background:#171717!important}
+#app .page .manga-card img{display:block;width:100%;height:100%;min-height:150px;object-fit:cover}
+#app svg.lucide-icon,#app svg.inline-icon{display:inline-block!important;flex:0 0 auto!important;visibility:visible!important;opacity:1!important;stroke:currentColor!important;fill:none!important}
+#app .bottom-nav svg.lucide-icon{width:21px!important;height:21px!important}
+#app .page .section h2,#app .page .hero-name,#app .page .tool h3{color:#fff!important}
+#app .page .section>p,#app .page .hero-sub,#app .page .welcome{color:#d0c9c6!important}
+</style>
+<script id="rapps-icon-fallback-init">
+window.addEventListener("load",function(){
+ if(window.refreshLucideIcons)window.refreshLucideIcons(document);
+});
 </script>
 
 </body>
