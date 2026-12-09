@@ -3173,3 +3173,53 @@ html body #app .rapps-icon-shell .material-symbols-outlined.rapps-symbol,
  box-shadow:initial;
 }
 </style>
+
+<style id="rapps-outer-frame-only-correction">
+/* Cancel the previous overly broad stroke rule on all nested components. */
+#app .page .section,
+#app .page .feature-panel,
+#app .page .manga-card,
+#app .page .manga-gallery,
+#app .page .manga-section,
+#app .page .music-box,
+#app .page .process-box,
+#app .page .profile-card,
+#app .page .profile-settings,
+#app .page .profile-options-grid,
+#app .page .status-grid,
+#app .page .status-top,
+#app .page .available-rooms,
+#app .page .room-action-card,
+#app .page .room-chat,
+#app .page .room-controls,
+#app .page .room-host-tools,
+#app .page .room-live-controls,
+#app .page .room-lobby-actions,
+#app .page .watch-box,
+#app .page .youtube-card-body,
+#app .page .chat-layout,
+#app .page .chat-main,
+#app .page .private-add-card,
+#app .page .private-friends-card,
+#app .page .private-requests-card,
+#app .page .private-members-card,
+#app .page .private-chat-main{
+ border:revert!important;
+ box-shadow:revert!important;
+}
+/* Only the large outer containers get a simple black outline. */
+#app .page > .hero,
+#app .page > .manga-section,
+#app .page > .tools-grid,
+#app .page > .chat-layout,
+#app .page > #privateChatPanel,
+#app .page > .watch-box,
+#app .page > .watch-stage,
+#app .page > .music-box,
+#app .page > .profile-grid,
+#app .page > .feature-panel{
+ border:1px solid #242424!important;
+ box-shadow:none!important;
+ border-radius:22px;
+}
+</style>
