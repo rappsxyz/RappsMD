@@ -2938,3 +2938,29 @@ html,body,#app,#app button,#app input,#app textarea,#app select,
  window.addEventListener("load",apply,{once:true});
 })();
 </script>
+
+<style id="rapps-material-symbols-font-fix">
+/* Override the site's global DM Sans rule: Material Symbols must use their own ligature font. */
+#app .material-symbols-outlined.rapps-symbol,
+html body #app .rapps-icon-shell .material-symbols-outlined.rapps-symbol,
+#app .bottom-nav .material-symbols-outlined.rapps-symbol{
+ font-family:"Material Symbols Outlined"!important;
+ font-weight:normal!important;
+ font-style:normal!important;
+ font-feature-settings:"liga"!important;
+ -webkit-font-feature-settings:"liga"!important;
+ letter-spacing:normal!important;
+ text-transform:none!important;
+ font-variant:normal!important;
+}
+#app .rapps-icon-shell{font-size:0!important;line-height:0!important}
+#app .rapps-icon-shell .rapps-symbol{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ font-size:22px!important;line-height:1!important;letter-spacing:normal!important;
+}
+#app .rapps-heading-icon-shell .rapps-symbol{font-size:22px!important}
+#app .rapps-action-icon-shell .rapps-symbol{font-size:18px!important}
+#app .rapps-label-icon-shell .rapps-symbol{font-size:15px!important}
+#app .bottom-nav .rapps-icon-shell{font-size:0!important}
+#app .bottom-nav .rapps-icon-shell .rapps-symbol{font-size:24px!important}
+</style>
