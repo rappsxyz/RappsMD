@@ -1789,3 +1789,17 @@ window.addEventListener("resize",()=>{
  if(title&&count){new MutationObserver(()=>{const match=title.textContent.match(/(\\d+)/);if(match)count.textContent=match[1];}).observe(title,{childList:true,characterData:true,subtree:true});}
 })();
 </script>
+
+<style id="nobar-global-chat-fill-screen">
+/* Isi ruang dari heading Global Chat sampai batas bawah layar. */
+#chat{min-height:calc(100dvh - 95px);display:flex;flex-direction:column}
+#chat .chat-section-head{flex:0 0 auto}
+#chat .chat-layout{flex:1 1 auto;height:auto!important;min-height:0!important;max-height:none!important}
+#chat .chat-main{height:100%;min-height:0!important;max-height:none!important}
+#chat .chat-main .chat-messages{flex:1 1 0;min-height:0;height:auto}
+@media(max-width:700px){
+ #chat{min-height:calc(100dvh - 155px)}
+ #chat .chat-layout{width:calc(100% + 24px);margin-left:-12px;flex:1 1 auto}
+ #chat .chat-main{height:100%;min-height:0!important;border-radius:0 0 15px 15px}
+}
+</style>
