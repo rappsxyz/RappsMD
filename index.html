@@ -1727,3 +1727,20 @@ window.addEventListener("resize",()=>{
  #cinemaMode #cinemaChatPanel .room-chat-form button{padding:6px;font-size:8px}
 }
 </style>
+
+<style id="nobar-global-chat-width">
+/* Global Chat: beri ruang lebih luas pada kolom percakapan. */
+#chat .chat-layout{
+ width:100%;
+ grid-template-columns:minmax(0,1fr) 225px;
+ gap:12px;
+}
+#chat .chat-main{min-width:0;width:100%}
+#chat .chat-main .chat-messages{min-width:0}
+#chat .members{width:100%;min-width:0}
+@media(max-width:800px){
+ #chat .chat-layout{grid-template-columns:minmax(0,1fr)}
+ #chat .chat-main{width:100%}
+ #chat .members{width:100%}
+}
+</style>
