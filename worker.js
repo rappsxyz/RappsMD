@@ -30,7 +30,7 @@ function githubHeaders(env) {
 async function readDatabase(env) {
   const url = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + DB_PATH + "?ref=" + GH_BRANCH;
   const res = await fetch(url, { headers: githubHeaders(env) });
-  if (res.status === 404) return { sha: null, data: { users: [], messages: [], rooms: [] } };
+  if (res.status === 404) return { sha: null, data: { users: [], messages: [], rooms: [], friendships: [], friendRequests: [], privateMessages: [], stories: [] } };
   if (!res.ok) throw new Error("GitHub read failed: " + res.status + " " + await res.text());
   const file = await res.json();
   const raw = atob(file.content.replace(/\n/g, ""));
@@ -39,6 +39,10 @@ async function readDatabase(env) {
   data.users = data.users || [];
   data.messages = data.messages || [];
   data.rooms = data.rooms || [];
+  data.friendships = data.friendships || [];
+  data.friendRequests = data.friendRequests || [];
+  data.privateMessages = data.privateMessages || [];
+  data.stories = data.stories || [];
   return { sha: file.sha, data };
 }
 
@@ -259,6 +263,91 @@ export default {
         return json({ ok: true, message: messages[messages.length - 1] });
       }
 
+
+      if (url.pathname === "/api/private" && request.method === "GET") {
+        const username = cleanUsername(url.searchParams.get("username"));
+        if (!username) return json({ error: "Username tidak valid." }, 400);
+        const { data } = await readDatabase(env);
+        const key = username.toLowerCase();
+        const contacts = (data.friendships || []).filter(item => item.users.includes(key)).map(item => {
+          const other = item.users.find(name => name !== key);
+          const user = (data.users || []).find(u => String(u.username).toLowerCase() === other);
+          return { username: user ? user.username : other, displayName: user && user.displayName || (user ? user.username : other) };
+        });
+        const incoming = (data.friendRequests || []).filter(item => item.to.toLowerCase() === key && item.status === "pending");
+        const outgoing = (data.friendRequests || []).filter(item => item.from.toLowerCase() === key && item.status === "pending");
+        return json({ ok: true, contacts, incoming, outgoing });
+      }
+      if (url.pathname === "/api/private/messages" && request.method === "GET") {
+        const username = cleanUsername(url.searchParams.get("username"));
+        const withUser = cleanUsername(url.searchParams.get("with"));
+        if (!username || !withUser || username.toLowerCase() === withUser.toLowerCase()) return json({ error: "Username tidak valid." }, 400);
+        const pair = [username.toLowerCase(), withUser.toLowerCase()].sort();
+        const { data } = await readDatabase(env);
+        const allowed = (data.friendships || []).some(item => item.users.slice().sort().join("|") === pair.join("|"));
+        if (!allowed) return json({ error: "Kalian belum berteman." }, 403);
+        const messages = (data.privateMessages || []).filter(item => [item.from.toLowerCase(), item.to.toLowerCase()].sort().join("|") === pair.join("|")).slice(-100);
+        return json({ ok: true, messages });
+      }
+      if (url.pathname === "/api/private" && request.method === "POST") {
+        const body = await request.json();
+        const username = cleanUsername(body.username), target = cleanUsername(body.target), action = String(body.action || "");
+        if (!username || !target || username.toLowerCase() === target.toLowerCase()) return json({ error: "Username tujuan tidak valid." }, 400);
+        const result = await mutate(env, db => {
+          db.users = db.users || []; db.friendships = db.friendships || [];
+          db.friendRequests = db.friendRequests || []; db.privateMessages = db.privateMessages || [];
+          const sender = db.users.find(u => String(u.username).toLowerCase() === username.toLowerCase());
+          const recipient = db.users.find(u => String(u.username).toLowerCase() === target.toLowerCase());
+          if (!sender || !recipient) throw new Error("USER_NOT_FOUND");
+          const pair = [username.toLowerCase(), target.toLowerCase()].sort();
+          const isFriend = () => db.friendships.some(item => item.users.slice().sort().join("|") === pair.join("|"));
+          if (action === "request") {
+            if (isFriend()) throw new Error("ALREADY_FRIENDS");
+            const existing = db.friendRequests.find(item => item.status === "pending" && item.from.toLowerCase() === username.toLowerCase() && item.to.toLowerCase() === target.toLowerCase());
+            if (existing) throw new Error("REQUEST_EXISTS");
+            const reverse = db.friendRequests.find(item => item.status === "pending" && item.from.toLowerCase() === target.toLowerCase() && item.to.toLowerCase() === username.toLowerCase());
+            if (reverse) { reverse.status = "accepted"; db.friendships.push({ users: pair, createdAt: new Date().toISOString() }); return { accepted: true }; }
+            db.friendRequests.push({ from: sender.username, to: recipient.username, status: "pending", createdAt: new Date().toISOString() });
+            db.friendRequests = db.friendRequests.slice(-300); return { requested: true };
+          }
+          if (action === "accept") {
+            const req = db.friendRequests.find(item => item.status === "pending" && item.from.toLowerCase() === target.toLowerCase() && item.to.toLowerCase() === username.toLowerCase());
+            if (!req) throw new Error("REQUEST_NOT_FOUND");
+            req.status = "accepted"; db.friendships.push({ users: pair, createdAt: new Date().toISOString() }); return { accepted: true };
+          }
+          if (action === "send") {
+            if (!isFriend()) throw new Error("NOT_FRIENDS");
+            const message = typeof body.text === "string" ? body.text.trim() : "";
+            if (!message || message.length > 1000) throw new Error("MESSAGE_INVALID");
+            const item = { from: sender.username, to: recipient.username, text: message, createdAt: new Date().toISOString() };
+            db.privateMessages.push(item); db.privateMessages = db.privateMessages.slice(-1000); return item;
+          }
+          throw new Error("ACTION_INVALID");
+        });
+        return json({ ok: true, result: result.result });
+      }
+      if (url.pathname === "/api/stories" && request.method === "GET") {
+        const { data } = await readDatabase(env), now = Date.now();
+        return json({ ok: true, stories: (data.stories || []).filter(item => new Date(item.expiresAt).getTime() > now).slice(-100) });
+      }
+      if (url.pathname === "/api/stories" && request.method === "POST") {
+        const body = await request.json(), username = cleanUsername(body.username);
+        const text = typeof body.text === "string" ? body.text.trim().slice(0, 500) : "";
+        const mediaData = typeof body.mediaData === "string" ? body.mediaData : "";
+        const mediaType = String(body.mediaType || "");
+        if (!username || (!text && !mediaData)) return json({ error: "Isi story atau pilih media terlebih dahulu." }, 400);
+        if (mediaData && (!new RegExp("^data:(image/(jpeg|png|webp)|video/mp4);base64,[A-Za-z0-9+/=]+$").test(mediaData) || mediaData.length > 260000)) return json({ error: "Media terlalu besar atau format tidak didukung. Maksimal sekitar 180 KB." }, 400);
+        if (mediaData && !["image/jpeg","image/png","image/webp","video/mp4"].includes(mediaType)) return json({ error: "Format media tidak didukung." }, 400);
+        const result = await mutate(env, db => {
+          db.users = db.users || [];
+          if (!db.users.some(u => String(u.username).toLowerCase() === username.toLowerCase())) throw new Error("USER_NOT_FOUND");
+          db.stories = (db.stories || []).filter(item => new Date(item.expiresAt).getTime() > Date.now());
+          const story = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), username, text, mediaData, mediaType, createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 86400000).toISOString() };
+          db.stories.push(story); db.stories = db.stories.slice(-100); return story;
+        });
+        return json({ ok: true, story: result.result });
+      }
+
       if (url.pathname === "/api/rooms" && request.method === "GET") {
         const code = cleanCode(url.searchParams.get("code"));
         const { data } = await readDatabase(env);
@@ -408,13 +497,17 @@ export default {
       const status = message === "ROOM_NOT_FOUND" || message === "USER_NOT_FOUND" ? 404 :
         message === "NOT_ROOM_MEMBER" || message === "HOST_ONLY" || message === "DEVELOPER_ONLY" ? 403 :
         message === "VIDEO_INVALID" || message === "NO_VIDEO" || message === "MESSAGE_INVALID" || message === "ACTION_INVALID" ? 400 :
-        message === "ROOM_CLOSED" ? 410 : 500;
+        message === "ROOM_CLOSED" ? 410 : message === "ALREADY_FRIENDS" || message === "REQUEST_EXISTS" || message === "MESSAGE_INVALID" || message === "ACTION_INVALID" ? 400 : message === "REQUEST_NOT_FOUND" || message === "USER_NOT_FOUND" ? 404 : message === "NOT_FRIENDS" ? 403 : 500;
       return json({ error: message === "ROOM_NOT_FOUND" ? "Room tidak ditemukan." :
         message === "USER_NOT_FOUND" ? "Pengguna tidak ditemukan." :
         message === "NOT_ROOM_MEMBER" ? "Gabung room dulu." :
         message === "HOST_ONLY" ? "Hanya host yang bisa mengatur video." :
         message === "DEVELOPER_ONLY" ? "Pengaturan border dan centang hanya untuk developer." :
         message === "ROOM_CLOSED" ? "Room sudah ditutup." :
+        message === "ALREADY_FRIENDS" ? "Kalian sudah berteman." :
+        message === "REQUEST_EXISTS" ? "Permintaan sudah dikirim." :
+        message === "REQUEST_NOT_FOUND" ? "Permintaan teman tidak ditemukan." :
+        message === "NOT_FRIENDS" ? "Tambahkan sebagai teman sebelum mengirim pesan." :
         message === "VIDEO_INVALID" ? "Video tidak valid." :
         message === "NO_VIDEO" ? "Belum ada video di room." :
         message === "MESSAGE_INVALID" ? "Pesan kosong atau terlalu panjang." :
