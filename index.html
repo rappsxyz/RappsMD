@@ -2441,3 +2441,16 @@ window.addEventListener("load",function(){
  if(reset)reset.addEventListener("click",()=>{color.value="purple";mode.value="dark";apply(true);});
 })();
 </script>
+
+<style id="rapps-personal-background-palette">
+body:has(#app[data-personal-mode="dark"]){background-attachment:fixed!important;background-size:cover!important}
+body:has(#app[data-personal-mode="dark"][data-personal-color="purple"]){background-image:radial-gradient(ellipse at top,#32104b 0%,#100819 48%,#07050c 100%)!important;background-color:#07050c!important}
+body:has(#app[data-personal-mode="dark"][data-personal-color="blue"]){background-image:radial-gradient(ellipse at top,#102b55 0%,#0a1428 50%,#050914 100%)!important;background-color:#050914!important}
+body:has(#app[data-personal-mode="dark"][data-personal-color="cyan"]){background-image:radial-gradient(ellipse at top,#06434a 0%,#0a2026 50%,#050d12 100%)!important;background-color:#050d12!important}
+body:has(#app[data-personal-mode="dark"][data-personal-color="green"]){background-image:radial-gradient(ellipse at top,#10432f 0%,#0b2018 50%,#050d09 100%)!important;background-color:#050d09!important}
+body:has(#app[data-personal-mode="dark"][data-personal-color="red"]){background-image:radial-gradient(ellipse at top,#501a27 0%,#241017 50%,#0c070a 100%)!important;background-color:#0c070a!important}
+body:has(#app[data-personal-mode="dark"][data-personal-color="pink"]){background-image:radial-gradient(ellipse at top,#4a173d 0%,#241020 50%,#0c070d 100%)!important;background-color:#0c070d!important}
+body:has(#app[data-personal-mode="dark"][data-personal-color="orange"]){background-image:radial-gradient(ellipse at top,#563016 0%,#26180e 50%,#0c0906 100%)!important;background-color:#0c0906!important}
+body:has(#app[data-personal-mode="dark"][data-personal-color="mono"]){background-image:radial-gradient(ellipse at top,#343943 0%,#181b22 50%,#08090c 100%)!important;background-color:#08090c!important}
+body:has(#app[data-personal-mode="light"]){background:#edf1f7!important;background-image:linear-gradient(145deg,#f8faff,#e7ecf5)!important;background-attachment:fixed!important}
+</style>
