@@ -1942,6 +1942,50 @@ window.addEventListener("load",function(){
 });
 </script>
 
+
+<style id="rapps-neumorphism-readable-fix">
+/* Light neumorphism: dark text on light surfaces */
+#app,#app .content,#app .page{color:#263044!important}
+#app .page h1,#app .page h2,#app .page h3,#app .page h4,
+#app .page p,#app .page label,#app .page strong,#app .page small,
+#app .page li,#app .page b,#app .page .section,
+#app .page .room-info,#app .page .room-chat-head,#app .page .room-lobby-head,
+#app .page .room-action-card h3,#app .page .status-top,#app .page .music-info,
+#app .page .profile-card,#app .page .member-name,#app .page .chat-system-note{
+ color:#263044!important;
+}
+#app .page p,#app .page small,#app .page .muted,#app .page .message-time,
+#app .page .room-chat-time,#app .page .watch-status,#app .page .room-list-empty{
+ color:#657087!important;
+}
+#app .page svg.ui-icon,#app .page svg.lucide-icon,
+#app .page i[data-lucide],#app .page [data-lucide]{
+ color:#59657c!important;stroke:#59657c!important;opacity:1!important;visibility:visible!important;
+}
+#app .bottom-nav button.active,#app .bottom-nav button.active *,
+#app .chat-send,#app .chat-send *,#app .login-button,#app .login-button *,
+#app .soft-action,#app .soft-action *,#app .profile-save,#app .profile-save *,
+#app .execute,#app .execute *{color:#fff!important;stroke:#fff!important}
+#app .message-bubble,#app .message-bubble *,
+#app .room-chat-bubble,#app .room-chat-bubble *{color:#33405a!important}
+#app .profile-chip,#app .badge{color:#6554c5!important}
+#app .vip-label,#app .verified-check{color:#fff!important}
+#app .manga-heading h2,#app .manga-heading p,#app .manga-kicker,#app .manga-stamp{color:#fff!important}
+#app .profile-menu button{color:#34405a!important}
+#app input,#app textarea,#app select{color:#263044!important}
+#app input::placeholder,#app textarea::placeholder{color:#7b8497!important;opacity:1!important}
+</style>
+<script id="rapps-manga-image-fallback">
+(function(){
+ const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#e9e5dc"/><path d="M0 0h800v600H0z" fill="none" stroke="#171717" stroke-width="18"/><path d="M70 500 250 90l170 410 130-300 180 300" fill="none" stroke="#171717" stroke-width="14"/><circle cx="400" cy="245" r="95" fill="#fff" stroke="#171717" stroke-width="12"/><path d="M350 230q50-45 100 0M360 285q40 35 80 0" fill="none" stroke="#171717" stroke-width="12"/><text x="400" y="555" font-family="sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#171717">MANGA PANEL</text></svg>');
+ document.querySelectorAll('.manga-card img').forEach(function(img){
+  function replace(){if(img.dataset.fallbackApplied)return;img.dataset.fallbackApplied='1';img.src=fallback;img.alt='Manga placeholder illustration';}
+  img.addEventListener('error',replace,{once:true});
+  if(img.complete&&img.naturalWidth===0)replace();
+ });
+})();
+</script>
+
 </body>
 </html>
 
