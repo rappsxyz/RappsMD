@@ -2703,3 +2703,32 @@ html{scroll-behavior:auto!important}
  .page.active{animation:none!important}
 }
 </style>
+
+
+<style id="rapps-font-final-reset">
+/* Restore the original site font for all normal content. */
+html,body,#app,#app button,#app input,#app textarea,#app select,
+#app .page,#app .page :is(p,span,small,label,strong,b,a,li,div),
+#app .topbar,#app .bottom-nav,#app .profile-menu{
+ font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
+ font-weight:400;
+ letter-spacing:normal;
+}
+/* Display font is reserved for actual page titles, not card labels or body copy. */
+#app .page .section > h2,
+#app .page h2.section-title,
+#app .page #pageName{
+ font-family:'Luckiest Guy',cursive!important;
+ font-weight:400!important;
+ letter-spacing:.02em!important;
+}
+/* Keep compact headings and component labels in the original font. */
+#app .page :is(h1,h2,h3,h4,h5,h6,.hero-name,.manga-heading h2,.login-box h1){
+ font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
+ font-weight:700!important;
+ letter-spacing:normal!important;
+}
+#app .page :is(input,textarea,select)::placeholder{
+ font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;
+}
+</style>
