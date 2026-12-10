@@ -1962,8 +1962,16 @@ async function readStoryMedia(file){
  const mediaData=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Gagal membaca media."));reader.readAsDataURL(file);});
  return {mediaData,mediaType:file.type};
 }
-document.getElementById("friendRequestOpen")?.addEventListener("click",()=>{
- const box=document.getElementById("privateIncomingRequests");if(box)box.hidden=!box.hidden;
+document.getElementById("friendRequestOpen")?.addEventListener("click",async()=>{
+ const box=document.getElementById("privateIncomingRequests");
+ const button=document.getElementById("friendRequestOpen");
+ if(!box)return;
+ if(!box.hidden){box.hidden=true;button?.setAttribute("aria-expanded","false");return;}
+ box.hidden=false;
+ box.innerHTML='<div class="feature-empty">Memuat permintaan...</div>';
+ button?.setAttribute("aria-expanded","true");
+ await loadPrivateChat();
+ box.hidden=false;
 });
 document.getElementById("friendRequestSend")?.addEventListener("click",sendFriendRequest);
 document.getElementById("privateMessageForm")?.addEventListener("submit",sendPrivateMessage);
@@ -3222,4 +3230,36 @@ html body #app .rapps-icon-shell .material-symbols-outlined.rapps-symbol,
  box-shadow:none!important;
  border-radius:22px;
 }
+</style>
+
+
+<style id="rapps-cupertino-friend-request-fix">
+/* Fix dropdown anchor: request list must open directly beneath its own button. */
+#app .page .private-requests-card{
+ position:relative!important;
+ overflow:visible!important;
+}
+#app .page #privateIncomingRequests{
+ position:absolute!important;
+ top:calc(100% + 8px)!important;
+ right:0!important;
+ left:auto!important;
+ z-index:10020!important;
+ width:min(300px,calc(100vw - 42px))!important;
+ max-height:min(48vh,360px)!important;
+ overflow-y:auto!important;
+ margin:0!important;
+ padding:12px!important;
+ background:#fff!important;
+ color:#111114!important;
+ border:1px solid #d7d7df!important;
+ border-radius:16px!important;
+ box-shadow:0 14px 38px rgba(0,0,0,.18)!important;
+}
+#app .page #privateIncomingRequests[hidden]{display:none!important}
+#app .page #privateIncomingRequests .private-incoming-row{color:#111114!important;border-bottom:1px solid #e7e7ec!important}
+#app .page #privateIncomingRequests .private-incoming-row span{color:#111114!important;font-weight:600}
+#app .page #privateIncomingRequests .private-incoming-row button{background:#007aff!important;color:#fff!important;border:0!important;border-radius:10px!important;padding:8px 13px!important}
+#app .page #privateIncomingRequests .feature-empty{color:#62626a!important}
+#app .page .private-requests-trigger{cursor:pointer!important;touch-action:manipulation}
 </style>
