@@ -6,7 +6,9 @@ const MAX_MESSAGES = 500;
 const SKIP_VOTES_REQUIRED = 10;
 
 const cors = {
-  "Access-Control-Allow-Origin": "https://rappsxyz.github.io",
+  // Public frontend is served from both the custom domain and the GitHub Pages URL.
+  // The API does not use browser cookies or credentialed requests.
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type"
 };
