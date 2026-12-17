@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="RAPPSXYZ.ID — official portfolio and digital project hub by Rappsxyz.">
+<meta property="og:title" content="RAPPSXYZ.ID — Official Digital Portfolio">
+<meta property="og:description" content="Independent Developer. Building digital experiences with code, design, and AI.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://rappsxyz.my.id/">
+<title>RAPPSXYZ.ID — Official Portfolio</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#111;--panel2:#151515;--line:rgba(255,255,255,.1);--muted:#929292;--text:#f5f5f5;--soft:#c9c9c9;--max:1480px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.grain{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}.wrap{width:min(var(--max),calc(100% - 9vw));margin:auto}.topbar{position:fixed;z-index:20;top:0;left:0;right:0;border-bottom:1px solid transparent;transition:.35s;background:linear-gradient(180deg,rgba(9,9,9,.86),rgba(9,9,9,.35));backdrop-filter:blur(16px)}.topbar.scrolled{border-color:var(--line);background:rgba(9,9,9,.88)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.015em;font-size:22px}.brand span{color:#888}.brand span{color:#888}.navlinks{display:flex;gap:34px;align-items:center;font-size:13px;color:#b5b5b5}.navlinks a{transition:color .2s}.navlinks a:hover{color:#fff}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:11px;font-weight:650;transition:transform .25s,border-color .25s,background .25s}.nav-cta:hover,.btn:hover{transform:translateY(-3px);border-color:#888}.btn.primary{background:#f3f3f3;color:#080808;border-color:#f3f3f3}.btn.primary:hover{background:#d7d7d7}.menu-btn{display:none;background:none;color:white;border:1px solid var(--line);border-radius:50%;width:42px;height:42px}.hero{min-height:auto;display:flex;align-items:center;position:relative;padding:126px 0 42px;isolation:isolate} .hero:before{display:none;content:"";position:absolute;width:620px;height:620px;right:-140px;top:100px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.11),rgba(255,255,255,.025) 38%,transparent 70%);filter:blur(12px);z-index:-1;animation:drift 9s ease-in-out infinite alternate}.hero-grid{display:grid;grid-template-columns:minmax(0,900px);align-items:center;gap:0}.eyebrow{display:flex;align-items:center;gap:11px;color:#a4a4a4;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.eyebrow:before{content:"";width:28px;height:1px;background:#aaa}.hero h1{font-family:"Anton",Impact,sans-serif;font-size:clamp(46px,7vw,88px);letter-spacing:.005em;line-height:1.13;margin:32px 0 32px;font-weight:400;text-transform:uppercase}.hero h1 .outline{display:inline-block;margin:.015em 0 .035em;line-height:1.08;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.65)}.hero-copy{max-width:760px;color:#a5a5a5;font-size:16px;line-height:2.35;letter-spacing:.018em}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:42px}.hero-meta{display:flex;gap:30px;margin-top:22px;color:#858585;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.hero-meta strong{display:block;color:#eee;font-size:13px;letter-spacing:0;margin-top:5px}.orbit-stage{display:none}.orbit{position:absolute;width:340px;height:340px;border:1px solid rgba(255,255,255,.13);border-radius:50%;transform:rotateX(66deg) rotateZ(-25deg);animation:orbit 18s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.09);border-radius:50%;inset:28px}.orbit:after{inset:65px}.core{width:190px;height:190px;border:1px solid rgba(255,255,255,.22);border-radius:42px;display:grid;place-items:center;transform:rotate(-12deg);background:linear-gradient(145deg,#242424,#090909 65%);box-shadow:0 35px 100px rgba(0,0,0,.8),inset 0 1px rgba(255,255,255,.22);animation:float 5.5s ease-in-out infinite}.core-mark{font-size:70px;font-weight:900;letter-spacing:-.13em;transform:rotate(12deg);text-shadow:0 8px 35px rgba(255,255,255,.16)}.orbit-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#eee;box-shadow:0 0 24px rgba(255,255,255,.7);top:77px;right:75px}.float-label{position:absolute;padding:9px 13px;border:1px solid var(--line);background:rgba(18,18,18,.75);backdrop-filter:blur(12px);border-radius:9px;font-size:10px;letter-spacing:.12em;color:#bdbdbd;text-transform:uppercase}.fl-one{top:70px;left:8px;animation:float 6s ease-in-out infinite}.fl-two{right:0;bottom:95px;animation:float 7s ease-in-out infinite reverse}.fl-three{left:30px;bottom:45px;animation:float 5s ease-in-out infinite .7s}.scroll-hint{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);color:#777;font-size:10px;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px}.scroll-hint:before{content:"";height:1px;width:35px;background:#555}
+section{padding:clamp(48px,5vw,76px) 0;position:relative}.section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:18px}.kicker{color:#858585;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.section-title{font-size:clamp(38px,5.5vw,72px);letter-spacing:-.055em;line-height:1.05;margin:3px 0 0;text-transform:uppercase}.section-note{max-width:300px;color:#888;font-size:13px;line-height:1.8}.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} .project-card{position:relative;min-height:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#171717,#0c0c0c);padding:26px;display:flex;flex-direction:column;justify-content:center;transition:transform .35s,border-color .35s}.project-card:hover{transform:translateY(-7px);border-color:rgba(255,255,255,.35)}.project-visual{height:170px;border:1px solid rgba(255,255,255,.1);border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#333,#121212 65%)}.project-visual:before{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 45px rgba(255,255,255,.02)}.project-logo{z-index:1;font-size:48px;font-weight:900;letter-spacing:-.12em}.project-logo.am{font-size:54px;letter-spacing:-.15em}.project-info{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0}.project-type{color:#858585;text-transform:uppercase;letter-spacing:.15em;font-size:10px}.project-info h3{font-size:22px;letter-spacing:-.025em;line-height:1.5;margin:16px 0 12px;text-transform:uppercase}.project-info p{font-size:13px;color:#999;margin:0;line-height:1.9}.project-link{flex-shrink:0;white-space:nowrap;padding:7px 11px;font-size:10px}.project-status{flex-shrink:0;color:#777;font-size:9px;letter-spacing:.13em;border:1px solid var(--line);border-radius:999px;padding:6px 9px}.arrow-circle{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex-shrink:0;transition:.25s}.project-card:hover .arrow-circle{background:#eee;color:#080808;transform:rotate(-45deg)}.project-card.featured{grid-column:auto;min-height:0;display:flex;align-items:center;gap:0}.project-card.featured .project-visual{display:none}.project-card.featured .project-info{display:flex}.project-card.featured .project-info h3{font-size:22px;line-height:1.5}.project-card.featured .project-info p{max-width:420px;line-height:1.9}.project-card.featured .arrow-circle{display:none}
+.about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:80px;align-items:start}.about-mark{font-size:clamp(80px,13vw,150px);font-weight:900;letter-spacing:-.14em;line-height:.8;color:#333}.about-text h3{font-size:clamp(28px,4vw,46px);letter-spacing:-.035em;line-height:1.35;margin:22px 0 30px;text-transform:uppercase}.about-text p{color:#999;max-width:720px;line-height:2.05;font-size:14px;margin:0 0 12px;letter-spacing:.012em}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px}.value{border-top:1px solid var(--line);padding-top:16px}.value b{font-size:12px}.value span{display:block;color:#777;font-size:11px;margin-top:6px}
+.stack{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:35px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.stack span{font-size:12px;color:#858585;letter-spacing:.12em;text-transform:uppercase}
+.contact-panel{border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:clamp(30px,6vw,70px);background:radial-gradient(circle at 100% 0,rgba(255,255,255,.09),transparent 42%),#101010;display:flex;align-items:end;justify-content:space-between;gap:30px}.contact-panel h2{font-size:clamp(42px,7vw,82px);letter-spacing:-.045em;line-height:1.12;margin:22px 0 28px;text-transform:uppercase}.contact-panel p{color:#929292;font-size:14px;max-width:500px;line-height:2;letter-spacing:.012em}.footer{padding:35px 0 45px;border-top:1px solid var(--line);margin-top:100px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#777;font-size:11px}.footer-brand{color:#eee;font-weight:800;letter-spacing:-.04em;font-size:15px}.backtop{border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:#ddd}
+.reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0) scale(1)}.delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-16px) rotate(-9deg)}}@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-35px,28px,0) scale(1.08)}}@keyframes orbit{to{transform:rotateX(66deg) rotateZ(335deg)}}
+@media(max-width:800px){.wrap{width:calc(100% - 36px)}.nav{height:66px}.navlinks{display:none;position:absolute;top:66px;left:18px;right:18px;padding:20px;background:#111;border:1px solid var(--line);border-radius:14px;flex-direction:column;align-items:stretch;gap:18px}.navlinks.open{display:flex}.navlinks a{padding:5px}.nav-cta{display:none}.menu-btn{display:grid;place-items:center}.hero{min-height:auto;padding:104px 0 36px}.hero-grid{grid-template-columns:1fr;gap:0}.hero h1{font-size:clamp(42px,11.8vw,68px);line-height:1.13;margin:26px 0 30px;font-family:"Anton",Impact,sans-serif;font-weight:400}.hero-copy{font-size:14px;line-height:2.25}.hero-meta{margin-top:20px}.orbit-stage{display:none}.orbit{width:250px;height:250px}.core{width:145px;height:145px;border-radius:32px}.core-mark{font-size:55px}.float-label{font-size:8px}.fl-one{top:30px}.fl-two{bottom:45px}.fl-three{bottom:15px}.scroll-hint{display:none}section{padding:46px 0}.section-head{display:block;margin-bottom:16px}.section-note{margin-top:6px}.project-grid{grid-template-columns:1fr}.project-card,.project-card.featured{grid-column:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:22px}.project-card.featured .project-visual{display:none}.project-card.featured .project-info{order:1;display:flex}.project-card.featured .project-info h3{font-size:21px;line-height:1.5}.project-card.featured .arrow-circle{display:none}.about-grid{grid-template-columns:1fr;gap:45px}.about-mark{font-size:100px}.values{grid-template-columns:1fr;gap:20px}.contact-panel{display:block;padding:32px 24px}.contact-panel .btn{margin-top:24px}.footer{margin-top:65px}.footer-inner{flex-wrap:wrap}.hero-meta{gap:20px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+/* Display typography: headings and title-like labels only; body copy stays unchanged. */
+.section-title,.project-info h3,.project-card.featured .project-info h3,.about-text h3,.contact-panel h2,.kicker,.project-type{
+  font-family:"Anton",Impact,sans-serif;
+  font-weight:400;
+  letter-spacing:.015em;
+}
+
+/* Chibi jelly companion */
+.welcome-buddy{position:fixed;z-index:30;top:82px;right:13px;width:170px;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;opacity:1;transition:left .85s cubic-bezier(.2,.8,.2,1),right .85s cubic-bezier(.2,.8,.2,1),top .6s,bottom .6s}
+.buddy-talk{position:relative;width:max-content;max-width:205px;margin:0 5px 12px 0;padding:10px 13px 12px;border:1px solid #ffffff30;border-radius:17px 17px 5px 17px;background:linear-gradient(145deg,#242329f5,#09090cf5);color:#fff;font-size:11px;font-weight:550;line-height:1.55;box-shadow:0 12px 32px #0009,inset 0 1px 0 #ffffff20;opacity:0;transform:translateY(12px) scale(.82);transform-origin:bottom right;transition:opacity .25s,transform .42s cubic-bezier(.16,1.5,.3,1);backdrop-filter:blur(12px)}
+.buddy-talk:after{content:"";position:absolute;right:17px;bottom:-7px;width:12px;height:12px;background:#111;border-right:1px solid #ffffff30;border-bottom:1px solid #ffffff30;transform:rotate(45deg)}
+.buddy-talk:before{content:"✦";position:absolute;left:-8px;top:-10px;color:#fff;font-size:16px;text-shadow:0 0 12px #fff}
+.buddy-talk .buddy-label{display:flex;align-items:center;gap:5px;margin-bottom:5px;color:#aaa;font-size:8px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.buddy-talk .buddy-label:before{content:"";width:6px;height:6px;border-radius:50%;background:#bcb8c5;box-shadow:0 0 8px #fff8}
+.welcome-buddy.talking .buddy-talk{opacity:1;transform:translateY(0) scale(1)}
+.buddy-button{pointer-events:auto;position:relative;width:94px;height:105px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 9px 12px #0008);transform-origin:50% 88%;animation:chibi-idle 3.2s ease-in-out infinite}
+.buddy-button:focus-visible{outline:2px solid #fff;outline-offset:5px;border-radius:40%}
+.buddy-head{position:absolute;z-index:3;top:5px;left:12px;width:70px;height:65px;border:2px solid #242326;border-radius:47% 47% 45% 45%;background:radial-gradient(ellipse at 35% 23%,#fff 0 12%,transparent 34%),linear-gradient(145deg,#fff 5%,#f0edf0 58%,#c8c4ca);box-shadow:inset -6px -5px 0 #bdb9c1,0 3px 0 #777}
+.buddy-head:before{content:"";position:absolute;left:-3px;top:-5px;width:72px;height:27px;border-radius:70% 65% 30% 20%;background:linear-gradient(140deg,#29272c,#080808 70%);clip-path:polygon(0 20%,18% 0,42% 12%,65% 0,100% 18%,88% 75%,72% 53%,56% 82%,38% 54%,20% 90%,12% 58%)}
+.buddy-head:after{content:"";position:absolute;left:7px;bottom:10px;width:9px;height:5px;border-radius:50%;background:#f1a5b1;box-shadow:45px 0 #f1a5b1;opacity:.85}
+.buddy-eye{position:absolute;z-index:2;top:31px;width:8px;height:11px;border-radius:50%;background:#17151a;box-shadow:inset 2px 2px 0 #fff}
+.buddy-eye.left{left:17px}.buddy-eye.right{right:17px}
+.buddy-mouth{position:absolute;z-index:2;left:31px;top:45px;width:8px;height:6px;border-bottom:2px solid #343038;border-radius:50%}
+.buddy-body{position:absolute;z-index:1;left:24px;bottom:2px;width:48px;height:39px;border:2px solid #29272c;border-radius:19px 19px 15px 15px;background:linear-gradient(145deg,#fff,#d4d0d8);box-shadow:inset -5px -4px 0 #aaa6af}
+.buddy-body:after{content:"";position:absolute;left:17px;top:8px;width:10px;height:10px;border-radius:50%;background:#242228;box-shadow:0 0 0 4px #ffffff55}
+.buddy-arm{position:absolute;z-index:4;top:61px;right:5px;width:24px;height:10px;border:2px solid #29272c;border-radius:12px;background:#eee;transform:rotate(-35deg);transform-origin:5px 50%;animation:chibi-wave 2.1s ease-in-out infinite}
+.buddy-foot{position:absolute;z-index:2;bottom:0;width:22px;height:10px;border:2px solid #29272c;border-radius:12px;background:#c9c5cd}
+.buddy-foot.left{left:20px}.buddy-foot.right{right:17px}
+.welcome-buddy.walk .buddy-button{animation:chibi-walk .42s ease-in-out infinite}
+.welcome-buddy.hop .buddy-button{animation:chibi-hop .72s cubic-bezier(.2,.8,.2,1) 2}
+.welcome-buddy.dance .buddy-button{animation:chibi-dance .8s ease-in-out 2}
+.welcome-buddy.peek .buddy-button{animation:chibi-peek .65s cubic-bezier(.2,1.5,.3,1) 2}
+.welcome-buddy.fall .buddy-button{animation:chibi-drop 1.05s cubic-bezier(.22,.8,.25,1) both}
+.welcome-buddy.land .buddy-button{animation:chibi-land .65s cubic-bezier(.2,1.6,.3,1) both}
+.welcome-buddy.fall .buddy-arm{animation:none;transform:rotate(125deg)}
+.welcome-buddy.fall .buddy-mouth{width:9px;height:9px;top:43px;border:2px solid #343038;border-radius:50%}
+.welcome-buddy.grounded{top:auto;bottom:10px;right:auto}
+@keyframes chibi-idle{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}40%{transform:translateY(-5px) rotate(-2deg) scale(1.035,.97)}70%{transform:translateY(0) rotate(2deg) scale(.97,1.04)}}
+@keyframes chibi-wave{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(38deg)}}
+@keyframes chibi-walk{0%,100%{transform:translateY(0) rotate(-5deg) scale(1.04,.96)}25%{transform:translateY(-5px) rotate(5deg) scale(.96,1.05)}50%{transform:translateY(0) rotate(-4deg) scale(1.04,.96)}75%{transform:translateY(-4px) rotate(5deg) scale(.96,1.04)}}
+@keyframes chibi-hop{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-30px) scale(.92,1.1)}65%{transform:translateY(0) scale(1.14,.82)}}
+@keyframes chibi-dance{0%,100%{transform:rotate(0) scale(1,1)}20%{transform:rotate(-18deg) scale(1.08,.92)}45%{transform:rotate(18deg) scale(.92,1.1)}70%{transform:rotate(-12deg) scale(1.1,.9)}}
+@keyframes chibi-peek{0%,100%{transform:translateX(0) scale(1,1)}50%{transform:translateX(-18px) rotate(8deg) scale(1.06,.94)}}
+@keyframes chibi-drop{0%{transform:translateY(0) rotate(0) scale(1,1)}18%{transform:translateY(8px) rotate(-13deg) scale(.95,1.08)}55%{transform:translateY(76vh) rotate(22deg) scale(1.08,.88)}68%{transform:translateY(70vh) rotate(-9deg) scale(1.22,.72)}79%{transform:translateY(76vh) rotate(5deg) scale(.9,1.12)}90%{transform:translateY(73vh) rotate(-3deg) scale(1.06,.94)}100%{transform:translateY(76vh) rotate(0) scale(1,1)}}
+@keyframes chibi-land{0%{transform:scale(1,1)}30%{transform:scale(1.28,.68)}55%{transform:translateY(-15px) scale(.85,1.18)}75%{transform:translateY(0) scale(1.08,.94)}100%{transform:scale(1,1)}}
+@media(max-width:600px){.welcome-buddy{top:76px;right:5px;width:145px}.buddy-talk{max-width:170px;font-size:10px}.buddy-button{transform:scale(.9);transform-origin:bottom right}.welcome-buddy.grounded{top:auto;bottom:7px}}
+@media(prefers-reduced-motion:reduce){.buddy-button,.buddy-arm{animation:none!important}.buddy-talk{opacity:1;transform:none}}
+
+/* Draggable assistant stays at the top-right unless manually moved */
+.welcome-buddy{top:82px!important;right:13px!important;left:auto;bottom:auto!important;transition:none;touch-action:none}
+.welcome-buddy.grounded{top:82px!important;right:13px!important;left:auto;bottom:auto!important}
+.welcome-buddy.dragging .buddy-button{cursor:grabbing;animation:none;transform:scale(1.05,.96)}
+.buddy-button{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:600px){.welcome-buddy{top:76px!important;right:5px!important}.welcome-buddy.grounded{top:76px!important;right:5px!important}}
+
+/* 3D entrance sequence: hidden -> walk in -> stumble -> recover -> walk to rest */
+.welcome-buddy.intro-hidden{opacity:0;visibility:hidden;transform:translate3d(210px,0,0) scale(.72);pointer-events:none}
+.welcome-buddy.intro-enter{visibility:visible;opacity:1;pointer-events:none;animation:buddy-enter-3d 1.45s cubic-bezier(.18,.72,.2,1) both}
+.welcome-buddy.intro-enter .buddy-button{animation:chibi-walk-3d .34s ease-in-out infinite}
+.welcome-buddy.intro-stumble .buddy-button{animation:chibi-stumble-3d .72s cubic-bezier(.2,.8,.25,1) both}
+.welcome-buddy.intro-recover .buddy-button{animation:chibi-recover-3d .58s cubic-bezier(.18,1.4,.35,1) both}
+.welcome-buddy.intro-final-walk{transform:translate3d(-38px,0,0);transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+.welcome-buddy.intro-final-walk .buddy-button{animation:chibi-walk-3d .34s ease-in-out 2}
+.buddy-head{background:radial-gradient(ellipse at 30% 17%,#fff 0 8%,#ffffffa8 17%,transparent 35%),linear-gradient(145deg,#fff 0%,#f4f0f6 38%,#c9c4cf 78%,#aaa5b0 100%);box-shadow:inset 5px 5px 9px #ffffffd9,inset -9px -9px 12px #77727e8c,0 5px 0 #77717d,0 9px 14px #0008;transform:translateZ(18px); }
+.buddy-body{background:radial-gradient(ellipse at 30% 15%,#fff 0 8%,transparent 40%),linear-gradient(145deg,#fff,#e2dee7 52%,#aaa5b0);box-shadow:inset 5px 4px 8px #ffffffd9,inset -7px -7px 10px #77727e99,0 5px 0 #77717d,0 8px 10px #0007;transform:perspective(120px) rotateX(-8deg) translateZ(8px)}
+.buddy-arm,.buddy-foot{background:linear-gradient(145deg,#fff,#c9c5ce 75%,#96919d);box-shadow:inset 2px 2px 4px #fff,0 3px 0 #77717d,0 5px 6px #0006}
+.buddy-button{perspective:500px;transform-style:preserve-3d;filter:drop-shadow(0 13px 9px #0009)}
+.buddy-head:before{box-shadow:inset 0 3px 4px #ffffff24,0 3px 4px #0008}
+@keyframes buddy-enter-3d{0%{opacity:0;transform:translate3d(210px,0,0) rotateY(-32deg) scale(.72)}65%{opacity:1;transform:translate3d(-12px,-5px,0) rotateY(10deg) scale(1.06)}82%{transform:translate3d(5px,0,0) rotateY(-5deg) scale(.97)}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1)}}
+@keyframes chibi-walk-3d{0%,100%{transform:translateY(0) rotateY(-8deg) rotateZ(-5deg) scale(1.03,.97)}25%{transform:translateY(-7px) rotateY(8deg) rotateZ(5deg) scale(.96,1.05)}50%{transform:translateY(0) rotateY(-7deg) rotateZ(-5deg) scale(1.04,.96)}75%{transform:translateY(-6px) rotateY(8deg) rotateZ(5deg) scale(.96,1.04)}}
+@keyframes chibi-stumble-3d{0%{transform:rotateZ(0) rotateY(0) translateY(0) scale(1)}22%{transform:rotateZ(-20deg) rotateY(20deg) translateY(-7px) scale(1.08,.92)}58%{transform:rotateZ(78deg) rotateY(28deg) translateY(13px) scale(1.08,.76)}78%{transform:rotateZ(66deg) translateY(14px) scale(1.15,.72)}100%{transform:rotateZ(72deg) translateY(12px) scale(1.12,.75)}}
+@keyframes chibi-recover-3d{0%{transform:rotateZ(72deg) translateY(12px) scale(1.12,.75)}48%{transform:rotateZ(-12deg) translateY(-14px) scale(.82,1.18)}72%{transform:rotateZ(5deg) translateY(2px) scale(1.12,.9)}100%{transform:rotateZ(0) translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.welcome-buddy.intro-hidden{opacity:1;visibility:visible;transform:none}.welcome-buddy.intro-enter{animation:none}.welcome-buddy.intro-enter .buddy-button,.welcome-buddy.intro-stumble .buddy-button,.welcome-buddy.intro-recover .buddy-button,.welcome-buddy.intro-final-walk .buddy-button{animation:none}}
+
+
+/* Happy human-like walk: turn into profile and animate alternating limbs */
+.welcome-buddy.walk .buddy-button,
+.welcome-buddy.intro-enter .buddy-button,
+.welcome-buddy.intro-final-walk .buddy-button{
+  animation:chibi-happy-stride .42s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+.welcome-buddy.walk .buddy-head,
+.welcome-buddy.intro-enter .buddy-head,
+.welcome-buddy.intro-final-walk .buddy-head{transform:rotateY(-58deg) translateZ(5px)}
+.welcome-buddy.walk .buddy-eye.right,
+.welcome-buddy.intro-enter .buddy-eye.right,
+.welcome-buddy.intro-final-walk .buddy-eye.right{opacity:0}
+.welcome-buddy.walk .buddy-eye.left,
+.welcome-buddy.intro-enter .buddy-eye.left,
+.welcome-buddy.intro-final-walk .buddy-eye.left{left:25px;top:31px;width:7px;height:10px}
+.welcome-buddy.walk .buddy-mouth,
+.welcome-buddy.intro-enter .buddy-mouth,
+.welcome-buddy.intro-final-walk .buddy-mouth{left:17px;top:45px;width:8px;height:5px;border-bottom-width:2px}
+.welcome-buddy.walk .buddy-arm,
+.welcome-buddy.intro-enter .buddy-arm,
+.welcome-buddy.intro-final-walk .buddy-arm{animation:happy-arm-swing .42s ease-in-out infinite;transform-origin:5px 50%}
+.welcome-buddy.walk .buddy-foot.left,
+.welcome-buddy.intro-enter .buddy-foot.left,
+.welcome-buddy.intro-final-walk .buddy-foot.left{animation:happy-foot-left .42s ease-in-out infinite;transform-origin:50% 0}
+.welcome-buddy.walk .buddy-foot.right,
+.welcome-buddy.intro-enter .buddy-foot.right,
+.welcome-buddy.intro-final-walk .buddy-foot.right{animation:happy-foot-right .42s ease-in-out infinite;transform-origin:50% 0}
+.welcome-buddy.walk .buddy-body,
+.welcome-buddy.intro-enter .buddy-body,
+.welcome-buddy.intro-final-walk .buddy-body{animation:happy-body-bob .42s ease-in-out infinite}
+@keyframes chibi-happy-stride{
+  0%,100%{transform:translateY(0) rotateY(-12deg) rotateZ(-3deg) scale(1.02,.98)}
+  25%{transform:translateY(-8px) rotateY(-12deg) rotateZ(4deg) scale(.97,1.04)}
+  50%{transform:translateY(0) rotateY(-12deg) rotateZ(-3deg) scale(1.03,.97)}
+  75%{transform:translateY(-7px) rotateY(-12deg) rotateZ(4deg) scale(.97,1.04)}
+}
+@keyframes happy-arm-swing{0%,100%{transform:rotate(-52deg)}50%{transform:rotate(38deg)}}
+@keyframes happy-foot-left{0%,100%{transform:translate(-5px,-1px) rotate(-22deg)}50%{transform:translate(5px,1px) rotate(22deg)}}
+@keyframes happy-foot-right{0%,100%{transform:translate(5px,1px) rotate(22deg)}50%{transform:translate(-5px,-1px) rotate(-22deg)}}
+@keyframes happy-body-bob{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){
+ .welcome-buddy.walk .buddy-button,.welcome-buddy.intro-enter .buddy-button,.welcome-buddy.intro-final-walk .buddy-button,
+ .welcome-buddy.walk .buddy-arm,.welcome-buddy.intro-enter .buddy-arm,.welcome-buddy.intro-final-walk .buddy-arm,
+ .welcome-buddy.walk .buddy-foot,.welcome-buddy.intro-enter .buddy-foot,.welcome-buddy.intro-final-walk .buddy-foot,
+ .welcome-buddy.walk .buddy-body,.welcome-buddy.intro-enter .buddy-body,.welcome-buddy.intro-final-walk .buddy-body{animation:none!important}
+}
+
+
+/* Actual volumetric 3D character rendered with WebGL */
+.buddy-button{width:138px!important;height:154px!important;display:block!important;overflow:visible!important;filter:none!important;perspective:none!important;transform:none!important;animation:none!important}
+#buddy3d{display:block;width:138px;height:154px;overflow:visible;touch-action:none}
+.welcome-buddy.walk .buddy-button,.welcome-buddy.intro-enter .buddy-button,.welcome-buddy.intro-final-walk .buddy-button,.welcome-buddy.intro-stumble .buddy-button,.welcome-buddy.intro-recover .buddy-button,.welcome-buddy.fall .buddy-button,.welcome-buddy.land .buddy-button{animation:none!important;transform:none!important}
+@media(max-width:600px){.buddy-button{width:126px!important;height:142px!important}#buddy3d{width:126px;height:142px}}
+
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="welcome-buddy" id="welcomeBuddy" aria-live="polite">
+  <div class="buddy-talk" id="buddyTalk"><span class="buddy-label">RAPPS ASSISTANT · ONLINE</span>Halo! Aku asisten kecil RAPPSXYZ. ✨</div>
+  <button class="buddy-button" id="buddyButton" type="button" aria-label="Klik chibi untuk berinteraksi"><canvas id="buddy3d" aria-label="Karakter asisten 3D"></canvas></button>
+</div>
+
+<header class="topbar" id="topbar"><div class="wrap nav">
+<a class="brand" href="#home" aria-label="RAPPSXYZ.ID home">RAPPSXYZ<span>.ID</span></a>
+<nav class="navlinks" id="navlinks" aria-label="Navigasi utama"><a href="#projects">Projects</a><a href="#about">About</a><a href="#approach">Approach</a><a href="#contact">Contact</a></nav>
+<a class="nav-cta" href="#projects">Explore projects <span>↗</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 17h16"/></svg></button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div>
+<div class="eyebrow reveal">Official digital portfolio</div>
+<h1 class="reveal delay-1">Ideas into<br><span class="outline">digital</span><br>reality.</h1>
+<p class="hero-copy reveal delay-2">RAPPSXYZ adalah ruang utama untuk mengenal karya, eksperimen, dan produk digital yang dikembangkan oleh Rappsxyz — menggabungkan teknologi, desain, dan AI menjadi pengalaman yang fungsional.</p>
+<div class="hero-actions reveal delay-3"><a class="btn primary" href="#projects">Explore projects <span>↗</span></a><a class="btn" href="#about">Discover RAPPSXYZ</a></div>
+<div class="hero-meta reveal delay-3"><div>Independent<strong>Developer</strong></div><div>Focus<strong>Code · Design · AI</strong></div><div>Based in<strong>Indonesia</strong></div></div>
+</div>
+
+</div><div class="scroll-hint">Scroll to explore</div></section>
+<section id="projects"><div class="wrap">
+<div class="section-head reveal"><div><div class="kicker">01 / Selected work</div><h2 class="section-title">Digital projects.</h2></div><p class="section-note">Temukan platform dan produk digital dalam ekosistem RAPPSXYZ. Setiap proyek memiliki tujuan dan pengalaman yang berbeda.</p></div>
+<div class="project-grid">
+<div class="project-card reveal">
+  <div class="project-info">
+    <div><div class="project-type">01 / WEB PLATFORM · ACTIVE</div><h3>AM PREMIUM FREE</h3><p>Platform digital AM dengan pengalaman berbasis web.</p></div>
+    <a class="btn project-link" href="https://am.rappsxyz.my.id" target="_blank" rel="noopener noreferrer">Open project <span>↗</span></a>
+  </div>
+</div>
+<div class="project-card reveal delay-1">
+  <div class="project-info">
+    <div><div class="project-type">02 / OFFICIAL HUB</div><h3>RAPPSXYZ.ID</h3><p>Portfolio utama dan pusat informasi proyek Rappsxyz.</p></div>
+    <span class="project-status">CURRENT SITE</span>
+  </div>
+</div>
+</div></div>
+</div></section>
+<section id="about"><div class="wrap about-grid">
+<div class="about-mark reveal">R<span style="color:#777">.</span></div>
+<div class="about-text"><div class="kicker reveal">02 / About RAPPSXYZ</div><h3 class="reveal delay-1">Independent thinking.<br>Purposeful creation.</h3><p class="reveal delay-2">Rappsxyz merupakan identitas kreatif dan pengembangan digital yang berfokus pada eksplorasi teknologi, pembuatan website, automasi, dan pemanfaatan AI. Setiap karya dibangun dengan perhatian pada fungsi, detail visual, dan pengalaman pengguna.</p><p class="reveal delay-3">RAPPSXYZ.ID menjadi titik awal untuk menjelajahi karya dan perkembangan ekosistem digital ini.</p>
+<div class="values reveal delay-3"><div class="value"><b>01 — Function</b><span>Solusi yang berguna dan jelas.</span></div><div class="value"><b>02 — Design</b><span>Visual yang terarah dan konsisten.</span></div><div class="value"><b>03 — Innovation</b><span>Eksperimen dengan teknologi baru.</span></div></div></div>
+</div></section>
+<section id="approach"><div class="wrap">
+<div class="section-head reveal"><div><div class="kicker">03 / Capabilities</div><h2 class="section-title">Built across disciplines.</h2></div><p class="section-note">Pendekatan lintas bidang untuk menghasilkan produk digital yang solid, mudah digunakan, dan terus berkembang.</p></div>
+<div class="stack reveal"><span>Web development</span><span>UI / UX design</span><span>Artificial intelligence</span><span>Automation</span><span>Digital products</span></div>
+</div></section>
+<section id="contact"><div class="wrap"><div class="contact-panel reveal"><div><div class="kicker">04 / Get in touch</div><h2>Have an idea?<br>Let's build it.</h2><p>Untuk kolaborasi, pertanyaan, atau informasi mengenai proyek RAPPSXYZ, silakan hubungi melalui email.</p></div><a class="btn primary" href="mailto:rappsxyz@gmail.com">Contact Rappsxyz <span>↗</span></a></div></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div><div class="footer-brand">RAPPSXYZ.ID</div><div>Independent Developer · Indonesia</div></div><div>© <span id="year">2026</span> RAPPSXYZ. All rights reserved.</div><a class="backtop" href="#home" aria-label="Kembali ke atas">↑</a></div></footer>
+<script>
+const topbar=document.getElementById('topbar');const menuBtn=document.getElementById('menuBtn');const navlinks=document.getElementById('navlinks');
+window.addEventListener('scroll',()=>topbar.classList.toggle('scrolled',window.scrollY>24),{passive:true});
+menuBtn.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
+document.getElementById('year').textContent=new Date().getFullYear();
+const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}})},{threshold:.13,rootMargin:'0px 0px -35px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+const buddy=document.getElementById('welcomeBuddy');
+const buddyButton=document.getElementById('buddyButton');
+const buddyTalk=document.getElementById('buddyTalk');
+const buddyLabel='<span class="buddy-label">RAPPS ASSISTANT · ONLINE</span>';
+const welcomeLines=['Halo! Aku asisten kecil RAPPSXYZ. Mau lihat-lihat website? ✨','Selamat datang! Klik aku kalau mau ngobrol atau cari sesuatu.','Psst... karya-karya RAPPSXYZ ada di bagian Projects, lho!','Aku standby di pojok kanan atas. Tenang, nggak bakal keliling sendiri. ♡'];
+const idleLines=['Masih lihat-lihat? Santai aja, nggak buru-buru.','Bagian Projects punya beberapa karya yang bisa kamu cek.','Aku lagi standby. Kalau butuh sesuatu, klik aku aja.','Website ini dibuat dengan detail kecil yang terus dirapikan.','Oke, aku diam dulu biar kamu nyaman membaca.'];
+let buddyBusy=false,dragState=null,movedByDrag=false,buddyDialogTimer=null,buddyIdleTimer=null;
+function buddySay(message,show=true,duration=4800){
+ clearTimeout(buddyDialogTimer);
+ if(!show){buddy.classList.remove('talking');return}
+ buddyTalk.innerHTML=buddyLabel+message;buddy.classList.add('talking');
+ buddyDialogTimer=setTimeout(()=>buddy.classList.remove('talking'),duration);
+}
+function buddyRandom(list){return list[Math.floor(Math.random()*list.length)]}
+function scheduleIdleDialog(){
+ clearTimeout(buddyIdleTimer);
+ buddyIdleTimer=setTimeout(()=>{
+  if(!buddyBusy&&!document.hidden&&!buddy.classList.contains('dragging')&&!buddy.classList.contains('talking'))buddySay(buddyRandom(idleLines),true,4200);
+  scheduleIdleDialog();
+ },28000+Math.random()*22000);
+}
+function buddyHome(){buddy.classList.remove('grounded','dragging','fall','land','walk','hop','dance','peek');buddy.style.position='';buddy.style.left='';buddy.style.top='';buddy.style.right='';buddy.style.bottom=''}
+function buddyFall(){
+ if(buddyBusy)return;buddyBusy=true;buddy.classList.remove('walk','hop','dance','peek','land');buddy.classList.add('fall');buddySay('WADUHHH—! Aku jatuh! 🥺');
+ setTimeout(()=>{buddy.classList.remove('fall');buddy.classList.add('land');buddySay('Aduh... aman! Balik ke pojok kanan atas dulu, ya. ✨');
+  setTimeout(()=>{buddyHome();buddy.classList.add('hop');buddySay('Sudah mendarat dengan selamat! Aku standby di sini. ♡');setTimeout(()=>{buddy.classList.remove('hop');buddyBusy=false},1000)},650)
+ },1100)
+}
+buddyButton.addEventListener('pointerdown',event=>{
+ if(event.button!==undefined&&event.button!==0)return;movedByDrag=false;const rect=buddy.getBoundingClientRect();dragState={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,left:rect.left,top:rect.top};try{buddyButton.setPointerCapture(event.pointerId)}catch(_){}
+});
+buddyButton.addEventListener('pointermove',event=>{
+ if(!dragState||dragState.pointerId!==event.pointerId)return;const dx=event.clientX-dragState.startX,dy=event.clientY-dragState.startY;if(Math.abs(dx)+Math.abs(dy)>7)movedByDrag=true;if(!movedByDrag)return;
+ const maxLeft=Math.max(0,window.innerWidth-buddy.offsetWidth),maxTop=Math.max(0,window.innerHeight-buddy.offsetHeight);buddy.classList.add('dragging');buddy.style.position='fixed';buddy.style.left=Math.max(0,Math.min(maxLeft,dragState.left+dx))+'px';buddy.style.top=Math.max(0,Math.min(maxTop,dragState.top+dy))+'px';buddy.style.right='auto';buddy.style.bottom='auto';
+});
+function finishBuddyDrag(event){if(!dragState||dragState.pointerId!==event.pointerId)return;dragState=null;buddy.classList.remove('dragging');if(movedByDrag){buddyBusy=true;buddySay('Nah, posisi baruku! Aku bakal tetap di sini selama halaman terbuka. ✨');setTimeout(()=>{buddyBusy=false},1000)}}
+buddyButton.addEventListener('pointerup',finishBuddyDrag);buddyButton.addEventListener('pointercancel',finishBuddyDrag);
+buddyButton.addEventListener('click',()=>{if(movedByDrag){movedByDrag=false;return}if(!buddyBusy)buddyFall()});
+buddy.classList.add('intro-hidden');
+setTimeout(()=>{
+ buddy.classList.remove('intro-hidden');buddy.classList.add('intro-enter','walk');buddySay('Permisi... aku masuk dulu! ✨');
+ setTimeout(()=>{
+  buddy.classList.remove('intro-enter','walk');buddy.classList.add('intro-stumble');buddySay('Eh—waduh! Kesandung dikit! 😵');
+  setTimeout(()=>{
+   buddy.classList.remove('intro-stumble');buddy.classList.add('intro-recover');buddySay('Aduh... jatuh juga. Oke, bangun lagi!');
+   setTimeout(()=>{
+    buddy.classList.remove('intro-recover');buddy.classList.add('intro-final-walk','walk');buddySay(buddyRandom(welcomeLines));
+    setTimeout(()=>{buddy.classList.remove('intro-final-walk','walk');scheduleIdleDialog()},900);
+   },620);
+  },760);
+ },1500);
+},650);
+// Ambient dialogue starts after the entrance sequence and leaves long quiet gaps.
+window.addEventListener('resize',()=>{if(buddy.style.position==='fixed'){const rect=buddy.getBoundingClientRect();buddy.style.left=Math.max(0,Math.min(window.innerWidth-buddy.offsetWidth,rect.left))+'px';buddy.style.top=Math.max(0,Math.min(window.innerHeight-buddy.offsetHeight,rect.top))+'px'}});
+
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.getElementById('buddy3d');
+const host=document.getElementById('welcomeBuddy');
+if(canvas&&host){
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(36,canvas.clientWidth/canvas.clientHeight,.1,100);
+ camera.position.set(0,1.9,10.2);camera.lookAt(0,1.05,0);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x777080,2.0));
+ const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+ const rim=new THREE.DirectionalLight(0xb9c7ff,2.2);rim.position.set(4,3,-4);scene.add(rim);
+ const fill=new THREE.PointLight(0xffffff,18,12);fill.position.set(2,2,4);scene.add(fill);
+ const mat=(color,rough=.42,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+ const skin=mat(0xf2edf4,.28),shade=mat(0xd5cfdb,.35),hair=mat(0x17151c,.28),dark=mat(0x17151c,.22),white=mat(0xffffff,.2),pink=mat(0xf0a2b5,.35),shoe=mat(0x292630,.3);
+ const root=new THREE.Group();scene.add(root);
+ const torso=new THREE.Group();root.add(torso);
+ function sphere(parent,m,pos,scale,segments=32){const o=new THREE.Mesh(new THREE.SphereGeometry(1,segments,segments),m);o.position.set(...pos);o.scale.set(...scale);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+ function capsule(parent,m,r,len,pos){const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,8,16),m);o.position.set(...pos);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+ // Body: genuinely rounded volume with layered torso, neck and hips.
+ sphere(torso,shade,[0,.82,0],[.48,.58,.36]);
+ sphere(torso,skin,[0,.9,.075],[.44,.55,.35]);
+ sphere(torso,white,[0,.62,.08],[.32,.25,.3]);
+ sphere(torso,skin,[0,1.34,0],[.18,.22,.19]);
+ // Oversized head and layered hair cap.
+ const head=new THREE.Group();head.position.set(0,2.05,0);torso.add(head);
+ sphere(head,shade,[0,0,-.035],[.78,.75,.64],48);
+ sphere(head,skin,[0,.035,.035],[.75,.73,.64],48);
+ const cap=sphere(head,hair,[0,.39,-.005],[.79,.49,.68],48);cap.rotation.z=-.06;
+ sphere(head,hair,[-.53,.17,.18],[.24,.48,.48]);
+ sphere(head,hair,[.48,.25,.1],[.25,.4,.46]);
+ // Hair fringe tufts, all separate rounded 3D meshes.
+ for(const [x,y,z,sx,sy,sz,rz] of [[-.42,.36,.48,.24,.31,.18,-.45],[-.12,.47,.55,.23,.27,.17,-.15],[.18,.43,.54,.24,.28,.17,.2],[.43,.3,.43,.2,.3,.16,.5]]){
+  const tuft=sphere(head,hair,[x,y,z],[sx,sy,sz]);tuft.rotation.z=rz;
+ }
+ // Face details sit on the front surface; eye layout is visible when facing camera.
+ const eyeL=sphere(head,dark,[-.27,.02,.615],[.075,.12,.045]);
+ const eyeR=sphere(head,dark,[.27,.02,.615],[.075,.12,.045]);
+ sphere(head,white,[-.29,.065,.65],[.025,.04,.018]);sphere(head,white,[.25,.065,.65],[.025,.04,.018]);
+ sphere(head,pink,[-.48,-.2,.51],[.15,.07,.045]);sphere(head,pink,[.48,-.2,.51],[.15,.07,.045]);
+ const nose=sphere(head,shade,[0,-.14,.66],[.045,.035,.035]);
+ // Curved smile.
+ const smilePts=[];for(let i=0;i<=12;i++){const x=-.095+i*.19/12;const y=-.24-.045*Math.sin(i/12*Math.PI);smilePts.push(new THREE.Vector3(x,y,.66))}
+ const smile=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(smilePts),16,.012,6,false),dark);head.add(smile);
+ // Articulated arms and legs pivot from actual joints.
+ const arms=[],legs=[];
+ for(const side of [-1,1]){
+  const arm=new THREE.Group();arm.position.set(side*.43,1.12,.02);torso.add(arm);capsule(arm,skin,.115,.38,[side*.03,-.25,0]);sphere(arm,skin,[side*.04,-.48,.015],[.13,.13,.13]);arms.push({group:arm,side});
+  const leg=new THREE.Group();leg.position.set(side*.23,.48,.02);root.add(leg);capsule(leg,shade,.145,.36,[0,-.27,0]);sphere(leg,skin,[0,-.49,.07],[.18,.12,.29]);sphere(leg,shoe,[0,-.55,.12],[.19,.1,.3]);legs.push({group:leg,side});
+ }
+ // Soft ground shadow under the character.
+ const shadowMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.22});
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(.72,48),shadowMat);shadow.rotation.x=-Math.PI/2;shadow.position.set(0,.015,0);shadow.scale.set(1,.52,1);scene.add(shadow);
+ let previous=0;
+ function resize(){const w=canvas.clientWidth||138,h=canvas.clientHeight||154;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(canvas);
+ let lastFrame=0;
+ function animate(t){
+  requestAnimationFrame(animate);
+  const time=t*.001,dt=Math.min((t-lastFrame)/1000||.016,.05);lastFrame=t;
+  const walking=host.classList.contains('walk')||host.classList.contains('intro-enter')||host.classList.contains('intro-final-walk');
+  const falling=host.classList.contains('intro-stumble')||host.classList.contains('fall');
+  const recovering=host.classList.contains('intro-recover')||host.classList.contains('land');
+  const step=time*7.2;
+  const idleBob=Math.sin(time*1.7)*.012;
+  const walkBob=.035+(1-Math.cos(step*2))*.027;
+  // Blend every pose with frame-rate-independent damping; no instant snaps.
+  root.rotation.y=THREE.MathUtils.damp(root.rotation.y,walking?-.92:0,walking?4.2:5.5,dt);
+  root.position.y=THREE.MathUtils.damp(root.position.y,walking?walkBob:(recovering ? .015 : idleBob),walking?5:4.5,dt);
+  root.rotation.z=THREE.MathUtils.damp(root.rotation.z,falling?1.12:(walking?Math.sin(step)*.025:0),falling?3.2:5,dt);
+  legs.forEach(({group,side})=>{
+   const phase=step+(side===1?Math.PI:0);
+   const target=walking?Math.sin(phase)*.43:(falling?-.18:0);
+   group.rotation.x=THREE.MathUtils.damp(group.rotation.x,target,walking?7:5,dt);
+  });
+  arms.forEach(({group,side})=>{
+   const phase=step+(side===1?0:Math.PI);
+   const targetX=walking?Math.sin(phase)*.34:(falling?side*.58:0);
+   const targetZ=walking?side*.08:(falling?side*.62:side*.04);
+   group.rotation.x=THREE.MathUtils.damp(group.rotation.x,targetX,walking?7:5,dt);
+   group.rotation.z=THREE.MathUtils.damp(group.rotation.z,targetZ,walking?7:5,dt);
+  });
+  head.rotation.z=THREE.MathUtils.damp(head.rotation.z,walking?Math.sin(step)*.018:(falling?-.22:0),5.5,dt);
+  if(recovering){
+   root.rotation.z=THREE.MathUtils.damp(root.rotation.z,0,5.5,dt);
+   root.position.y=THREE.MathUtils.damp(root.position.y,.018+Math.sin(time*8)*.006,5,dt);
+  }
+  shadow.position.x=root.position.x;
+  shadow.material.opacity=Math.max(.08,.22-root.position.y*.45);
+  renderer.render(scene,camera);
+ }
+ requestAnimationFrame(animate);
+}
+</script>
+</body></html>
