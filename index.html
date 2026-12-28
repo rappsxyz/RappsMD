@@ -33,29 +33,36 @@ main{position:relative}.screen{height:100svh;min-height:650px;width:100%;scroll-
 @media(max-height:700px) and (min-width:801px){.screen{padding-top:90px;padding-bottom:55px}.hero-title{font-size:clamp(70px,10vw,140px)}.project{min-height:90px}.cap-title{margin-bottom:25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none;filter:none}.hero-title .line span{transform:none}}
 
-/* RX line-built opening mark */
-.intro{position:fixed;inset:0;z-index:1000;background:#070707;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease,visibility .8s ease}
-.intro:before{content:"";position:absolute;width:min(70vw,560px);aspect-ratio:1;border:1px solid #ffffff0b;border-radius:50%;box-shadow:0 0 100px #e6383810,inset 0 0 90px #ffffff06}
-.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff05 50%,transparent 65%);transform:translateX(-100%);animation:introSweep 1.4s .6s ease forwards}
+/* Custom interlocked RX monogram intro */
+.intro{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 46%,#171717 0%,#090909 42%,#050505 100%);display:grid;place-items:center;overflow:hidden;transition:opacity .9s ease,visibility .9s ease}
+.intro:before{content:"";position:absolute;width:min(76vw,620px);aspect-ratio:1;border:1px solid #ffffff0b;border-radius:50%;box-shadow:0 0 130px #e6383810,inset 0 0 100px #ffffff05}
+.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 34%,#ffffff08 50%,transparent 66%);transform:translateX(-110%);animation:introSweep 1.5s .8s ease forwards}
 .intro.done{opacity:0;visibility:hidden;pointer-events:none}
-.intro-core{position:relative;width:min(62vw,330px);z-index:1}
-.rx-mark{width:100%;overflow:visible;filter:drop-shadow(0 0 16px #e6383830)}
-.rx-mark path{fill:none;stroke:#f4f4f4;stroke-width:8;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:drawRX 1.25s cubic-bezier(.65,0,.25,1) forwards}
-.rx-mark path:nth-child(2){animation-delay:.42s;stroke:#e63838}
-.rx-mark path:nth-child(3){animation-delay:.78s;stroke:#777;stroke-width:3}
-.intro-caption{margin-top:24px;text-align:center;font:9px var(--mono);letter-spacing:.42em;color:#777;opacity:0;transform:translateY(8px);animation:captionIn .6s 1.25s ease forwards}
-.intro-caption b{color:#eee;font-weight:500}
-@keyframes drawRX{to{stroke-dashoffset:0}}@keyframes captionIn{to{opacity:1;transform:translateY(0)}}@keyframes introSweep{to{transform:translateX(100%)}} 
+.intro-core{position:relative;width:min(68vw,390px);z-index:1;display:grid;justify-items:center}
+.rx-mark{width:100%;overflow:visible;filter:drop-shadow(0 12px 22px #000) drop-shadow(0 0 20px #e6383820)}
+.rx-mark .trace{fill:none;stroke-width:27;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:1;stroke-dashoffset:1;animation:drawRX 1.3s cubic-bezier(.65,0,.25,1) forwards}
+.rx-mark .main-trace{stroke:url(#rxSilver)}
+.rx-mark .cross-trace{stroke:url(#rxRed);animation-delay:.48s}
+.rx-mark .detail-trace{stroke:#777;stroke-width:5;animation-delay:.95s}
+.rx-mark .inner-cut{fill:none;stroke:#080808;stroke-width:7;opacity:.8}
+.intro-caption{margin-top:32px;text-align:center;font:9px var(--mono);letter-spacing:.48em;color:#777;opacity:0;transform:translateY(10px);animation:captionIn .65s 1.55s ease forwards}
+.intro-caption b{color:#f1f1f1;font-weight:500}
+@keyframes drawRX{to{stroke-dashoffset:0}}@keyframes captionIn{to{opacity:1;transform:translateY(0)}}@keyframes introSweep{to{transform:translateX(110%)}}
 @media(prefers-reduced-motion:reduce){.intro{display:none}}
 </style>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
  <div class="intro-core">
-  <svg class="rx-mark" viewBox="0 0 260 220" role="presentation">
-   <path pathLength="1" d="M38 184V34H111C151 34 169 57 169 88C169 119 147 139 111 139H38M111 139L164 184"/>
-   <path pathLength="1" d="M145 34L222 184M222 34L145 184"/>
-   <path pathLength="1" d="M18 202H242"/>
+  <svg class="rx-mark" viewBox="0 0 280 230" role="presentation">
+   <defs>
+    <linearGradient id="rxSilver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#bcbcbc"/><stop offset="1" stop-color="#666"/></linearGradient>
+    <linearGradient id="rxRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6868"/><stop offset=".52" stop-color="#e63838"/><stop offset="1" stop-color="#8f1717"/></linearGradient>
+   </defs>
+   <path class="trace main-trace" pathLength="1" d="M48 194V34H132C177 34 199 57 199 88C199 121 175 142 132 142H48M132 142L207 194"/>
+   <path class="trace cross-trace" pathLength="1" d="M124 34L224 194M224 34L124 194"/>
+   <path class="trace detail-trace" pathLength="1" d="M28 213H250"/>
+   <path class="inner-cut" d="M76 65H129C146 65 158 73 158 88C158 103 146 111 129 111H76Z"/>
   </svg>
   <div class="intro-caption"><b>RAPPSXYZ</b> <span> / INDEPENDENT DEVELOPER</span></div>
  </div>
@@ -123,7 +130,7 @@ nav.forEach(b=>b.addEventListener('click',()=>window.scrollTo({left:Number(b.dat
 window.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)&&!e.target.closest('a,button')){e.preventDefault();screens[Math.min(active+1,4)].scrollIntoView({behavior:'smooth'})}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)&&!e.target.closest('a,button')){e.preventDefault();screens[Math.max(active-1,0)].scrollIntoView({behavior:'smooth'})}});
 setActive(0);
 const intro=document.getElementById('intro');
-if(intro&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.setTimeout(()=>intro.classList.add('done'),2450);window.setTimeout(()=>intro.remove(),3400)}
+if(intro&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){window.setTimeout(()=>intro.classList.add('done'),2850);window.setTimeout(()=>intro.remove(),3800)}
 </script>
 </body>
 </html>
