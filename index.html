@@ -1,18 +1,1583 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050505">
-<meta name="description" content="RAPPSXYZ — Independent Developer.">
-<title>RAPPSXYZ</title>
-<style>
-:root{color-scheme:dark;background:#050505}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#050505}
-body{min-height:100svh}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RAPPSXYZ — Muhammad Rafiul Akbar | Independent Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #040406;
+      --surface: rgba(10, 11, 16, 0.58);
+      --surface-hover: rgba(18, 20, 30, 0.78);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.26);
+      --text: #f5f6fa;
+      --muted: #a2a7b6;
+      --dim: #686d7d;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Archivo Black', Impact, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= FULL-VIEWPORT 3D DENSE PARTICLE CANVAS ================= */
+    #bg-3d {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(4, 4, 6, 0.15) 0%, rgba(4, 4, 6, 0.08) 46%, rgba(4, 4, 6, 0.72) 100%),
+        linear-gradient(180deg, rgba(4, 4, 6, 0.5) 0%, transparent 15%, transparent 84%, rgba(4, 4, 6, 0.72) 100%);
+    }
+
+    /* Side Vertical Section Dots (TikTok-style indicator) */
+    .side-dots {
+      position: fixed;
+      right: clamp(12px, 2.2vw, 24px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 65;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .side-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: height 0.35s var(--ease), background 0.3s;
+    }
+
+    .side-dot.active {
+      height: 24px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+
+    /* ================= INTRO OVERLAY (SHRINKS INTO HEADER LOGO) ================= */
+    #intro-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: #000;
+      transition: opacity 0.85s var(--ease), visibility 0.85s;
+    }
+
+    #intro-backdrop.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-controls {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 210;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    #intro-controls.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-pill {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    #intro-progress {
+      position: fixed;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+      z-index: 210;
+      transition: opacity 0.35s;
+    }
+
+    #intro-progress.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #intro-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #8a8a8a, #fff);
+    }
+
+    #rx-flyer {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: min(74vw, 380px);
+      height: min(74vw, 380px);
+      transform: translate(-50%, -50%) scale(1);
+      transform-origin: center center;
+      z-index: 205;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 1.0s var(--ease), opacity 0.35s ease;
+      will-change: transform, opacity;
+    }
+
+    #rx-flyer svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    #rx-flyer-wordmark {
+      position: absolute;
+      top: calc(100% - 14px);
+      font-family: var(--font-display);
+      font-size: clamp(20px, 4.4vw, 30px);
+      letter-spacing: 0.24em;
+      color: #fff;
+      white-space: nowrap;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+
+    #rx-flyer.docking #rx-flyer-wordmark {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.85);
+    }
+
+    #rx-flyer.docked {
+      opacity: 0;
+    }
+
+    .rx-l {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 1 2;
+      stroke-dashoffset: 1;
+      opacity: 0;
+      animation: rxDraw linear forwards;
+    }
+
+    @keyframes rxDraw {
+      0% { opacity: 1; stroke-dashoffset: 1; }
+      100% { opacity: 1; stroke-dashoffset: 0; }
+    }
+
+    .rx-f, .rx-c {
+      opacity: 0;
+      animation: rxFade 0.3s ease forwards;
+    }
+
+    @keyframes rxFade {
+      to { opacity: 1; }
+    }
+
+    /* Liquid-Chrome Glossy Sweep on Intro Monogram */
+    .rx-sheen-band {
+      animation: rxSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+    }
+
+    @keyframes rxSweep {
+      0% { transform: translateX(-1100px) skewX(-24deg); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(1800px) skewX(-24deg); opacity: 0; }
+    }
+
+    .rx-intro-glow {
+      filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.28)) drop-shadow(0 0 64px rgba(190, 210, 255, 0.14));
+    }
+
+    #rx-flyer-wordmark {
+      background: linear-gradient(110deg, #8e94a4 0%, #ffffff 35%, #d6dce8 50%, #ffffff 65%, #8e94a4 100%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 1.6s ease 1.35s both;
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: 0% 0; }
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 100vw;
+      z-index: 60;
+      padding: 16px clamp(18px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .wordmark-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #20222c, #0a0b10);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      padding: 4px;
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.25s var(--ease);
+    }
+
+    .wordmark-mark.visible { opacity: 1; }
+    .wordmark:hover .wordmark-mark { transform: scale(1.08); }
+
+    .wordmark-text {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+
+    .wordmark-text.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .stage-state-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(6, 7, 10, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(10px);
+    }
+
+    .state-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.4vw, 26px);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 2px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover, .nav-btn.active { color: #fff; }
+
+    .header-cta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #050507;
+      background: linear-gradient(180deg, #ffffff 0%, #cdd2de 100%);
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 720px) {
+      .stage-state-pill, .header-nav .nav-btn { display: none; }
+      .site-header { padding: 14px 18px; }
+    }
+
+    /* ================= TIKTOK-STYLE FULL-PAGE RUBBER-BAND SLIDES ================= */
+    #slides-viewport {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #slides-track {
+      width: 100%;
+      height: 400dvh;
+      will-change: transform;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 76px clamp(20px, 5vw, 52px) 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero-inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      padding-bottom: clamp(22px, 6vh, 52px);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(6, 7, 10, 0.56);
+      backdrop-filter: blur(10px);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(36px, 7vw, 76px);
+      line-height: 0.95;
+      letter-spacing: 0.05em;
+      background: linear-gradient(180deg, #ffffff 10%, #d4d9e6 55%, #5b6070 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-name {
+      margin: 0 0 10px;
+      font-size: clamp(14.5px, 1.7vw, 19px);
+      font-weight: 500;
+      color: #edf0f7;
+    }
+
+    .hero-name span {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      color: var(--muted);
+    }
+
+    .hero-desc {
+      margin: 0 auto 22px;
+      max-width: 500px;
+      font-size: clamp(13px, 1.25vw, 15px);
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      height: 42px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, #c8cdd8 100%);
+      color: #050507;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: rgba(10, 11, 16, 0.56);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .swipe-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+
+    /* COMMON PANEL */
+    .section-head {
+      margin-bottom: clamp(16px, 2.8vw, 28px);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: #fff;
+    }
+
+    .glass-panel {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    /* SLIDE 2: ABOUT & SKILLS */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(14px, 2.5vw, 28px);
+      align-items: start;
+    }
+
+    .about-card {
+      padding: clamp(16px, 2.4vw, 26px);
+    }
+
+    .about-card p {
+      margin: 0 0 12px;
+      font-size: clamp(12.5px, 1.15vw, 14.5px);
+      line-height: 1.62;
+      color: #c9cdd9;
+    }
+
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-card strong { color: #fff; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .skill-tile {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+
+    .skill-num {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--dim);
+      margin-bottom: 2px;
+    }
+
+    .skill-name {
+      font-size: clamp(12px, 1.1vw, 13.5px);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .skill-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 820px) {
+      .about-layout { grid-template-columns: 1fr; }
+      .about-card p { font-size: 12px; margin-bottom: 8px; }
+      .skills-grid { gap: 7px; }
+      .skill-tile { padding: 9px 11px; }
+      .skill-sub { display: none; }
+    }
+
+    /* SLIDE 3: PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .project-card {
+      padding: clamp(16px, 2.2vw, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 210px;
+    }
+
+    .proj-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+
+    .proj-title {
+      margin: 0 0 6px;
+      font-size: clamp(17px, 1.8vw, 21px);
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .proj-desc {
+      margin: 0 0 14px;
+      font-size: clamp(12px, 1.1vw, 13.5px);
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .proj-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+    }
+
+    .proj-domain {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--dim);
+    }
+
+    .proj-link {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @media (max-width: 820px) {
+      .projects-grid { grid-template-columns: 1fr; gap: 10px; }
+      .project-card { min-height: auto; padding: 14px 16px; }
+      .proj-desc { margin-bottom: 10px; }
+    }
+
+    /* SLIDE 4: CONTACT */
+    .contact-panel {
+      padding: clamp(20px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(18px, 3vw, 32px);
+      align-items: center;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .contact-lbl {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      text-align: left;
+    }
+
+    .contact-val {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .contact-act {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 820px) {
+      .contact-panel { grid-template-columns: 1fr; }
+    }
+
+    .slide-footer {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--dim);
+    }
+
+    .footer-replay {
+      background: rgba(10, 11, 16, 0.6);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #f5f6fa;
+      color: #050507;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.3s var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
+
+  <!-- FULL-VIEWPORT DENSE 6,500-PARTICLE 3D STAGE -->
+  <canvas id="bg-3d"></canvas>
+  <div class="bg-vignette"></div>
+
+  <!-- TIKTOK-STYLE VERTICAL INDICATOR DOTS -->
+  <div class="side-dots" aria-label="Navigasi Halaman">
+    <button type="button" class="side-dot active" data-slide="0" aria-label="Halaman 1: Beranda"></button>
+    <button type="button" class="side-dot" data-slide="1" aria-label="Halaman 2: Tentang"></button>
+    <button type="button" class="side-dot" data-slide="2" aria-label="Halaman 3: Proyek"></button>
+    <button type="button" class="side-dot" data-slide="3" aria-label="Halaman 4: Kontak"></button>
+  </div>
+
+  <!-- ================= INTRO OVERLAY (SHRINKS INTO HEADER LOGO) ================= -->
+  <div id="intro-backdrop"></div>
+  <div id="intro-controls" style="justify-content:flex-end;">
+    <button type="button" class="intro-pill" id="btn-skip-intro" style="opacity:0.7;">Lewati</button>
+  </div>
+
+  <div id="rx-flyer" aria-hidden="true">
+    <div id="rx-flyer-svg-host" style="width:100%;height:100%;">
+      <svg viewBox="300 440 1280 1050" id="intro-svg" class="rx-intro-glow">
+        <defs>
+          <linearGradient id="rxChromeWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="48%" stop-color="#e3e8f2"/>
+            <stop offset="72%" stop-color="#b6bece"/>
+            <stop offset="100%" stop-color="#ffffff"/>
+          </linearGradient>
+          <linearGradient id="rxChromeSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c4cad8"/>
+            <stop offset="45%" stop-color="#8b92a4"/>
+            <stop offset="75%" stop-color="#5a6070"/>
+            <stop offset="100%" stop-color="#adb4c6"/>
+          </linearGradient>
+          <linearGradient id="rxSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset="38%" stop-color="#ffffff" stop-opacity="0.22"/>
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.96"/>
+            <stop offset="62%" stop-color="#dbe8ff" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="rxClipAll">
+            <path d="M485 726L1008 526L925 1051L862 1076L912 1163L731 1232L677 1146L553 1194L535 1307L384 1365ZM607 853L828 768L803 924L582 1009Z" clip-rule="evenodd"/>
+            <path d="M1018 487L1198 627L1255 817L1348 744L1528 885L1506 1045L1402 964L1319 1028L1369 1198L1473 1279L1450 1440L1270 1299L1214 1110L1120 1182L940 1041L963 881L1066 961L1150 897L1099 727L996 646Z"/>
+          </clipPath>
+        </defs>
+        <g class="rx-f" style="animation-delay:1.05s">
+          <path d="M485 726L1008 526L925 1051L862 1076L912 1163L731 1232L677 1146L553 1194L535 1307L384 1365ZM607 853L828 768L803 924L582 1009Z" transform="translate(-47 -17)" fill="#2d303c" fill-rule="evenodd"/>
+          <path d="M1018 487L1198 627L1255 817L1348 744L1528 885L1506 1045L1402 964L1319 1028L1369 1198L1473 1279L1450 1440L1270 1299L1214 1110L1120 1182L940 1041L963 881L1066 961L1150 897L1099 727L996 646Z" transform="translate(-38 6)" fill="#262933"/>
+          <path d="M485 726L1008 526L925 1051L862 1076L912 1163L731 1232L677 1146L553 1194L535 1307L384 1365ZM607 853L828 768L803 924L582 1009Z" fill="url(#rxChromeWhite)" fill-rule="evenodd"/>
+          <path d="M1018 487L1198 627L1255 817L1348 744L1528 885L1506 1045L1402 964L1319 1028L1369 1198L1473 1279L1450 1440L1270 1299L1214 1110L1120 1182L940 1041L963 881L1066 961L1150 897L1099 727L996 646Z" fill="url(#rxChromeSilver)"/>
+        </g>
+        <!-- Glossy liquid-chrome sheen sweep clipped strictly inside RX silhouette! -->
+        <g clip-path="url(#rxClipAll)">
+          <rect class="rx-sheen-band" x="0" y="320" width="380" height="1280" fill="url(#rxSheenGrad)" opacity="0"/>
+        </g>
+        <path class="rx-l" pathLength="1" d="M485 726L1008 526L925 1051L862 1076L912 1163L731 1232L677 1146L553 1194L535 1307L384 1365Z" stroke="#ffffff" stroke-width="11" style="animation-delay:0.00s;animation-duration:0.75s"/>
+        <path class="rx-l" pathLength="1" d="M607 853L828 768L803 924L582 1009Z" stroke="#ffffff" stroke-width="11" style="animation-delay:0.42s;animation-duration:0.38s"/>
+        <path class="rx-l" pathLength="1" d="M1018 487L1198 627L1255 817L1348 744L1528 885L1506 1045L1402 964L1319 1028L1369 1198L1473 1279L1450 1440L1270 1299L1214 1110L1120 1182L940 1041L963 881L1066 961L1150 897L1099 727L996 646Z" stroke="#b8c0d4" stroke-width="11" style="animation-delay:0.55s;animation-duration:0.65s"/>
+      </svg>
+    </div>
+    <div id="rx-flyer-wordmark">
+      <span class="rx-c" style="animation-delay:1.30s">R</span><span class="rx-c" style="animation-delay:1.35s">A</span><span class="rx-c" style="animation-delay:1.40s">P</span><span class="rx-c" style="animation-delay:1.45s">P</span><span class="rx-c" style="animation-delay:1.50s">S</span><span class="rx-c" style="animation-delay:1.55s">X</span><span class="rx-c" style="animation-delay:1.60s">Y</span><span class="rx-c" style="animation-delay:1.65s">Z</span>
+    </div>
+  </div>
+
+  <div id="intro-progress">
+    <div id="intro-progress-fill"></div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-left">
+      <button type="button" class="wordmark" id="btn-replay-header" title="Putar ulang intro RX">
+        <span class="wordmark-mark" id="header-logo-slot">
+          <svg viewBox="300 440 1280 1050" width="100%" height="100%">
+            <path d="M485 726L1008 526L925 1051L862 1076L912 1163L731 1232L677 1146L553 1194L535 1307L384 1365ZM607 853L828 768L803 924L582 1009Z" fill="#fff" fill-rule="evenodd"/>
+            <path d="M1018 487L1198 627L1255 817L1348 744L1528 885L1506 1045L1402 964L1319 1028L1369 1198L1473 1279L1450 1440L1270 1299L1214 1110L1120 1182L940 1041L963 881L1066 961L1150 897L1099 727L996 646Z" fill="#8a8a8a"/>
+          </svg>
+        </span>
+        <span class="wordmark-text" id="header-wordmark-text">RAPPSXYZ</span>
+      </button>
+
+    </div>
+
+    <nav class="header-nav" aria-label="Navigasi">
+      <button type="button" class="nav-btn active" data-slide="0">Beranda</button>
+      <button type="button" class="nav-btn" data-slide="1">Tentang</button>
+      <button type="button" class="nav-btn" data-slide="2">Proyek</button>
+      <button type="button" class="nav-btn" data-slide="3">Kontak</button>
+      <a href="https://github.com/rappsxyz" target="_blank" rel="noopener noreferrer" class="header-cta">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <!-- ================= RUBBER-BAND FULL-PAGE SLIDES ================= -->
+  <div id="slides-viewport">
+    <div id="slides-track">
+
+      <!-- SLIDE 0: HERO (PARTICLES FORM DENSE RX) -->
+      <section class="slide">
+        <div class="container hero-inner">
+          <div class="hero-eyebrow">
+            <span class="state-dot"></span>
+            Independent Developer · Nganjuk, Indonesia
+          </div>
+          <h1 class="hero-title">RAPPSXYZ</h1>
+          <p class="hero-name">Muhammad Rafiul Akbar <span>/@Rappsxyz</span></p>
+          <p class="hero-desc">
+            Membangun website modern, produk digital, serta eksperimen teknologi berbasis AI dan automation — dirancang cepat, bersih, dan fungsional.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" data-slide="2">Lihat Proyek ↓</button>
+            <button type="button" class="btn-ghost" data-slide="3">Hubungi Saya</button>
+          </div>
+        </div>
+        
+      </section>
+
+      <!-- SLIDE 1: ABOUT & SKILLS (PARTICLES FORM DENSE KUBUS) -->
+      <section class="slide">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">01 — Tentang & Keahlian</div>
+            <h2 class="section-title">Ide yang berkembang jadi produk nyata.</h2>
+          </div>
+
+          <div class="about-layout">
+            <div class="glass-panel about-card">
+              <p>
+                Saya <strong>Muhammad Rafiul Akbar</strong>, dikenal sebagai <strong>RAPPSXYZ</strong> — seorang independent developer dari Nganjuk, Indonesia yang tertarik dengan pengembangan website, teknologi, AI, automation, dan berbagai proyek digital.
+              </p>
+              <p>
+                Fokus saya adalah mengeksplorasi ide, membangun produk digital yang bermanfaat, serta menciptakan pengalaman web yang menarik secara visual sekaligus solid secara fungsional.
+              </p>
+            </div>
+
+            <div class="skills-grid" id="skills-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: PROJECTS (PARTICLES FORM DENSE TORUS) -->
+      <section class="slide">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">02 — Proyek Pilihan</div>
+            <h2 class="section-title">Platform, Brand & Eksperimen</h2>
+          </div>
+
+          <div class="projects-grid">
+            <article class="glass-panel project-card">
+              <div>
+                <div class="proj-num">01 / PLATFORM DIGITAL</div>
+                <h3 class="proj-title">AM Multi Service</h3>
+                <p class="proj-desc">Platform layanan dan tools digital yang dirancang praktis untuk berbagai kebutuhan pengguna web.</p>
+              </div>
+              <div class="proj-foot">
+                <span class="proj-domain">am.rappsxyz.my.id</span>
+                <a href="https://am.rappsxyz.my.id" target="_blank" rel="noopener noreferrer" class="proj-link">Kunjungi ↗</a>
+              </div>
+            </article>
+
+            <article class="glass-panel project-card">
+              <div>
+                <div class="proj-num">02 / PERSONAL BRAND</div>
+                <h3 class="proj-title">RAPPSXYZ</h3>
+                <p class="proj-desc">Website personal brand dan portfolio digital resmi Muhammad Rafiul Akbar (@Rappsxyz).</p>
+              </div>
+              <div class="proj-foot">
+                <span class="proj-domain">rappsxyz.my.id</span>
+                <a href="https://rappsxyz.my.id" target="_blank" rel="noopener noreferrer" class="proj-link">Kunjungi ↗</a>
+              </div>
+            </article>
+
+            <article class="glass-panel project-card">
+              <div>
+                <div class="proj-num">03 / EKSPERIMENTAL</div>
+                <h3 class="proj-title">Wangsaff Trash</h3>
+                <p class="proj-desc">Project eksperimental berbasis web untuk eksplorasi ide, interaksi, dan konsep kreatif.</p>
+              </div>
+              <div class="proj-foot">
+                <span class="proj-domain">Web Project</span>
+                <span class="proj-link" style="color:var(--dim);">Lab</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: CONTACT (PARTICLES FORM DENSE BOLA GLOBE) -->
+      <section class="slide">
+        <div class="container">
+          <div class="glass-panel contact-panel">
+            <div>
+              <div class="section-kicker">03 — Kontak</div>
+              <h2 class="section-title" style="margin-bottom:10px;">Terhubung & Kolaborasi</h2>
+              <p class="hero-desc" style="margin:0;text-align:left;max-width:420px;">
+                Punya ide proyek website, tools digital, integrasi AI, atau automation? Hubungi saya lewat email atau GitHub.
+              </p>
+            </div>
+
+            <div class="contact-links">
+              <button type="button" class="contact-row" id="btn-copy-email">
+                <div>
+                  <div class="contact-lbl">Email</div>
+                  <div class="contact-val">rappsxyz@gmail.com</div>
+                </div>
+                <span class="contact-act">Salin</span>
+              </button>
+
+              <a href="https://github.com/rappsxyz" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <div>
+                  <div class="contact-lbl">GitHub</div>
+                  <div class="contact-val">github.com/rappsxyz</div>
+                </div>
+                <span class="contact-act">Buka ↗</span>
+              </a>
+
+              <a href="https://rappsxyz.my.id" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <div>
+                  <div class="contact-lbl">Website</div>
+                  <div class="contact-val">rappsxyz.my.id</div>
+                </div>
+                <span class="contact-act">Buka ↗</span>
+              </a>
+
+              <a href="https://am.rappsxyz.my.id" target="_blank" rel="noopener noreferrer" class="contact-row">
+                <div>
+                  <div class="contact-lbl">AM Multi Service</div>
+                  <div class="contact-val">am.rappsxyz.my.id</div>
+                </div>
+                <span class="contact-act">Buka ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <footer class="slide-footer">
+            <span>© 2026 RAPPSXYZ · Muhammad Rafiul Akbar · Nganjuk, Indonesia</span>
+            <span>rappsxyz.my.id</span>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Email berhasil disalin</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= SKILLS DATA ================= */
+      const SKILLS = [
+        { num: '01', name: 'Web Development', sub: 'Website modern & responsif' },
+        { num: '02', name: 'HTML, CSS, JavaScript', sub: 'Core frontend & animasi' },
+        { num: '03', name: 'UI/UX Design', sub: 'Antarmuka bersih & ergonomis' },
+        { num: '04', name: 'Frontend Development', sub: 'Interaktivitas adaptif' },
+        { num: '05', name: 'Backend Development', sub: 'Logika aplikasi & data' },
+        { num: '06', name: 'API Integration', sub: 'Koneksi layanan eksternal' },
+        { num: '07', name: 'AI Tools & Automation', sub: 'Otomasi & efisiensi kerja' },
+        { num: '08', name: 'Project Development', sub: 'Konsep hingga peluncuran' }
+      ];
+
+      const skillsGrid = document.getElementById('skills-grid');
+      SKILLS.forEach((s) => {
+        const el = document.createElement('div');
+        el.className = 'skill-tile';
+        el.innerHTML =
+          '<div class="skill-num">' + s.num + '</div>' +
+          '<div class="skill-name">' + s.name + '</div>' +
+          '<div class="skill-sub">' + s.sub + '</div>';
+        skillsGrid.appendChild(el);
+      });
+
+      /* ================= INTRO -> SHRINK INTO HEADER LOGO ================= */
+      const introBackdrop = document.getElementById('intro-backdrop');
+      const introControls = document.getElementById('intro-controls');
+      const introProgress = document.getElementById('intro-progress');
+      const introProgressFill = document.getElementById('intro-progress-fill');
+      const rxFlyer = document.getElementById('rx-flyer');
+      const rxFlyerSvgHost = document.getElementById('rx-flyer-svg-host');
+      const headerLogoSlot = document.getElementById('header-logo-slot');
+      const headerWordmarkText = document.getElementById('header-wordmark-text');
+      const originalFlyerSvg = rxFlyerSvgHost.innerHTML;
+      const INTRO_MS = 2650;
+      let introTimer = null;
+      let introRaf = null;
+      let dockTimer = null;
+      let isDocking = false;
+
+      function dockIntroToLogo() {
+        if (isDocking) return;
+        isDocking = true;
+        clearTimeout(introTimer);
+        cancelAnimationFrame(introRaf);
+
+        introControls.classList.add('hide');
+        introProgress.classList.add('hide');
+        introBackdrop.classList.add('fade-out');
+
+        const tRect = headerLogoSlot.getBoundingClientRect();
+        const fRect = rxFlyer.getBoundingClientRect();
+        const dx = (tRect.left + tRect.width / 2) - (fRect.left + fRect.width / 2);
+        const dy = (tRect.top + tRect.height / 2) - (fRect.top + fRect.height / 2);
+        const scale = Math.max(0.06, (tRect.width - 6) / fRect.width);
+
+        rxFlyer.classList.add('docking');
+        rxFlyer.style.transform =
+          'translate(calc(-50% + ' + dx.toFixed(1) + 'px), calc(-50% + ' + dy.toFixed(1) + 'px)) scale(' + scale.toFixed(4) + ')';
+
+        dockTimer = setTimeout(() => {
+          headerLogoSlot.classList.add('visible');
+          headerWordmarkText.classList.add('visible');
+          rxFlyer.classList.add('docked');
+        }, 950);
+      }
+
+      function startIntroProgress() {
+        isDocking = false;
+        clearTimeout(introTimer);
+        clearTimeout(dockTimer);
+        cancelAnimationFrame(introRaf);
+
+        headerLogoSlot.classList.remove('visible');
+        headerWordmarkText.classList.remove('visible');
+        introBackdrop.classList.remove('fade-out');
+        introControls.classList.remove('hide');
+        introProgress.classList.remove('hide');
+
+        rxFlyer.classList.remove('docking', 'docked');
+        rxFlyer.style.transition = 'none';
+        rxFlyer.style.transform = 'translate(-50%, -50%) scale(1)';
+        void rxFlyer.offsetWidth;
+        rxFlyer.style.transition = '';
+
+        const start = performance.now();
+        introProgressFill.style.width = '0%';
+        function tick(now) {
+          const pct = Math.min(100, ((now - start) / INTRO_MS) * 100);
+          introProgressFill.style.width = pct + '%';
+          if (pct < 100) introRaf = requestAnimationFrame(tick);
+        }
+        introRaf = requestAnimationFrame(tick);
+        introTimer = setTimeout(dockIntroToLogo, INTRO_MS);
+      }
+
+      function replayIntro() {
+        rxFlyerSvgHost.innerHTML = originalFlyerSvg;
+        const wm = document.getElementById('rx-flyer-wordmark');
+        if (wm) wm.replaceWith(wm.cloneNode(true));
+        startIntroProgress();
+      }
+
+      document.getElementById('btn-skip-intro').addEventListener('click', dockIntroToLogo);
+      document.getElementById('btn-replay-header').addEventListener('click', replayIntro);
+
+      /* ================= COPY EMAIL ================= */
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        clearTimeout(toastTimer);
+        toast.textContent = msg;
+        toast.classList.add('show');
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      document.getElementById('btn-copy-email').addEventListener('click', () => {
+        const email = 'rappsxyz@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => showToast('Email disalin: ' + email)).catch(() => fallbackCopy(email));
+        } else {
+          fallbackCopy(email);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email disalin: ' + text);
+        } catch (e) {
+          showToast('Email: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ================= TIKTOK-STYLE RUBBER-BAND SCROLL ENGINE ================= */
+      const TOTAL_SLIDES = 4;
+      const slidesTrack = document.getElementById('slides-track');
+      const slidesViewport = document.getElementById('slides-viewport');
+      const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
+      const sideDots = Array.from(document.querySelectorAll('.side-dot'));
+
+      let currentSlide = 0;       // integer 0..3
+      let targetPos = 0;          // float 0..3 (includes rubber drag offset!)
+      let springPos = 0;          // elastic interpolated float
+      let springVel = 0;          // spring velocity for genuine bounce back!
+      let isDragging = false;
+      let startY = 0;
+      let startSlide = 0;
+      let wheelAccum = 0;
+      let wheelResetTimer = null;
+
+      function goToSlide(idx) {
+        currentSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, idx));
+        targetPos = currentSlide;
+        updateNavUI();
+      }
+
+      function updateNavUI() {
+        navBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.slide) === currentSlide));
+        sideDots.forEach((d) => d.classList.toggle('active', Number(d.dataset.slide) === currentSlide));
+      }
+
+      document.querySelectorAll('[data-slide]').forEach((el) => {
+        el.addEventListener('click', () => goToSlide(Number(el.dataset.slide)));
+      });
+
+      // Touch drag (light, snappy TikTok flick + rubber bounce on tiny nudge!)
+      let startTime = 0;
+      let wheelCooldown = false;
+      slidesViewport.addEventListener('touchstart', (e) => {
+        if (!introBackdrop.classList.contains('fade-out')) return;
+        isDragging = true;
+        startY = e.touches[0].clientY;
+        startTime = performance.now();
+        startSlide = currentSlide;
+      }, { passive: true });
+
+      slidesViewport.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const dy = startY - e.touches[0].clientY;
+        const frac = dy / Math.max(180, window.innerHeight);
+        // Light 1:1 tracking with gentle rubber resistance only at top/bottom bounds
+        let next = startSlide + frac;
+        if (next < 0) next = next * 0.35;
+        else if (next > TOTAL_SLIDES - 1) next = (TOTAL_SLIDES - 1) + (next - (TOTAL_SLIDES - 1)) * 0.35;
+        targetPos = Math.max(-0.22, Math.min(TOTAL_SLIDES - 1 + 0.22, next));
+      }, { passive: true });
+
+      slidesViewport.addEventListener('touchend', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const dy = startY - e.changedTouches[0].clientY;
+        const elapsed = Math.max(1, performance.now() - startTime);
+        const velocity = dy / elapsed; // px/ms
+        const frac = dy / Math.max(180, window.innerHeight);
+        // Light flick OR 10% drag switches smoothly; tiny nudge bounces right back!
+        if ((frac > 0.10 || velocity > 0.32) && currentSlide < TOTAL_SLIDES - 1) {
+          goToSlide(currentSlide + 1);
+        } else if ((frac < -0.10 || velocity < -0.32) && currentSlide > 0) {
+          goToSlide(currentSlide - 1);
+        } else {
+          goToSlide(currentSlide);
+        }
+      }, { passive: true });
+
+      // Desktop Wheel (single light scroll glides cleanly; tiny nudge bounces back!)
+      window.addEventListener('wheel', (e) => {
+        if (!introBackdrop.classList.contains('fade-out')) return;
+        e.preventDefault();
+        if (wheelCooldown) return;
+        wheelAccum += e.deltaY;
+        const norm = Math.max(-0.4, Math.min(0.4, wheelAccum / 220));
+        targetPos = Math.max(-0.14, Math.min(TOTAL_SLIDES - 1 + 0.14, currentSlide + norm));
+
+        if (wheelAccum > 48) {
+          wheelAccum = 0;
+          wheelCooldown = true;
+          goToSlide(currentSlide < TOTAL_SLIDES - 1 ? currentSlide + 1 : currentSlide);
+          setTimeout(() => { wheelCooldown = false; }, 340);
+        } else if (wheelAccum < -48) {
+          wheelAccum = 0;
+          wheelCooldown = true;
+          goToSlide(currentSlide > 0 ? currentSlide - 1 : currentSlide);
+          setTimeout(() => { wheelCooldown = false; }, 340);
+        }
+
+        clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => {
+          wheelAccum = 0;
+          if (!wheelCooldown) goToSlide(currentSlide);
+        }, 120);
+      }, { passive: false });
+
+      // Keyboard Arrows
+      window.addEventListener('keydown', (e) => {
+        if (!introBackdrop.classList.contains('fade-out')) {
+          if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') dockIntroToLogo();
+          return;
+        }
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') goToSlide(currentSlide + 1);
+        else if (e.key === 'ArrowUp' || e.key === 'PageUp') goToSlide(currentSlide - 1);
+      });
+
+      /* ================= SAMPLE EXACT RX MONOGRAM PATHS (DENSE & SOLID) ================= */
+      function sampleRXDense(count) {
+        const pts = [];
+        try {
+          const cw = 460;
+          const ch = 300;
+          const off = document.createElement('canvas');
+          off.width = cw;
+          off.height = ch;
+          const ctx = off.getContext('2d', { willReadFrequently: true });
+
+          const rPath = new Path2D('M485 726L1008 526L925 1051L862 1076L912 1163L731 1232L677 1146L553 1194L535 1307L384 1365ZM607 853L828 768L803 924L582 1009Z');
+          const xPath = new Path2D('M1018 487L1198 627L1255 817L1348 744L1528 885L1506 1045L1402 964L1319 1028L1369 1198L1473 1279L1450 1440L1270 1299L1214 1110L1120 1182L940 1041L963 881L1066 961L1150 897L1099 727L996 646Z');
+
+          const scale = 0.275;
+          ctx.translate(cw / 2 - 956 * scale, ch / 2 - 963 * scale);
+          ctx.scale(scale, scale);
+          ctx.fillStyle = '#f2f4f8';
+          ctx.fill(rPath, 'evenodd');
+          ctx.fillStyle = '#8b92a4';
+          ctx.fill(xPath);
+
+          const img = ctx.getImageData(0, 0, cw, ch).data;
+          const valid = [];
+          for (let y = 0; y < ch; y += 2) {
+            for (let x = 0; x < cw; x += 2) {
+              const i = (y * cw + x) * 4;
+              if (img[i + 3] > 180) {
+                valid.push([x, y, img[i]]);
+              }
+            }
+          }
+
+          if (valid.length > 0) {
+            // Even stratified sampling so silhouette is super solid & packed!
+            for (let i = 0; i < count; i++) {
+              const pick = valid[(i * 7) % valid.length];
+              const px = (pick[0] / cw - 0.5) * 4.95;
+              const py = -(pick[1] / ch - 0.5) * 3.22 + 1.12;
+              const pz = (Math.random() - 0.5) * 0.14;
+              const shade = pick[2] > 200 ? 0.94 : 0.58;
+              pts.push({ x: px, y: py, z: pz, shade: shade });
+            }
+            return pts;
+          }
+        } catch (e) {}
+
+        for (let i = 0; i < count; i++) {
+          const phi = Math.acos(1 - 2 * (i + 0.5) / count);
+          const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+          pts.push({
+            x: 1.8 * Math.sin(phi) * Math.cos(theta),
+            y: 1.8 * Math.sin(phi) * Math.sin(theta) + 0.8,
+            z: 1.8 * Math.cos(phi),
+            shade: 0.9
+          });
+        }
+        return pts;
+      }
+
+      /* ================= 6,500 TINY SOLID DENSE PARTICLES (4 CLEAR SHAPES!) ================= */
+      function initDense3D() {
+        const canvas = document.getElementById('bg-3d');
+        if (typeof THREE === 'undefined' || !canvas) return;
+
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+          camera.position.set(0, 0, 7.6);
+
+          function resize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight, false);
+          }
+          resize();
+          window.addEventListener('resize', resize);
+
+          // Tiny crisp solid circular dot texture (NO heavy glow wash!)
+          function createSolidDotTexture() {
+            const s = 32;
+            const c = document.createElement('canvas');
+            c.width = s;
+            c.height = s;
+            const g = c.getContext('2d');
+            g.beginPath();
+            g.arc(s / 2, s / 2, s / 2 - 2, 0, Math.PI * 2);
+            g.fillStyle = '#ffffff';
+            g.fill();
+            return new THREE.CanvasTexture(c);
+          }
+
+          const COUNT = 4500;
+          const rxPts = sampleRXDense(COUNT);
+
+          const shapeRX = new Float32Array(COUNT * 3);
+          const shapeCube = new Float32Array(COUNT * 3);
+          const shapeTorus = new Float32Array(COUNT * 3);
+          const shapeSphere = new Float32Array(COUNT * 3);
+          const scatterDirs = new Float32Array(COUNT * 3);
+
+          const curPos = new Float32Array(COUNT * 3);
+          const curVel = new Float32Array(COUNT * 3);
+          const colors = new Float32Array(COUNT * 3);
+
+          const cubeEdges = [
+            [-1,-1,-1, 1,-1,-1], [-1, 1,-1, 1, 1,-1], [-1,-1, 1, 1,-1, 1], [-1, 1, 1, 1, 1, 1],
+            [-1,-1,-1,-1, 1,-1], [ 1,-1,-1, 1, 1,-1], [-1,-1, 1,-1, 1, 1], [ 1,-1, 1, 1, 1, 1],
+            [-1,-1,-1,-1,-1, 1], [ 1,-1,-1, 1,-1, 1], [-1, 1,-1,-1, 1, 1], [ 1, 1,-1, 1, 1, 1]
+          ];
+
+          for (let i = 0; i < COUNT; i++) {
+            const i3 = i * 3;
+            const t = i / COUNT;
+
+            // 0. DENSE RX MONOGRAM (exact silhouette!)
+            shapeRX[i3] = rxPts[i].x;
+            shapeRX[i3 + 1] = rxPts[i].y;
+            shapeRX[i3 + 2] = rxPts[i].z;
+
+            // 1. ULTRA-CRISP 3D CUBE (60% packed on 12 sharp edges + 40% clean face grid)
+            const half = 1.95;
+            if (i < COUNT * 0.6) {
+              const e = cubeEdges[i % 12];
+              const f = (Math.floor(i / 12) % 325) / 325;
+              shapeCube[i3] = (e[0] + (e[3] - e[0]) * f) * half;
+              shapeCube[i3 + 1] = (e[1] + (e[4] - e[1]) * f) * half;
+              shapeCube[i3 + 2] = (e[2] + (e[5] - e[2]) * f) * half;
+            } else {
+              const face = i % 6;
+              const localIdx = Math.floor((i - COUNT * 0.6) / 6);
+              const gridN = 18;
+              const u = ((localIdx % gridN) / (gridN - 1)) * 2 - 1;
+              const v = (Math.floor(localIdx / gridN) / (gridN - 1)) * 2 - 1;
+              const a = Math.max(-1, Math.min(1, u)) * half;
+              const b = Math.max(-1, Math.min(1, v)) * half;
+              if (face === 0) { shapeCube[i3] = half; shapeCube[i3 + 1] = a; shapeCube[i3 + 2] = b; }
+              else if (face === 1) { shapeCube[i3] = -half; shapeCube[i3 + 1] = a; shapeCube[i3 + 2] = b; }
+              else if (face === 2) { shapeCube[i3] = a; shapeCube[i3 + 1] = half; shapeCube[i3 + 2] = b; }
+              else if (face === 3) { shapeCube[i3] = a; shapeCube[i3 + 1] = -half; shapeCube[i3 + 2] = b; }
+              else if (face === 4) { shapeCube[i3] = a; shapeCube[i3 + 1] = b; shapeCube[i3 + 2] = half; }
+              else { shapeCube[i3] = a; shapeCube[i3 + 1] = b; shapeCube[i3 + 2] = -half; }
+            }
+
+            // 2. PRECISION LASER-SCAN TORUS (even ring grid!)
+            const uSteps = 100;
+            const vSteps = 45;
+            const ui = i % uSteps;
+            const vi = Math.floor(i / uSteps) % vSteps;
+            const uAng = (ui / uSteps) * Math.PI * 2;
+            const vAng = (vi / vSteps) * Math.PI * 2;
+            const R = 2.45;
+            const r = 0.64;
+            shapeTorus[i3] = (R + r * Math.cos(vAng)) * Math.cos(uAng);
+            shapeTorus[i3 + 1] = (R + r * Math.cos(vAng)) * Math.sin(uAng);
+            shapeTorus[i3 + 2] = r * Math.sin(vAng);
+
+            // 3. PERFECT FIBONACCI GLOBE SPHERE
+            const phi = Math.acos(1 - 2 * (i + 0.5) / COUNT);
+            const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+            const sr = 2.18;
+            shapeSphere[i3] = sr * Math.sin(phi) * Math.cos(theta);
+            shapeSphere[i3 + 1] = sr * Math.sin(phi) * Math.sin(theta);
+            shapeSphere[i3 + 2] = sr * Math.cos(phi);
+
+            // Compact outward scatter during morph
+            const sa = Math.random() * Math.PI * 2;
+            const sp = Math.acos(2 * Math.random() - 1);
+            scatterDirs[i3] = Math.sin(sp) * Math.cos(sa);
+            scatterDirs[i3 + 1] = Math.sin(sp) * Math.sin(sa);
+            scatterDirs[i3 + 2] = Math.cos(sp);
+
+            curPos[i3] = shapeRX[i3];
+            curPos[i3 + 1] = shapeRX[i3 + 1];
+            curPos[i3 + 2] = shapeRX[i3 + 2];
+
+            const s = rxPts[i].shade;
+            colors[i3] = s;
+            colors[i3 + 1] = s;
+            colors[i3 + 2] = Math.min(1, s * 1.03);
+          }
+
+          const SHAPES = [shapeRX, shapeCube, shapeTorus, shapeSphere];
+
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(curPos, 3));
+          geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+          // SMALL, SHARP, SOLID NORMAL-BLENDED DOTS (MEMADATKAN, BUKAN MENERANGKAN!)
+          const mat = new THREE.PointsMaterial({
+            size: 0.052,
+            map: createSolidDotTexture(),
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.94,
+            depthWrite: true,
+            alphaTest: 0.35,
+            blending: THREE.NormalBlending
+          });
+
+          const dust = new THREE.Points(geo, mat);
+          scene.add(dust);
+
+          let mouseX = 0;
+          let mouseY = 0;
+          window.addEventListener('pointermove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 0.35;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 0.25;
+          }, { passive: true });
+
+          const clock = new THREE.Clock();
+          function animate() {
+            requestAnimationFrame(animate);
+            const dt = Math.min(0.045, clock.getDelta());
+            const t = clock.getElapsedTime();
+
+            // Snappy lightweight rubber-band spring solver (butter-smooth 60-120fps!)
+            const k = isDragging ? 140 : 42;
+            const d = isDragging ? 18 : 8.5;
+            const f = (targetPos - springPos) * k;
+            springVel += f * dt;
+            springVel *= Math.exp(-d * dt);
+            springPos += springVel * dt;
+
+            // Use pixel transform (zero dvh layout thrash!)
+            const yPx = -springPos * window.innerHeight;
+            slidesTrack.style.transform = 'translate3d(0, ' + yPx.toFixed(1) + 'px, 0)';
+
+            // Drive 3D shape morph from the exact same elastic springPos!
+            const p = Math.max(0, Math.min(TOTAL_SLIDES - 1, springPos));
+            const idxA = Math.min(TOTAL_SLIDES - 2, Math.floor(p));
+            const idxB = idxA + 1;
+            const localT = p - idxA;
+            const scatterAmt = Math.sin(localT * Math.PI) * 0.9;
+
+            // Keep RX cleanly forward-facing on slide 0; rotate crisp 3D forms on slides 1-3!
+            const rotY = p < 0.15
+              ? mouseX * 0.25 + Math.sin(t * 0.45) * 0.04
+              : mouseX * 0.55 + t * 0.28 + p * 1.1;
+            const rotX = p < 0.15
+              ? mouseY * 0.2
+              : mouseY * 0.35 + 0.42 + Math.sin(t * 0.35) * 0.08;
+
+            dust.rotation.y += (rotY - dust.rotation.y) * 0.09;
+            dust.rotation.x += (rotX - dust.rotation.x) * 0.09;
+
+            const posAttr = geo.attributes.position;
+            const arr = posAttr.array;
+            const a = SHAPES[idxA];
+            const b = SHAPES[idxB];
+            const stiffness = 46;
+            const damp = Math.exp(-8.0 * dt);
+
+            for (let i = 0; i < COUNT; i++) {
+              const i3 = i * 3;
+              let tx = a[i3] + (b[i3] - a[i3]) * localT;
+              let ty = a[i3 + 1] + (b[i3 + 1] - a[i3 + 1]) * localT;
+              let tz = a[i3 + 2] + (b[i3 + 2] - a[i3 + 2]) * localT;
+
+              if (scatterAmt > 0.02) {
+                const sw = scatterAmt * (0.35 + (i % 5) * 0.12);
+                tx += scatterDirs[i3] * sw;
+                ty += scatterDirs[i3 + 1] * sw;
+                tz += scatterDirs[i3 + 2] * sw;
+              }
+
+              curVel[i3] = (curVel[i3] + (tx - arr[i3]) * stiffness * dt) * damp;
+              curVel[i3 + 1] = (curVel[i3 + 1] + (ty - arr[i3 + 1]) * stiffness * dt) * damp;
+              curVel[i3 + 2] = (curVel[i3 + 2] + (tz - arr[i3 + 2]) * stiffness * dt) * damp;
+
+              arr[i3] += curVel[i3] * dt;
+              arr[i3 + 1] += curVel[i3 + 1] * dt;
+              arr[i3 + 2] += curVel[i3 + 2] * dt;
+            }
+            posAttr.needsUpdate = true;
+
+            renderer.render(scene, camera);
+          }
+          animate();
+        } catch (err) {}
+      }
+
+      startIntroProgress();
+      initDense3D();
+    })();
+  </script>
 </body>
 </html>
